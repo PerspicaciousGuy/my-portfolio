@@ -31,7 +31,7 @@ export const shippingSince = "2023-08-10";
 export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/harshitbishnoi", handle: "Harshit Bishnoi" },
   { label: "GitHub", href: "https://github.com/PerspicaciousGuy", handle: "@PerspicaciousGuy" },
-  { label: "X", href: "https://x.com/obrakar", handle: "@obrakar" },
+  { label: "X", href: "https://x.com/untitled_pg", handle: "@untitled_pg" },
   { label: "Instagram", href: "https://instagram.com/perspicaciousguy", handle: "@perspicaciousguy" },
   { label: "Email", href: `mailto:${site.email}`, handle: site.email },
 ] as const;
@@ -192,13 +192,13 @@ export const projects: Project[] = [
     description:
       "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journals are stored in Supabase (Postgres, Auth and Storage) behind row-level security.",
     stack: ["Next.js", "React", "TypeScript", "Supabase", "Vitest", "Playwright"],
-    live: "https://openzilla.vercel.app",
+    live: "https://www.traderlark.com",
     highlight: true,
     metrics: [
       { label: "Data", value: "Supabase, row-level security" },
       { label: "Import", value: "CSV, every row reconciled" },
       { label: "Checks", value: "Vitest + Playwright" },
-      { label: "Status", value: "Live" },
+      { label: "Users", value: "30+" },
     ],
     featured: true,
     year: "2026",
@@ -229,6 +229,19 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
+    name: "ClaudeCodeThemes",
+    slug: "claudecodethemes",
+    blurb: "122 open-source themes for the Claude Code desktop app, most with an animated SVG scene behind the chat.",
+    description:
+      "An open-source library of 122 themes for the Claude Code desktop app, 114 of them with a drawn SVG scene animated in CSS. One plugin holds the library with a /ccthemes switcher: filter, search, preview, day and night pairs, usage widgets and a small mascot. A Node script builds the plugin, gallery, marketplace file and README tables from the theme folders, and checks every theme on each pull request. MIT licensed.",
+    stack: ["TypeScript", "JavaScript", "SVG", "CSS", "Node.js", "GitHub Actions"],
+    repo: "https://github.com/PerspicaciousGuy/ClaudeCodeThemes",
+    live: "https://perspicaciousguy.github.io/ClaudeCodeThemes/",
+    liveLabel: "Live gallery",
+    featured: true,
+    year: "2026",
+  },
+  {
     name: "Open Muscle Map",
     blurb: "An open-source, tappable front and rear muscle map: SVG art, JSON data and a small JavaScript controller.",
     description:
@@ -250,34 +263,12 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    name: "ClaudeCodeThemes",
-    blurb: "Themes for the Claude Code desktop app: custom colors, animated SVG backdrops and a /ccthemes switcher.",
-    description:
-      "An open-source library of 26 themes, installable as one plugin with a /ccthemes switcher (apply, preview, random, off) or one theme at a time. Each theme sets the app's colors and an optional backdrop, usually an SVG scene animated with CSS that runs no script. Includes a contributor guide, a starter template and a Node script that builds the previews, gallery, marketplace file and README tables. MIT licensed.",
-    stack: ["TypeScript", "JavaScript", "SVG", "CSS", "Node.js"],
-    repo: "https://github.com/PerspicaciousGuy/ClaudeCodeThemes",
-    featured: false,
-    year: "2026",
-  },
-  {
     name: "Gleam",
     blurb: "A fast, local file and app launcher for Windows: press Alt+Space, type, press Enter.",
     description:
       "Searches file, folder, app and Start Menu names, including Microsoft Store apps, from a local SQLite index. Rust and Tauri 2 with a React front end, slash commands and recent searches. Its own code makes no network requests. Early 0.x release with a Windows installer, tested on Windows 11.",
     stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
-    repo: "https://github.com/PerspicaciousGuy/SpotlightSearch",
-    featured: false,
-    year: "2026",
-  },
-  {
-    name: "Quiet Library",
-    slug: "quiet-library",
-    blurb: "A PWA audiobook player that streams from your own Google Drive — and keeps playing offline.",
-    description:
-      "Streams audiobook files straight from a user's Google Drive through an authenticated bounded-Range proxy, without ever copying them to app storage. Versioned progress sync with atomic stale-write rejection, an offline-first PWA (service worker, OPFS/Cache downloads via Dexie, airplane-mode playback), Media Session controls, RLS-backed Supabase, and RFC 9457 errors behind CSP/HSTS.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Dexie", "PWA", "Web Audio", "Zod"],
-    repo: "https://github.com/PerspicaciousGuy/audiobooks-player",
-    live: "https://greasy-bethanne-ebooks-0926d76e.koyeb.app",
+    repo: "https://github.com/PerspicaciousGuy/Gleam",
     featured: false,
     year: "2026",
   },
@@ -390,7 +381,7 @@ export const home = {
     ", the API, and the ",
     { text: "database", mark: true },
     ". Right now I'm building ",
-    { text: "TraderLark", href: "https://openzilla.vercel.app", mark: true, accent: true },
+    { text: "TraderLark", href: "https://www.traderlark.com", mark: true, accent: true },
     " and ",
     { text: "ExerciseDB", href: "https://docs.harshitbishnoi.dev", mark: true, accent: true },
     ", with ",
@@ -415,8 +406,8 @@ export const home = {
     points: [
       [
         "Building ",
-        { text: "TraderLark", href: "https://openzilla.vercel.app", strong: true },
-        ", a trading journal for forex and prop traders, on Next.js and Supabase.",
+        { text: "TraderLark", href: "https://www.traderlark.com", strong: true },
+        ", a trading journal for forex and prop traders with 30+ users, on Next.js and Supabase.",
       ],
       [
         "Built ",
@@ -432,9 +423,9 @@ export const home = {
   live: [
     {
       name: "TraderLark",
-      status: "Live",
+      status: "Live · 30+ users",
       blurb: "A trading journal for forex and prop traders that records every trade and ends each week with one action.",
-      href: "https://openzilla.vercel.app",
+      href: "https://www.traderlark.com",
       image: { src: "/home/traderlark.jpg", alt: "TraderLark dashboard showing results and an equity curve" },
       stack: ["Next.js", "Supabase", "TypeScript"],
       color: "#0d9488",
@@ -457,6 +448,15 @@ export const home = {
       stack: ["React", "Vite", "Firebase"],
     },
     {
+      name: "ClaudeCodeThemes",
+      status: "Open source · MIT",
+      blurb: "122 themes for the Claude Code desktop app, most with an animated scene behind the chat.",
+      href: "/work/claudecodethemes",
+      image: { src: "/home/claudecodethemes.jpg", alt: "Claude Code desktop app with the papercut-peaks theme and its theme picker open" },
+      stack: ["TypeScript", "Node.js"],
+      color: "#7c3aed",
+    },
+    {
       name: "Open Muscle Map",
       status: "Open source · MIT",
       blurb: "A tappable front and rear muscle map: SVG art, JSON data and a small JavaScript controller.",
@@ -473,14 +473,6 @@ export const home = {
       blurb: "A native iOS workout logger and plan coach, written in SwiftUI.",
       stack: ["Swift"],
       color: "#f05138",
-    },
-    {
-      name: "ClaudeCodeThemes",
-      status: "Open source",
-      blurb: "Themes for the Claude Code desktop app: custom colors, animated backdrops and a switcher.",
-      href: "https://github.com/PerspicaciousGuy/ClaudeCodeThemes",
-      stack: ["TypeScript"],
-      color: "#7c3aed",
     },
   ] satisfies HomeProject[],
   services: [

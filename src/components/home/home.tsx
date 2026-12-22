@@ -57,13 +57,15 @@ function Divider() {
   );
 }
 
-function Card({ project }: { project: HomeProject }) {
+/** An odd group leads with a full-width card, so no card is left alone in a row. */
+function Card({ project, wide }: { project: HomeProject; wide: boolean }) {
   const { name, status, blurb, href, image, stack, color } = project;
+  const card = wide ? `${s.card} ${s.wide}` : s.card;
   const body = (
     <>
       <div className={image ? s.shot : `${s.shot} ${s.plate}`} data-shot>
         {image ? (
-          <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 100vw, 350px" className={image.centered ? s.centered : undefined} />
+          <Image src={image.src} alt={image.alt} fill sizes={`(max-width: 640px) 100vw, ${wide ? 720 : 350}px`} className={image.centered ? s.centered : undefined} />
         ) : (
           <span aria-hidden="true">{name}</span>
         )}
@@ -91,11 +93,11 @@ function Card({ project }: { project: HomeProject }) {
     </>
   );
   return href ? (
-    <Link href={href} className={s.card} data-card>
+    <Link href={href} className={card} data-card>
       {body}
     </Link>
   ) : (
-    <div className={s.card}>{body}</div>
+    <div className={card}>{body}</div>
   );
 }
 
@@ -217,14 +219,14 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
         <p className={s.sub}>Highlights. The rest are on my GitHub.</p>
         <h3 className={s.group}>Live</h3>
         <div className={s.cards}>
-          {home.live.map((project) => (
-            <Card key={project.name} project={project} />
+          {home.live.map((project, i, all) => (
+            <Card key={project.name} project={project} wide={i === 0 && all.length % 2 === 1} />
           ))}
         </div>
         <h3 className={s.group}>I&apos;m building</h3>
         <div className={s.cards}>
-          {home.building.map((project) => (
-            <Card key={project.name} project={project} />
+          {home.building.map((project, i, all) => (
+            <Card key={project.name} project={project} wide={i === 0 && all.length % 2 === 1} />
           ))}
         </div>
       </section>

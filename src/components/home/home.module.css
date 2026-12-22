@@ -504,6 +504,17 @@ a.strong:hover {
   border-radius: calc(12px * var(--squircle, 1));
   background: var(--subtle);
 }
+@media (min-width: 641px) {
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .wide .shot {
+    aspect-ratio: 2 / 1;
+  }
+  .wide .plate {
+    aspect-ratio: 4 / 1;
+  }
+}
 .shot > img {
   object-fit: cover;
   object-position: left top;
