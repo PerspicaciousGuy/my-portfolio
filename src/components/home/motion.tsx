@@ -110,7 +110,7 @@ export function Motion({ className, children }: { className: string; children: R
 
         // A marker runs over key sentences as they are reached.
         all("[data-key]").forEach((text) => {
-          gsap.fromTo(text, { "--draw": 0 }, { "--draw": 1, duration: 0.9, ease: "power2.inOut", scrollTrigger: { trigger: text, start: "clamp(top 78%)", once: true } });
+          gsap.fromTo(text, { "--draw": 0 }, { "--draw": 1, duration: 0.9, ease: "power2.inOut", scrollTrigger: { trigger: text, start: "top 78%", once: true } });
         });
 
         // The case study screenshot lies back, then stands up as the page scrolls.
@@ -162,7 +162,7 @@ export function Motion({ className, children }: { className: string; children: R
             duration: 0.5,
             ease: "back.out(1.5)",
             stagger: 0.04,
-            scrollTrigger: { trigger: heading, start: "clamp(top 88%)", once: true },
+            scrollTrigger: { trigger: heading, start: "top 88%", once: true },
             onComplete: () => split.revert(),
           });
         });

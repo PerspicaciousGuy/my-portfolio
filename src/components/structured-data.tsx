@@ -31,7 +31,7 @@ export function StructuredData() {
           "@type": "PostalAddress",
           addressCountry: "IN",
           addressRegion: "Rajasthan",
-          addressLocality: "Ganganagar",
+          addressLocality: "Jaipur",
         },
         sameAs: socials.filter((s) => s.label === "LinkedIn" || s.label === "GitHub" || s.label === "X").map((s) => s.href),
         knowsAbout: [...skills.flatMap((g) => g.items), ...alsoUsed],

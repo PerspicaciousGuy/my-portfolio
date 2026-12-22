@@ -1,6 +1,4 @@
-/* The frame every page shares, then the homepage. It does not use the pixel
-   design system (only the 404 page does), so it resets the few
-   global rules that would leak in (font smoothing, cursors, focus ring). */
+/* The frame every page shares, then the homepage. */
 
 .root {
   --bg: #ffffff;
@@ -18,23 +16,13 @@
   font-size: 17px;
   line-height: 1.7;
 }
-:global(html.dark[data-chosen]) .root {
+:global(html.dark) .root {
   --bg: #121212;
   --fg: #fafafa;
   --muted: #a1a1a1;
   --line-color: #2a2a2a;
   --subtle: #1c1c1c;
   --link: #60a5fa;
-}
-:global(html):has(.root) {
-  -webkit-font-smoothing: antialiased;
-  cursor: auto;
-}
-:global(body):has(.root) {
-  background: #ffffff;
-}
-:global(html.dark[data-chosen] body):has(.root) {
-  background: #121212;
 }
 .root a,
 .root button,

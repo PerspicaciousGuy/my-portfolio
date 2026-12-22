@@ -1,0 +1,116 @@
+/* The 404 page. */
+.stage {
+  position: relative;
+}
+.digits {
+  height: auto;
+  margin: 0 -24px;
+  width: calc(100% + 48px);
+  overflow: visible;
+  fill: var(--fg);
+}
+.thread {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.dot {
+  fill: var(--blue);
+}
+.text {
+  max-width: 510px;
+  padding: 34px 0 72px;
+}
+.text h1 {
+  font: italic 500 clamp(36px, 6.4vw, 52px) / 1.08 var(--home-serif), Georgia, serif;
+  letter-spacing: -0.035em;
+}
+.text p {
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.sockets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 -24px -64px;
+  border-top: 1px solid var(--line-color);
+}
+.sockets li + li {
+  border-left: 1px solid var(--line-color);
+}
+.sockets a {
+  display: block;
+  padding: 30px 24px 34px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.sockets strong {
+  display: block;
+  margin-top: 18px;
+  font: italic 500 26px / 1.3 var(--home-serif), Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.ring {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  corner-shape: round;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.sockets a:is(:hover, :focus-visible, [data-on]) .ring {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--blue) 16%, transparent);
+}
+
+.live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden;
+}
+.stage[data-live] .live {
+  visibility: visible;
+}
+.stage[data-live] [data-tail-group] {
+  visibility: hidden;
+}
+.end {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.end:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  .thread {
+    stroke-width: 3.5px;
+  }
+  .text {
+    padding: 84px 0 52px;
+  }
+  .sockets {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sockets li:nth-child(3) {
+    border-left: 0;
+  }
+  .sockets li:nth-child(n + 3) {
+    border-top: 1px solid var(--line-color);
+  }
+}

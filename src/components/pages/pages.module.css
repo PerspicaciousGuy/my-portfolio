@@ -309,7 +309,7 @@
   border-block: 1px solid color-mix(in srgb, var(--blue) 45%, transparent);
   background: color-mix(in srgb, var(--blue) 7%, transparent);
 }
-:global(html.dark[data-chosen]) .wrong {
+:global(html.dark) .wrong {
   --link: #fbbf24;
 }
 .wrong code {

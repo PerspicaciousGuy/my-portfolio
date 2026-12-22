@@ -9,9 +9,8 @@ printable résumé.
 
 - **Next.js 16** (App Router, Turbopack) and **React 19**
 - **TypeScript**
-- **Tailwind CSS v4** (CSS-first tokens in `src/app/globals.css`)
-- **Pixel design system**: Pixelify Sans and VT323 through `next/font`, hard
-  edges and block shadows, no rounded corners
+- **CSS Modules**, with Tailwind CSS v4 for the base reset
+- **GSAP** for motion
 - **MDX** content via `next-mdx-remote` and `gray-matter`
 - **Vercel Analytics** and **Speed Insights**
 
@@ -51,41 +50,21 @@ rather than failing.
 
 Put them in `.env.local` for local development.
 
-## Two designs
+## Design
 
-Every page is a light, single-column page with its own fonts and CSS modules:
-the shared frame, the homepage and the motion are in `components/home`, the
-blog, case studies and résumé in `components/pages`. Only the 404 page still
-uses the pixel design below.
+Every page is a light, single-column page with its own fonts and CSS modules,
+and a dark theme (`src/lib/theme.ts`). The shared frame, the homepage and the
+motion are in `components/home`; the blog, case studies, résumé and 404 are in
+`components/pages`.
 
-## The pixel world
-
-The 404 page is a night city that reacts to the visitor. Everything is original
-pixel art drawn in code (no image files), and every moving part owns its own
-timers and listeners.
-
-- **Theme:** night (default here; the other pages are light until a theme is picked), auto (follows the visitor's clock) and day, from
-  `src/lib/theme.ts` and `use-theme.ts`. An inline script sets the `dark`
-  class before first paint.
-- **Backdrop** (`components/pixel/backdrop.tsx`, `styles/backdrop.css`): sky,
-  sun or moon, clouds, four parallax skylines, planes, birds, a rare UFO,
-  rain and snow (the weather button cycles auto, rain, snow and off; auto alternates
-  a rain and a snow shower). Parallax and window lighting run on CSS variables written from a
-  requestAnimationFrame loop that only runs while something moves. Windows,
-  the moon, planes, birds and the UFO are clickable.
-- **Critter:** the sprite is pixel rows in `src/lib/critter-sprite.ts`. In snow
-  critters look up and catch flakes.
-- **Road:** the footer ends on a street (`components/pixel/road.tsx`): two rows
-  of buildings, lamps and cars that honk when clicked.
-- **Cheats:** the Konami code, the words `party`, `ufo`, `rain`, `snow`, `lights`, or
-  the command palette (`/` or Ctrl+K). They fire `px-cheat` window events; see
-  `src/lib/pixel-events.ts`.
-- **404** is a playable runner game.
-- **Inner pages:** case studies split the MDX at each `##` into numbered
-  chapters (`lib/chapters.ts`); a markdown quote (`>`) renders as the critter's
-  speech bubble; `<Playground />` is the handheld API console.
-- **Reduced motion:** timers do not start and the sky stays still. Timers also
-  pause off screen and in background tabs.
+- **Drawings:** `components/pages/art.tsx` has one line drawing per post. The
+  same drawing is the post's cover, its thumbnail and its share card.
+- **Share cards:** `src/lib/share-card.tsx` draws the link preview of every page
+  at build time.
+- **404:** `components/pages/loose-end.tsx`, a thread to plug into a page.
+- **Case studies** split the MDX at each `##` into numbered chapters
+  (`lib/chapters.ts`); `<Playground />` is the live API console.
+- **Reduced motion and no JavaScript:** everything is visible and still.
 
 ## Local development
 
@@ -103,13 +82,11 @@ npm run build   # production build
 src/
   app/                 routes, API handlers, global styles
   components/
-    home/              the homepage
-    pixel/             backdrop, critter, road, palette, sparks, 404 game
+    home/              shared frame, homepage, motion
+    pages/             blog, case studies, résumé, 404, drawings
   content/
     posts/             blog posts (MDX)
     work/              case studies (MDX)
   data/                site.ts (all copy), playground.ts
-  lib/                 posts, case studies, GitHub, theme, weather,
-                       pixel events, critter sprite
-  styles/              backdrop.css, road.css
+  lib/                 posts, case studies, GitHub, theme, share cards
 ```

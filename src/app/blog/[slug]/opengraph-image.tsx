@@ -17,7 +17,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!post) notFound();
   return shareCard({
     kind: "post",
-    eyebrow: `Writing · ${formatDate(post.date)} · ${post.readingTime} min read`,
+    slug,
     title: post.title,
+    meta: `${formatDate(post.date)}, ${post.readingTime} min read`,
   });
 }

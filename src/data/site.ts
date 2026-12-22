@@ -2,7 +2,6 @@
  * Single source of truth for all site content.
  * Edit this file to update the portfolio — no component changes needed.
  */
-import type { SceneKind } from "@/lib/scene-art";
 
 export const site = {
   name: "Harshit Bishnoi",
@@ -11,7 +10,7 @@ export const site = {
   heroIntro: "Building beautiful interfaces and scalable backends.",
   tagline:
     "I build beautiful interfaces and scalable backends — production APIs, and the apps, dashboards and billing around them.",
-  location: "Ganganagar, Rajasthan, India",
+  location: "Jaipur, Rajasthan, India",
   email: "joy.0839b@gmail.com",
   url: "https://www.harshitbishnoi.dev",
   // ↑ The canonical host. Vercel redirects harshitbishnoi.dev to www, so this
@@ -176,8 +175,6 @@ export type Project = {
   note?: string;
   /** Text of the live button when "Live" is not right, for example "Live docs". */
   liveLabel?: string;
-  /** Pixel scene drawn on the card and the case study cover (src/lib/scene-art.ts). */
-  art?: SceneKind;
   featured: boolean;
   /** The one project that leads the section, in a full-width card. Exactly one
    *  project should set this — if everything is emphasised, nothing is. */
@@ -196,7 +193,6 @@ export const projects: Project[] = [
       "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journals are stored in Supabase (Postgres, Auth and Storage) behind row-level security.",
     stack: ["Next.js", "React", "TypeScript", "Supabase", "Vitest", "Playwright"],
     live: "https://openzilla.vercel.app",
-    art: "journal",
     highlight: true,
     metrics: [
       { label: "Data", value: "Supabase, row-level security" },
@@ -210,7 +206,6 @@ export const projects: Project[] = [
   {
     name: "ExerciseDB API",
     slug: "exercisedb-api",
-    art: "api",
     blurb: "A metered, production API product — catalog, incremental sync, API keys, billing, dashboard and docs.",
     description:
       "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 495 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 116 tests. You can run real requests against it from the case study.",
@@ -224,7 +219,6 @@ export const projects: Project[] = [
   {
     name: "GymPlanner",
     slug: "gymplanner",
-    art: "gym",
     blurb: "A full fitness planner with AM/PM scheduling, nutrition tracking, and cloud sync.",
     description:
       "Workout scheduling, exercise logging, nutrition and health tracking, with local-first persistence and optional Firebase sync. Wrapped in a 'Liquid Glass' interface I designed to feel like a premium mobile app.",
@@ -236,7 +230,6 @@ export const projects: Project[] = [
   },
   {
     name: "Open Muscle Map",
-    art: "muscle",
     blurb: "An open-source, tappable front and rear muscle map: SVG art, JSON data and a small JavaScript controller.",
     description:
       "I was building a muscle map for my own project, so I made it open source. Front and rear views for male and female bodies, 112 named panels covering 32 muscles or muscle groups, heatmap colouring and keyboard-accessible selection. Schematic rather than a dissection-grade atlas. MIT licensed.",
@@ -252,7 +245,6 @@ export const projects: Project[] = [
     description:
       "A SwiftUI app for logging workouts set by set and following a training plan. Five tabs, row-based set logging, a home-screen widget and Live Activity, a shared design-system palette, unit tests in Swift Testing and UI tests that record screenshot tours. Builds against the newest iOS SDK with an iOS 18 deployment target. Working name: Strive.",
     stack: ["Swift", "SwiftUI", "WidgetKit", "Swift Testing"],
-    art: "ios",
     note: "In development · private repository",
     featured: true,
     year: "2026",
@@ -280,7 +272,6 @@ export const projects: Project[] = [
   {
     name: "Quiet Library",
     slug: "quiet-library",
-    art: "library",
     blurb: "A PWA audiobook player that streams from your own Google Drive — and keeps playing offline.",
     description:
       "Streams audiobook files straight from a user's Google Drive through an authenticated bounded-Range proxy, without ever copying them to app storage. Versioned progress sync with atomic stale-write rejection, an offline-first PWA (service worker, OPFS/Cache downloads via Dexie, airplane-mode playback), Media Session controls, RLS-backed Supabase, and RFC 9457 errors behind CSP/HSTS.",
@@ -344,14 +335,6 @@ export const projects: Project[] = [
 /** Everything featured, lead first. A CV has no "hero card" — it just needs
  *  the best work listed, in order. */
 export const resumeProjects = projects.filter((p) => p.featured);
-
-export const navLinks = [
-  { label: "Work", href: "/#work" },
-  { label: "Services", href: "/#services" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Writing", href: "/blog" },
-  { label: "Contact", href: "/#contact" },
-] as const;
 
 /* ── Homepage ─────────────────────────────────────────────────────────── */
 
@@ -426,7 +409,7 @@ export const home = {
   stackLine: ["React", "Next.js", "Node.js", "PostgreSQL", "Supabase", "Swift"],
   experience: {
     title: "Independent developer",
-    org: "Self-directed projects · Ganganagar, India",
+    org: "Self-directed projects · Jaipur, India",
     period: "Aug 2023 – Present",
     summary: "Building and running my own products, from the database to the interface.",
     points: [
