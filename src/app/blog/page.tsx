@@ -1,45 +1,49 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPosts } from "@/lib/posts";
-import { Footer } from "@/components/footer";
-import { Icon } from "@/components/pixel/icon";
-import { Shelf } from "@/components/pixel/shelf";
+import { formatDate } from "@/lib/format-date";
+import { Frame } from "@/components/home/frame";
+import { Art } from "@/components/pages/art";
+import { PostList } from "@/components/pages/post-list";
+import s from "@/components/pages/pages.module.css";
+
+const description = "Notes on backend engineering, APIs and the things I build.";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes on backend engineering, APIs and the things I build.",
+  description,
   alternates: { canonical: "/blog" },
-  openGraph: { title: "Writing", description: "Notes on backend engineering, APIs and the things I build.", url: "/blog" },
+  openGraph: { title: "Writing", description, url: "/blog" },
 };
 
-/** The blog index: a shelf of cartridges, newest first, volumes numbered from the oldest. */
 export default async function BlogIndex() {
-  const posts = await getPosts();
-  // posts come newest first; volume 1 is the oldest.
-  const withVolume = posts.map((p, i) => ({
-    slug: p.slug,
-    title: p.title,
-    summary: p.summary,
-    date: p.date,
-    readingTime: p.readingTime,
-    tags: p.tags,
-    volume: posts.length - i,
-  }));
+  const posts = (await getPosts()).map(({ slug, title, summary, date, readingTime, tags }) => ({ slug, title, summary, date, readingTime, tags }));
+  const [newest] = posts;
 
   return (
-    <>
-      <main className="px-wrap relative z-[1] flex-1 pt-14">
-        <Link href="/" className="px-label inline-flex min-h-11 items-center gap-2 hover:text-accent">
-          <Icon name="left" />
-          Home
-        </Link>
-        <h1 className="m-0 mt-7 font-display text-[clamp(52px,7vw,80px)] font-bold uppercase leading-[0.95]">The shelf</h1>
-        <p className="mb-0 mt-4 max-w-[720px] text-[28px] text-fg-muted">
-          {posts.length} cartridges, newest first. Pick a tag to filter the shelf, then push one in to read it.
-        </p>
-        {posts.length === 0 ? <p className="mt-14 text-fg-muted">Nothing published yet.</p> : <Shelf posts={withVolume} />}
-      </main>
-      <Footer />
-    </>
+    <Frame current="blog">
+      <header className={s.masthead}>
+        <h1>Blog</h1>
+        <p>{description}</p>
+      </header>
+      {newest && (
+        <>
+          <Link href={`/blog/${newest.slug}`} className={s.feature} data-replay>
+            <span className={s.plate}>
+              <Art slug={newest.slug} />
+            </span>
+            <span className={s.featureText}>
+              <strong>{newest.title}</strong>
+              <span>{newest.summary}</span>
+              <span className={s.meta}>
+                <time dateTime={newest.date}>{formatDate(newest.date)}</time>
+                <span>{newest.readingTime} min read</span>
+              </span>
+            </span>
+          </Link>
+          <PostList posts={posts} art={Object.fromEntries(posts.map((post) => [post.slug, <Art key={post.slug} slug={post.slug} thumb />]))} />
+        </>
+      )}
+    </Frame>
   );
 }

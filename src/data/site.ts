@@ -21,22 +21,13 @@ export const site = {
 } as const;
 
 /**
- * Portrait shown in the About section, as a path under /public. Leave it null
- * until the art exists: the page then shows a labelled placeholder slot.
+ * Portrait shown on the homepage and on post pages, as a path under /public.
+ * Leave it null until the photo exists: the homepage then shows initials.
  */
 export const portrait: string | null = null;
 
-/** Homepage hero copy. */
-export const hero = {
-  greeting: "Hello, world!",
-  status: "Open to work",
-} as const;
-
 /** When the first public repository went up; "years shipping" counts from here. */
 export const shippingSince = "2023-08-10";
-
-/** Tests on the ExerciseDB API, shown in the stats row. */
-export const apiTestCount = 116;
 
 export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/harshitbishnoi", handle: "Harshit Bishnoi" },
@@ -54,24 +45,6 @@ export const about = {
     "When I'm not coding, I'm playing video games or working my way through a playlist. I'm currently open to work.",
   ],
 } as const;
-
-/**
- * The "Now" card. Keep this current — a stale now-card is worse than none.
- */
-export const now = [
-  {
-    label: "Building",
-    value: "ExerciseDB API — a public exercise catalog for fitness apps",
-  },
-  {
-    label: "Learning",
-    value: "Testing at scale, and getting properly good at Postgres",
-  },
-  {
-    label: "Away from the keyboard",
-    value: "Video games, and far too much music",
-  },
-] as const;
 
 export type SkillGroup = {
   title: string;
@@ -216,17 +189,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Sessionbook",
-    slug: "sessionbook",
+    name: "TraderLark",
+    slug: "traderlark",
     blurb: "A trading journal for forex and prop traders: it records every trade, totals your mistakes and setups, and ends each week with one action.",
     description:
-      "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journal data stays in the browser. A NestJS and Prisma API exists but the interface does not use it yet.",
-    stack: ["Next.js", "React", "TypeScript", "Vitest", "Playwright", "NestJS", "Prisma"],
+      "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journals are stored in Supabase (Postgres, Auth and Storage) behind row-level security.",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Vitest", "Playwright"],
     live: "https://openzilla.vercel.app",
     art: "journal",
     highlight: true,
     metrics: [
-      { label: "Data", value: "Stays in your browser" },
+      { label: "Data", value: "Supabase, row-level security" },
       { label: "Import", value: "CSV, every row reconciled" },
       { label: "Checks", value: "Vitest + Playwright" },
       { label: "Status", value: "Live" },
@@ -240,7 +213,7 @@ export const projects: Project[] = [
     art: "api",
     blurb: "A metered, production API product — catalog, incremental sync, API keys, billing, dashboard and docs.",
     description:
-      "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 221 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 116 tests. You can run real requests against it from the case study.",
+      "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 495 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 116 tests. You can run real requests against it from the case study.",
     stack: ["Node.js", "Express", "PostgreSQL", "Supabase", "Zod", "Vitest", "OpenAPI", "Vue"],
     repo: "https://github.com/PerspicaciousGuy/exercises-api",
     live: "https://docs.harshitbishnoi.dev",
@@ -368,19 +341,175 @@ export const projects: Project[] = [
   },
 ];
 
-/** The lead project, shown full-width above the grid. */
-export const highlightProject = projects.find((p) => p.highlight);
-/** Featured, minus the lead — these fill the grid beneath it. */
-export const featuredProjects = projects.filter((p) => p.featured && !p.highlight);
-export const otherProjects = projects.filter((p) => !p.featured);
 /** Everything featured, lead first. A CV has no "hero card" — it just needs
  *  the best work listed, in order. */
 export const resumeProjects = projects.filter((p) => p.featured);
 
 export const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
   { label: "Work", href: "/#work" },
-  { label: "Writing", href: "/#writing" },
+  { label: "Services", href: "/#services" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Writing", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ] as const;
+
+/* ── Homepage ─────────────────────────────────────────────────────────── */
+
+/** A run of text. `mark` draws the wavy underline, `accent` colours it, `strong` sets it bold. */
+export type Rich = (
+  | string
+  | { text: string; href?: string; mark?: boolean; accent?: boolean; strong?: boolean }
+)[];
+
+/** Technology name to logo file in /public/home/logos. Names without one show as text. */
+export const logos: Record<string, string> = {
+  Docker: "docker",
+  Express: "express",
+  Firebase: "firebase",
+  Git: "git",
+  JavaScript: "javascript",
+  MongoDB: "mongodb",
+  "Next.js": "nextdotjs",
+  "Node.js": "nodedotjs",
+  PostgreSQL: "postgresql",
+  Python: "python",
+  React: "react",
+  Supabase: "supabase",
+  Swift: "swift",
+  "Tailwind CSS": "tailwindcss",
+  TypeScript: "typescript",
+  Vercel: "vercel",
+  Vite: "vite",
+  Vitest: "vitest",
+  Zod: "zod",
+};
+
+export type HomeProject = {
+  name: string;
+  status: string;
+  blurb: string;
+  /** Omit when there is nothing public to open. */
+  href?: string;
+  /** Screenshot under /public. Without one the card shows the name on a plate. */
+  image?: { src: string; alt: string; centered?: boolean };
+  /** Keys of `logos`. */
+  stack: string[];
+  color?: string;
+};
+
+export const home = {
+  availability: "Open to work and freelance",
+  bio: [
+    "I like it when an idea becomes ",
+    { text: "working software", mark: true },
+    ": the ",
+    { text: "interface", mark: true, accent: true },
+    ", the API, and the ",
+    { text: "database", mark: true },
+    ". Right now I'm building ",
+    { text: "TraderLark", href: "https://openzilla.vercel.app", mark: true, accent: true },
+    " and ",
+    { text: "ExerciseDB", href: "https://docs.harshitbishnoi.dev", mark: true, accent: true },
+    ", with ",
+    { text: "GymPlanner", href: "#work", strong: true },
+    ", ",
+    { text: "Muscle Map", href: "#work", strong: true },
+    " and ",
+    { text: "FitTrack", href: "#work", strong: true },
+    " alongside.",
+  ] satisfies Rich,
+  note: [
+    "I write about what the work cost on the ",
+    { text: "blog", href: "/blog", mark: true },
+    ".",
+  ] satisfies Rich,
+  stackLine: ["React", "Next.js", "Node.js", "PostgreSQL", "Supabase", "Swift"],
+  experience: {
+    title: "Independent developer",
+    org: "Self-directed projects · Ganganagar, India",
+    period: "Aug 2023 – Present",
+    summary: "Building and running my own products, from the database to the interface.",
+    points: [
+      [
+        "Building ",
+        { text: "TraderLark", href: "https://openzilla.vercel.app", strong: true },
+        ", a trading journal for forex and prop traders, on Next.js and Supabase.",
+      ],
+      [
+        "Built ",
+        { text: "ExerciseDB API", href: "https://docs.harshitbishnoi.dev", strong: true },
+        ": catalog, incremental sync, API keys, billing, dashboard and docs.",
+      ],
+      ["Published ", { text: "Open Muscle Map", strong: true }, " and ", { text: "ClaudeCodeThemes", strong: true }, " as open source."],
+      ["Writing ", { text: "FitTrack", strong: true }, ", a native iOS workout logger in SwiftUI."],
+      ["Shipped Telegram bots and a URL shortener with Node, Express and MongoDB."],
+    ] satisfies Rich[],
+    stack: ["React", "Next.js", "Node.js", "Express", "PostgreSQL", "Supabase", "Swift"],
+  },
+  live: [
+    {
+      name: "TraderLark",
+      status: "Live",
+      blurb: "A trading journal for forex and prop traders that records every trade and ends each week with one action.",
+      href: "https://openzilla.vercel.app",
+      image: { src: "/home/traderlark.jpg", alt: "TraderLark dashboard showing results and an equity curve" },
+      stack: ["Next.js", "Supabase", "TypeScript"],
+      color: "#0d9488",
+    },
+    {
+      name: "ExerciseDB API",
+      status: "Live · API and docs",
+      blurb: "A metered API product: catalog, incremental sync, API keys, billing, dashboard and docs.",
+      href: "/work/exercisedb-api",
+      image: { src: "/home/exercisedb.jpg", alt: "ExerciseDB API documentation home with live search" },
+      stack: ["Node.js", "PostgreSQL", "Zod"],
+      color: "#2563eb",
+    },
+    {
+      name: "GymPlanner",
+      status: "Live",
+      blurb: "A fitness planner with AM/PM scheduling, nutrition tracking, and cloud sync.",
+      href: "/work/gymplanner",
+      image: { src: "/home/gymplanner.jpg", alt: "GymPlanner home page" },
+      stack: ["React", "Vite", "Firebase"],
+    },
+    {
+      name: "Open Muscle Map",
+      status: "Open source · MIT",
+      blurb: "A tappable front and rear muscle map: SVG art, JSON data and a small JavaScript controller.",
+      href: "https://perspicaciousguy.github.io/Open-Muscle-Map/",
+      image: { src: "/home/musclemap.jpg", alt: "Open Muscle Map front and rear body diagrams", centered: true },
+      stack: ["JavaScript"],
+      color: "#ea580c",
+    },
+  ] satisfies HomeProject[],
+  building: [
+    {
+      name: "FitTrack",
+      status: "In development",
+      blurb: "A native iOS workout logger and plan coach, written in SwiftUI.",
+      stack: ["Swift"],
+      color: "#f05138",
+    },
+    {
+      name: "ClaudeCodeThemes",
+      status: "Open source",
+      blurb: "Themes for the Claude Code desktop app: custom colors, animated backdrops and a switcher.",
+      href: "https://github.com/PerspicaciousGuy/ClaudeCodeThemes",
+      stack: ["TypeScript"],
+      color: "#7c3aed",
+    },
+  ] satisfies HomeProject[],
+  services: [
+    { title: "Web apps and dashboards", text: "Next.js and React apps with sign-in, billing and admin screens." },
+    { title: "APIs and backends", text: "Documented APIs in Node.js and Express on PostgreSQL, with auth and rate limiting." },
+    { title: "Mobile apps", text: "iOS apps in SwiftUI, and Expo apps that share logic with a web app." },
+    { title: "Bots and automation", text: "Telegram bots and small services that run scheduled or repetitive work." },
+  ],
+  skills: [
+    "TypeScript", "JavaScript", "Python", "Swift", "React", "Next.js", "Vite", "Tailwind CSS", "Node.js", "Express",
+    "Zod", "OpenAPI", "REST APIs", "JWT & API keys", "PostgreSQL", "Supabase", "MongoDB", "Firebase", "Vitest",
+    "Supertest", "Docker", "Git", "Vercel",
+  ],
+  education: { degree: "Bachelor of Computer Applications", period: "From 2023" },
+};

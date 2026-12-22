@@ -1,0 +1,793 @@
+/* The frame every page shares, then the homepage. It does not use the pixel
+   design system (only the 404 page does), so it resets the few
+   global rules that would leak in (font smoothing, cursors, focus ring). */
+
+.root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #737373;
+  --line-color: #e5e5e5;
+  --subtle: #f5f5f5;
+  --blue: #3b82f6;
+  --link: #2563eb;
+  position: relative;
+  flex: 1;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--home-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+:global(html.dark[data-chosen]) .root {
+  --bg: #121212;
+  --fg: #fafafa;
+  --muted: #a1a1a1;
+  --line-color: #2a2a2a;
+  --subtle: #1c1c1c;
+  --link: #60a5fa;
+}
+:global(html):has(.root) {
+  -webkit-font-smoothing: antialiased;
+  cursor: auto;
+}
+:global(body):has(.root) {
+  background: #ffffff;
+}
+:global(html.dark[data-chosen] body):has(.root) {
+  background: #121212;
+}
+.root a,
+.root button,
+.root summary {
+  cursor: pointer;
+}
+.root :focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: calc(4px * var(--squircle, 1));
+}
+.root ::selection {
+  background: color-mix(in srgb, var(--blue) 25%, transparent);
+}
+.root section[id],
+.root footer {
+  scroll-margin-top: 80px;
+}
+
+/* Squircle corners. A squircle hugs its corner tighter than an arc of the same
+   radius, so radii grow to match. Browsers without corner-shape keep plain
+   rounded corners. Real circles opt out with corner-shape: round. */
+@supports (corner-shape: squircle) {
+  .root {
+    --squircle: 1.7;
+  }
+  :where(.root *, .root *::before, .root *::after) {
+    corner-shape: squircle;
+  }
+}
+
+/* ── Frame: column, hatched gutters, side rails ───────────────────────── */
+.column {
+  position: relative;
+  max-width: 768px;
+  min-height: 100%;
+  margin: 0 auto;
+}
+.column::before,
+.column::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  border-inline: 1px solid color-mix(in srgb, var(--line-color) 50%, transparent);
+  background: repeating-linear-gradient(315deg, color-mix(in srgb, var(--fg) 7%, transparent) 0 1px, transparent 1px 7px);
+  pointer-events: none;
+}
+.column::before {
+  right: 100%;
+}
+.column::after {
+  left: 100%;
+}
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+}
+.railLeft {
+  left: calc(50% - 540px);
+}
+.railRight {
+  left: calc(50% + 500px);
+}
+.rail > div {
+  position: sticky;
+  top: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(transparent, var(--muted), transparent);
+}
+.email {
+  writing-mode: vertical-rl;
+  font: 11px var(--home-mono), monospace;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  min-height: 57px;
+  padding: 0 24px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  border-bottom: 1px solid var(--line-color);
+  backdrop-filter: blur(8px);
+}
+.brand {
+  font-family: var(--home-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+}
+.nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-left: auto;
+  font-size: 15.2px;
+  color: var(--muted);
+}
+.nav a:hover,
+.nav a[aria-current] {
+  color: var(--fg);
+}
+.nav a[aria-current="page"] {
+  box-shadow: 0 2px 0 var(--fg);
+}
+/* Placed under the current section's link by motion.tsx. */
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--fg);
+  visibility: hidden;
+  pointer-events: none;
+}
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.headerIcons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.headerIcons::before {
+  content: "";
+  width: 1px;
+  height: 16px;
+  background: var(--line-color);
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+.themeButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.main {
+  padding: 32px 24px 64px;
+}
+
+/* ── Intro ────────────────────────────────────────────────────────────── */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--line-color);
+  border-radius: calc(16px * var(--squircle, 1));
+  background: var(--subtle);
+  object-fit: cover;
+  font: 500 24px var(--home-head), sans-serif;
+}
+.who h1 {
+  font-size: 34.4px;
+  font-weight: 600;
+  line-height: 41px;
+  letter-spacing: -0.025em;
+}
+.who p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.who p span {
+  color: var(--fg);
+}
+.bio {
+  max-width: 576px;
+  margin-top: 24px;
+  line-height: 1.625;
+}
+.note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.note a {
+  color: var(--fg);
+}
+.accent {
+  color: var(--link);
+}
+.note .accent {
+  color: var(--link);
+}
+.strong {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 3px;
+}
+a.strong:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Hand-drawn underline. */
+.mark {
+  position: relative;
+  white-space: nowrap;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.16em;
+  height: 0.32em;
+  background: var(--blue);
+  clip-path: inset(-2px calc((1 - var(--draw, 1)) * 100%) -2px 0);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.2C12 3.1 21 7.9 33 5.4S52 2.8 63 5.9s22-2.6 35-.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.facts li {
+  display: flex;
+  gap: 10px;
+}
+.facts svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.profiles {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────── */
+.band {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 20px;
+  margin: 62px 0 38px;
+}
+.band span {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 16%, transparent) 62%, color-mix(in srgb, var(--blue) 65%, transparent));
+}
+.band span {
+  clip-path: inset(0 0 0 calc((1 - var(--grow, 1)) * 100%));
+}
+.band span:last-child {
+  transform: scaleX(-1);
+}
+.band i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--blue);
+  outline: 4px solid color-mix(in srgb, var(--blue) 18%, transparent);
+  transform: rotate(calc(45deg - (1 - var(--grow, 1)) * 180deg)) scale(0.6);
+}
+
+.h2 {
+  font: 500 20px / 28px var(--home-head), sans-serif;
+  letter-spacing: -0.025em;
+}
+.h2::after {
+  content: "";
+  display: inline-block;
+  margin-left: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--blue);
+}
+.serif {
+  font: italic 500 22px / 28px var(--home-serif), Georgia, serif;
+}
+.sub {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px;
+}
+.more {
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* ── Experience ───────────────────────────────────────────────────────── */
+.job {
+  margin-top: 24px;
+  padding: 14px 12px;
+  font-family: var(--home-ui), system-ui, sans-serif;
+}
+.job summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  list-style: none;
+}
+.job summary::-webkit-details-marker {
+  display: none;
+}
+.jobMark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-color);
+  border-radius: calc(8px * var(--squircle, 1));
+  font: 13px var(--home-mono), monospace;
+  color: var(--link);
+}
+.jobName {
+  display: grid;
+  flex: 1 1 200px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.jobName strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--fg);
+}
+.period {
+  font: 11px var(--home-mono), monospace;
+  color: var(--muted);
+}
+.chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-color);
+  border-radius: calc(8px * var(--squircle, 1));
+  color: var(--muted);
+}
+.job[open] .chevron svg {
+  transform: rotate(180deg);
+}
+.jobBody {
+  margin: 14px 0 0 54px;
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--muted);
+}
+.jobBody > ul:not(.chips) {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding-left: 16px;
+  list-style: disc;
+}
+.jobBody li :is(a, span) {
+  font-weight: 500;
+  color: var(--fg);
+}
+.jobBody .chips {
+  margin-top: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--line-color);
+  border-radius: calc(6px * var(--squircle, 1));
+  font: 12px var(--home-ui), system-ui, sans-serif;
+  color: var(--muted);
+}
+.skills {
+  gap: 8px;
+  margin-top: 22px;
+}
+/* Draggable raises a dragged tag's z-index. Keeping that inside the section
+   stops tags drawing over the sticky header. */
+.playground {
+  position: relative;
+  isolation: isolate;
+}
+/* Solid, so a thrown tag covers the ones it lands on. */
+.skills .chip {
+  background: var(--bg);
+}
+.reset {
+  position: relative;
+  z-index: 100000; /* stays clickable under a thrown tag */
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 13px var(--home-ui), system-ui, sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+}
+.reset:hover {
+  color: var(--fg);
+}
+
+/* ── Projects ─────────────────────────────────────────────────────────── */
+.group {
+  margin: 30px 0 12px;
+  font: 500 14px var(--home-head), sans-serif;
+  color: var(--muted);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 32px 22px;
+}
+.card {
+  display: block;
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line-color);
+  border-radius: calc(12px * var(--squircle, 1));
+  background: var(--subtle);
+}
+.shot > img {
+  object-fit: cover;
+  object-position: left top;
+}
+.shot > img.centered {
+  object-position: center top;
+}
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font: 500 12px / 18px var(--home-ui), system-ui, sans-serif;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+.plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 9%, transparent) 1px, transparent 1px);
+  background-size: 9px 9px;
+  font: 500 18px var(--home-head), sans-serif;
+}
+.badges {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 4px;
+}
+.badges > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  corner-shape: round;
+  background: #ffffff;
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cardTitle span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-color);
+  border-radius: calc(6px * var(--squircle, 1));
+  font: 600 11px var(--home-ui), sans-serif;
+}
+.cardTitle h4 {
+  font: 500 16px / 22px var(--home-head), sans-serif;
+}
+.status {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.blurb {
+  margin-top: 2px;
+  font: 12.5px / 19px var(--home-ui), system-ui, sans-serif;
+  color: var(--muted);
+}
+
+/* ── Services, education, commits ─────────────────────────────────────── */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.services li {
+  padding: 14px 16px;
+  border: 1px solid var(--line-color);
+  border-radius: calc(12px * var(--squircle, 1));
+}
+.services span {
+  font: 11px var(--home-mono), monospace;
+  color: var(--muted);
+}
+.services h3 {
+  margin: 8px 0 4px;
+  font: 500 15px var(--home-head), sans-serif;
+}
+.services p {
+  font: 12.5px / 19px var(--home-ui), system-ui, sans-serif;
+  color: var(--muted);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin-top: 20px;
+  padding: 0 16px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  font: 500 14px var(--home-head), sans-serif;
+}
+.pill:hover {
+  background: var(--subtle);
+}
+.school {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-family: var(--home-ui), system-ui, sans-serif;
+}
+.school > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-color);
+  border-radius: 50%;
+  corner-shape: round;
+  font: 10px var(--home-mono), monospace;
+  color: var(--muted);
+}
+.school h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.school p {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+}
+/* rtl on the scroller so a narrow screen opens on the latest weeks. */
+.graphScroll {
+  overflow-x: auto;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  direction: rtl;
+}
+.graph {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 10px);
+  grid-auto-columns: 10px;
+  gap: 3px;
+  width: max-content;
+  margin-right: auto;
+  direction: ltr;
+}
+.graph i {
+  border-radius: calc(2px * var(--squircle, 1));
+  background: var(--subtle);
+}
+.graph i[data-level="1"] {
+  background: color-mix(in srgb, var(--blue) 30%, var(--bg));
+}
+.graph i[data-level="2"] {
+  background: color-mix(in srgb, var(--blue) 55%, var(--bg));
+}
+.graph i[data-level="3"] {
+  background: color-mix(in srgb, var(--blue) 80%, var(--bg));
+}
+.graph i[data-level="4"] {
+  background: var(--link);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.footer {
+  padding: 32px 24px 36px;
+  border-top: 1px solid var(--line-color);
+  font-size: 14px;
+  color: var(--muted);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+}
+.columns h2 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.columns a {
+  display: block;
+  line-height: 28px;
+}
+.columns a:hover {
+  color: var(--fg);
+}
+.footer > p {
+  margin-top: 32px;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .rail {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .column::before,
+  .column::after {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .header {
+    padding: 8px 20px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+  .headerIcons {
+    gap: 6px;
+    margin-left: auto;
+  }
+  .headerIcons::before {
+    display: none;
+  }
+  .jobBody {
+    margin-left: 0;
+  }
+}
+
+/* What GSAP draws in starts empty, but only when it can run: with scripts off
+   or reduced motion the underlines and dividers are simply there. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .mark {
+    --draw: 0;
+  }
+  .band {
+    --grow: 0;
+  }
+}
+
+@media print {
+  .root {
+    --bg: #ffffff !important;
+    --fg: #000000 !important;
+    --muted: #444444 !important;
+    --line-color: #cccccc !important;
+    --link: #000000 !important;
+  }
+  .header,
+  .rail,
+  .footer,
+  .column::before,
+  .column::after {
+    display: none;
+  }
+  .column {
+    max-width: none;
+  }
+  .main {
+    padding: 0;
+  }
+}
