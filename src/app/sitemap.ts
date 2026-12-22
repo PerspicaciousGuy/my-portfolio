@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site.url },
     { url: `${site.url}/blog` },
     { url: `${site.url}/resume` },
+    { url: `${site.url}/play` },
     ...getCaseStudySlugs().map((slug) => ({ url: `${site.url}/work/${slug}` })),
     ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.date) })),
   ];

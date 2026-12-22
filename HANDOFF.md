@@ -21,6 +21,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 - **Commit graph** (`commits.tsx`) names the day under the pointer. **Email** (`copy-email.tsx`) copies on click; the "Email me" links still open the mail app.
 - **Type:** three fonts. Lora italic for headings, Geist for everything else, Geist Mono for dates and code.
 - **Social icons** (`Profiles` in `frame.tsx`): grey, filled with the brand colour on hover. GitHub and X turn white in the dark theme.
+- **Game** (`needle.tsx`, on `/play` and under the 404 links): "Thread the needle", a canvas game. `EYES` holds each letter's opening, measured from Lora; a new letter needs its numbers. The best score is in localStorage (`hb-thread-best`).
 - **Closing line** (`closing.tsx`): "Have something to build?" as Lora outlines, so the thread can pass behind half the letters. Changing the words means making new outlines. It draws with the same `data-art` code as the blog drawings (`data-slow`).
 - **Homepage spacing:** two dividers only (after the intro, after Projects); other sections use `.section`, and Projects has a larger heading and more room (`.roomy`).
 - **Squircle corners:** `corner-shape: squircle` with larger radii through `--squircle` in `home.module.css`. Browsers without it show plain rounded corners. Circles set `corner-shape: round`.
@@ -28,7 +29,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 The homepage's GSAP effects are all in `src/components/home/motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), a menu underline that follows the section, section headings that rise into place, skill tags to drag and throw (Draggable and InertiaPlugin; sideways only on touch so swipes still scroll; a "Put them back" button appears). Effects far down the page are set up only when they come near the screen (`whenNear`), and the commit squares are a CSS animation, because preparing it all at load froze phones for about 4 s. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT. On the inner pages the same file also draws the post drawings, tilts the case-study screenshot upright, sweeps the highlighter, fills the reading bar and marks the current chapter in the contents list.
 
 ## Last Action
-Social icons take their brand colour on hover. On branch `ccr-ef219bef-t9yfes`, not merged. Next.js 16.5.3 and React 19.3.1 are live as PR #31. ExerciseDB\'s test count is 304 in 43 files; the July blog posts keep 116, which was true when they were written.
+Added the game "Thread the needle" (`/play`, the 404 page, footer link, share card). Before it, the social icons got their brand colours (PR #32) and Next.js went to 16.5.3 (PR #31).
 
 ## In Progress
 None.
