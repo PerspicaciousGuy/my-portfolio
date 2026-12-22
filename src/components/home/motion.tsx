@@ -17,12 +17,12 @@ const MOTION = "(prefers-reduced-motion: no-preference)";
 const POINTER = `${MOTION} and (hover: hover) and (pointer: fine)`;
 
 /**
- * The homepage's GSAP effects. The page itself stays server-rendered; this
- * wraps it and finds its targets by data attribute. The CSS hides what will be
+ * The site's GSAP effects. The pages themselves stay server-rendered; this
+ * wraps them and finds its targets by data attribute. The CSS hides what will be
  * drawn in (underlines, divider lines) only when scripts run and motion is
  * allowed, so without either the page is complete and still.
  */
-export function HomeMotion({ className, children }: { className: string; children: ReactNode }) {
+export function Motion({ className, children }: { className: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -68,7 +68,60 @@ export function HomeMotion({ className, children }: { className: string; childre
       const remeasure = () => place(links[sections.findIndex((t) => t.isActive)], false);
       ScrollTrigger.addEventListener("refresh", remeasure);
 
+      // The chapter list beside an article marks the chapter being read.
+      all<HTMLAnchorElement>("[data-toc] a").forEach((link) => {
+        ScrollTrigger.create({
+          trigger: root.current!.querySelector(link.hash),
+          start: "top 35%",
+          end: "bottom 35%",
+          onToggle: (self) => (self.isActive ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current")),
+        });
+      });
+      all("[data-progress]").forEach((bar) => {
+        gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
+      });
+
       media.add(MOTION, (_, contextSafe) => {
+        // Line art draws itself when it comes into view, and again on hover.
+        // An observer, because filtering the blog list moves rows without a scroll.
+        const draw = contextSafe!((art: Element) => {
+          const lines = art.querySelectorAll("[data-draw]");
+          gsap
+            .timeline({ defaults: { overwrite: true } })
+            .fromTo(lines, { "--d": 0 }, { "--d": 1, duration: 1.1, ease: "power2.inOut", stagger: { amount: 0.7 } })
+            .fromTo(art.querySelectorAll("[data-pop]"), { "--p": 0 }, { "--p": 1, duration: 0.45, ease: "back.out(2.5)", stagger: { amount: 0.5 } }, 0.7);
+        }) as (art: Element) => void;
+        const seen = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              seen.unobserve(entry.target);
+              draw(entry.target);
+            }),
+          { threshold: 0.3 },
+        );
+        all<SVGElement>("[data-art]").forEach((art) => seen.observe(art));
+        const replay = (event: Event) => {
+          const art = (event.currentTarget as Element).querySelector("[data-art]");
+          if (art && !gsap.isTweening(art.querySelectorAll("[data-draw]"))) draw(art);
+        };
+        const replays = all("[data-replay]");
+        if (window.matchMedia("(hover: hover)").matches) replays.forEach((link) => link.addEventListener("pointerenter", replay));
+
+        // A marker runs over key sentences as they are reached.
+        all("[data-key]").forEach((text) => {
+          gsap.fromTo(text, { "--draw": 0 }, { "--draw": 1, duration: 0.9, ease: "power2.inOut", scrollTrigger: { trigger: text, start: "clamp(top 78%)", once: true } });
+        });
+
+        // The case study screenshot lies back, then stands up as the page scrolls.
+        all("[data-stage]").forEach((stage) => {
+          gsap.fromTo(
+            stage.querySelector("[data-screen]"),
+            { rotateX: 22, scale: 0.86, y: 0 },
+            { rotateX: 0, scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: stage, start: "clamp(top 75%)", end: "clamp(top 12%)", scrub: 0.5 } },
+          );
+        });
+
         // Underlines draw themselves, and draw again on hover.
         const marks = all("[data-mark]");
         gsap.fromTo(marks, { "--draw": 0 }, { "--draw": 1, duration: 0.6, delay: 0.2, stagger: 0.18, ease: "power1.inOut" });
@@ -114,13 +167,18 @@ export function HomeMotion({ className, children }: { className: string; childre
           });
         });
 
-        return () => marks.forEach((mark) => mark.removeEventListener("pointerenter", redraw));
+        return () => {
+          seen.disconnect();
+          replays.forEach((link) => link.removeEventListener("pointerenter", replay));
+          marks.forEach((mark) => mark.removeEventListener("pointerenter", redraw));
+        };
       });
 
       // Skill tags can be dragged and thrown. On touch they only move sideways,
       // so that swiping up or down over them still scrolls the page.
       media.add({ fine: `${MOTION} and (pointer: fine)`, coarse: `${MOTION} and (pointer: coarse)` }, (context, contextSafe) => {
-        const area = root.current!.querySelector<HTMLElement>("#skills")!;
+        const area = root.current!.querySelector<HTMLElement>("#skills");
+        if (!area) return;
         const reset = area.querySelector<HTMLButtonElement>("[data-reset]")!;
         const tags = all("[data-skills] > li");
         const drags = Draggable.create(tags, {

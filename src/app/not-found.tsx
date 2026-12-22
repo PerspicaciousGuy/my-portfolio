@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
+import { Nav } from "@/components/nav";
+import { PixelWorld } from "@/components/pixel/pixel-world";
 import { NotFoundGame } from "@/components/pixel/not-found-game";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -8,6 +10,8 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <>
+      <PixelWorld />
+      <Nav />
       <main className="px-wrap relative z-[1] flex-1 pb-10 pt-14 text-center">
         <h1 className="m-0 font-display text-[clamp(96px,16vw,168px)] font-bold leading-none text-accent [text-shadow:8px_8px_0_rgb(var(--shade))]">
           404

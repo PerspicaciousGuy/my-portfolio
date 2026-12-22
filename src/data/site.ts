@@ -189,17 +189,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Sessionbook",
-    slug: "sessionbook",
+    name: "TraderLark",
+    slug: "traderlark",
     blurb: "A trading journal for forex and prop traders: it records every trade, totals your mistakes and setups, and ends each week with one action.",
     description:
-      "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journal data stays in the browser. A NestJS and Prisma API exists but the interface does not use it yet.",
-    stack: ["Next.js", "React", "TypeScript", "Vitest", "Playwright", "NestJS", "Prisma"],
+      "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journals are stored in Supabase (Postgres, Auth and Storage) behind row-level security.",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Vitest", "Playwright"],
     live: "https://openzilla.vercel.app",
     art: "journal",
     highlight: true,
     metrics: [
-      { label: "Data", value: "Stays in your browser" },
+      { label: "Data", value: "Supabase, row-level security" },
       { label: "Import", value: "CSV, every row reconciled" },
       { label: "Checks", value: "Vitest + Playwright" },
       { label: "Status", value: "Live" },
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     art: "api",
     blurb: "A metered, production API product — catalog, incremental sync, API keys, billing, dashboard and docs.",
     description:
-      "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 221 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 116 tests. You can run real requests against it from the case study.",
+      "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 495 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 116 tests. You can run real requests against it from the case study.",
     stack: ["Node.js", "Express", "PostgreSQL", "Supabase", "Zod", "Vitest", "OpenAPI", "Vue"],
     repo: "https://github.com/PerspicaciousGuy/exercises-api",
     live: "https://docs.harshitbishnoi.dev",

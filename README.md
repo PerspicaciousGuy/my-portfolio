@@ -53,17 +53,18 @@ Put them in `.env.local` for local development.
 
 ## Two designs
 
-The homepage (`components/home`) is a light, single-column page with its own
-fonts and CSS module. Every other page still uses the pixel design below;
-`components/pixel-only.tsx` keeps its chrome off the homepage.
+Every page is a light, single-column page with its own fonts and CSS modules:
+the shared frame, the homepage and the motion are in `components/home`, the
+blog, case studies and résumé in `components/pages`. Only the 404 page still
+uses the pixel design below.
 
 ## The pixel world
 
-Those pages are a night city that reacts to the visitor. Everything is original
+The 404 page is a night city that reacts to the visitor. Everything is original
 pixel art drawn in code (no image files), and every moving part owns its own
 timers and listeners.
 
-- **Theme:** night (default here; the homepage is light until a theme is picked), auto (follows the visitor's clock) and day, from
+- **Theme:** night (default here; the other pages are light until a theme is picked), auto (follows the visitor's clock) and day, from
   `src/lib/theme.ts` and `use-theme.ts`. An inline script sets the `dark`
   class before first paint.
 - **Backdrop** (`components/pixel/backdrop.tsx`, `styles/backdrop.css`): sky,

@@ -1,4 +1,5 @@
-/* The homepage. It does not use the pixel design system, so it resets the few
+/* The frame every page shares, then the homepage. It does not use the pixel
+   design system (only the 404 page does), so it resets the few
    global rules that would leak in (font smoothing, cursors, focus ring). */
 
 .root {
@@ -43,7 +44,7 @@
 .root :focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: calc(4px * var(--squircle, 1));
 }
 .root ::selection {
   background: color-mix(in srgb, var(--blue) 25%, transparent);
@@ -51,6 +52,18 @@
 .root section[id],
 .root footer {
   scroll-margin-top: 80px;
+}
+
+/* Squircle corners. A squircle hugs its corner tighter than an arc of the same
+   radius, so radii grow to match. Browsers without corner-shape keep plain
+   rounded corners. Real circles opt out with corner-shape: round. */
+@supports (corner-shape: squircle) {
+  .root {
+    --squircle: 1.7;
+  }
+  :where(.root *, .root *::before, .root *::after) {
+    corner-shape: squircle;
+  }
 }
 
 /* ── Frame: column, hatched gutters, side rails ───────────────────────── */
@@ -142,7 +155,10 @@
 .nav a[aria-current] {
   color: var(--fg);
 }
-/* Placed under the current section's link by home-motion.tsx. */
+.nav a[aria-current="page"] {
+  box-shadow: 0 2px 0 var(--fg);
+}
+/* Placed under the current section's link by motion.tsx. */
 .indicator {
   position: absolute;
   top: 0;
@@ -152,6 +168,14 @@
   background: var(--fg);
   visibility: hidden;
   pointer-events: none;
+}
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 .headerIcons {
   display: flex;
@@ -196,7 +220,7 @@
   width: 80px;
   height: 80px;
   border: 1px solid var(--line-color);
-  border-radius: 16px;
+  border-radius: calc(16px * var(--squircle, 1));
   background: var(--subtle);
   object-fit: cover;
   font: 500 24px var(--home-head), sans-serif;
@@ -322,6 +346,7 @@ a.strong:hover {
   width: 5px;
   height: 5px;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--blue);
 }
 .serif {
@@ -370,7 +395,7 @@ a.strong:hover {
   width: 40px;
   height: 40px;
   border: 1px solid var(--line-color);
-  border-radius: 8px;
+  border-radius: calc(8px * var(--squircle, 1));
   font: 13px var(--home-mono), monospace;
   color: var(--link);
 }
@@ -398,7 +423,7 @@ a.strong:hover {
   width: 28px;
   height: 28px;
   border: 1px solid var(--line-color);
-  border-radius: 8px;
+  border-radius: calc(8px * var(--squircle, 1));
   color: var(--muted);
 }
 .job[open] .chevron svg {
@@ -437,7 +462,7 @@ a.strong:hover {
   height: 24px;
   padding: 0 9px;
   border: 1px solid var(--line-color);
-  border-radius: 6px;
+  border-radius: calc(6px * var(--squircle, 1));
   font: 12px var(--home-ui), system-ui, sans-serif;
   color: var(--muted);
 }
@@ -488,7 +513,7 @@ a.strong:hover {
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--line-color);
-  border-radius: 12px;
+  border-radius: calc(12px * var(--squircle, 1));
   background: var(--subtle);
 }
 .shot > img {
@@ -535,6 +560,7 @@ a.strong:hover {
   height: 22px;
   border: 1px solid #e5e5e5;
   border-radius: 50%;
+  corner-shape: round;
   background: #ffffff;
 }
 .cardTitle {
@@ -551,7 +577,7 @@ a.strong:hover {
   width: 20px;
   height: 20px;
   border: 1px solid var(--line-color);
-  border-radius: 6px;
+  border-radius: calc(6px * var(--squircle, 1));
   font: 600 11px var(--home-ui), sans-serif;
 }
 .cardTitle h4 {
@@ -579,7 +605,7 @@ a.strong:hover {
 .services li {
   padding: 14px 16px;
   border: 1px solid var(--line-color);
-  border-radius: 12px;
+  border-radius: calc(12px * var(--squircle, 1));
 }
 .services span {
   font: 11px var(--home-mono), monospace;
@@ -622,6 +648,7 @@ a.strong:hover {
   height: 36px;
   border: 1px solid var(--line-color);
   border-radius: 50%;
+  corner-shape: round;
   font: 10px var(--home-mono), monospace;
   color: var(--muted);
 }
@@ -653,7 +680,7 @@ a.strong:hover {
   direction: ltr;
 }
 .graph i {
-  border-radius: 2px;
+  border-radius: calc(2px * var(--squircle, 1));
   background: var(--subtle);
 }
 .graph i[data-level="1"] {
@@ -739,5 +766,28 @@ a.strong:hover {
   }
   .band {
     --grow: 0;
+  }
+}
+
+@media print {
+  .root {
+    --bg: #ffffff !important;
+    --fg: #000000 !important;
+    --muted: #444444 !important;
+    --line-color: #cccccc !important;
+    --link: #000000 !important;
+  }
+  .header,
+  .rail,
+  .footer,
+  .column::before,
+  .column::after {
+    display: none;
+  }
+  .column {
+    max-width: none;
+  }
+  .main {
+    padding: 0;
   }
 }
