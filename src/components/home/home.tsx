@@ -50,7 +50,7 @@ function Chips({ names }: { names: string[] }) {
 
 function Profiles() {
   return profiles.map((link) => (
-    <a key={link.label} href={link.href} aria-label={link.label} className={s.icon}>
+    <a key={link.label} href={link.href} aria-label={link.label} className={s.icon} data-magnet>
       <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
     </a>
   ));
@@ -127,7 +127,7 @@ function Commits({ weeks }: { weeks: number[][] }) {
 
   return (
     <section aria-labelledby="commits">
-      <h2 id="commits" className={s.h2}>
+      <h2 id="commits" className={s.h2} data-split>
         A year in commits
       </h2>
       <p className={s.sub}>{total.toLocaleString("en-US")} contributions on GitHub in the last year.</p>
@@ -179,7 +179,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           </nav>
           <div className={s.headerIcons}>
             {profiles.slice(0, 2).map((link) => (
-              <a key={link.label} href={link.href} aria-label={link.label} className={s.icon}>
+              <a key={link.label} href={link.href} aria-label={link.label} className={s.icon} data-magnet>
                 <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
               </a>
             ))}
@@ -229,7 +229,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           <Divider />
 
           <section id="experience" aria-labelledby="experience-title">
-            <h2 id="experience-title" className={s.h2}>
+            <h2 id="experience-title" className={s.h2} data-split>
               Experience
             </h2>
             <details className={s.job} open>
@@ -268,7 +268,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
 
           <section id="work" aria-labelledby="work-title">
             <div className={s.headRow}>
-              <h2 id="work-title" className={s.h2}>
+              <h2 id="work-title" className={s.h2} data-split>
                 Projects
               </h2>
               <a href={socials.find((link) => link.label === "GitHub")!.href} className={s.more}>
@@ -293,7 +293,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           <Divider />
 
           <section id="services" aria-labelledby="services-title">
-            <h2 id="services-title" className={s.h2}>
+            <h2 id="services-title" className={s.h2} data-split>
               Services I offer
             </h2>
             <p className={s.sub}>Freelance work I take directly, by email.</p>
@@ -313,11 +313,16 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
 
           <Divider />
 
-          <section id="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title" className={s.h2}>
-              Skills
-            </h2>
-            <ul className={`${s.chips} ${s.skills}`}>
+          <section id="skills" aria-labelledby="skills-title" className={s.playground}>
+            <div className={s.headRow}>
+              <h2 id="skills-title" className={s.h2} data-split>
+                Skills
+              </h2>
+              <button type="button" className={s.reset} data-reset hidden>
+                Put them back
+              </button>
+            </div>
+            <ul className={`${s.chips} ${s.skills}`} data-skills>
               <Chips names={home.skills} />
             </ul>
           </section>
@@ -325,7 +330,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           <Divider />
 
           <section aria-labelledby="education-title">
-            <h2 id="education-title" className={`${s.h2} ${s.serif}`}>
+            <h2 id="education-title" className={`${s.h2} ${s.serif}`} data-split>
               Education
             </h2>
             <div className={s.school}>

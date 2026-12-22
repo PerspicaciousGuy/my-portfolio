@@ -312,14 +312,13 @@ a.strong:hover {
 }
 
 .h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
   font: 500 20px / 28px var(--home-head), sans-serif;
   letter-spacing: -0.025em;
 }
 .h2::after {
   content: "";
+  display: inline-block;
+  margin-left: 6px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -445,6 +444,29 @@ a.strong:hover {
 .skills {
   gap: 8px;
   margin-top: 22px;
+}
+/* Draggable raises a dragged tag's z-index. Keeping that inside the section
+   stops tags drawing over the sticky header. */
+.playground {
+  position: relative;
+  isolation: isolate;
+}
+/* Solid, so a thrown tag covers the ones it lands on. */
+.skills .chip {
+  background: var(--bg);
+}
+.reset {
+  position: relative;
+  z-index: 100000; /* stays clickable under a thrown tag */
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 13px var(--home-ui), system-ui, sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+}
+.reset:hover {
+  color: var(--fg);
 }
 
 /* ── Projects ─────────────────────────────────────────────────────────── */

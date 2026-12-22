@@ -3,9 +3,12 @@
 import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { Draggable } from "gsap/Draggable";
+import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, Draggable, InertiaPlugin, SplitText);
 
 type Handler = (event: PointerEvent) => void;
 
@@ -95,7 +98,91 @@ export function HomeMotion({ className, children }: { className: string; childre
           });
         }
 
+        // Section headings assemble from scattered letters, then go back to plain text.
+        all("[data-split]").forEach((heading) => {
+          const split = SplitText.create(heading, { type: "words,chars" });
+          gsap.from(split.chars, {
+            opacity: 0,
+            x: () => gsap.utils.random(-30, 30),
+            y: () => gsap.utils.random(-30, 30),
+            rotation: () => gsap.utils.random(-90, 90),
+            duration: 0.5,
+            ease: "back.out(1.5)",
+            stagger: 0.04,
+            scrollTrigger: { trigger: heading, start: "clamp(top 88%)", once: true },
+            onComplete: () => split.revert(),
+          });
+        });
+
         return () => marks.forEach((mark) => mark.removeEventListener("pointerenter", redraw));
+      });
+
+      // Skill tags can be dragged and thrown. On touch they only move sideways,
+      // so that swiping up or down over them still scrolls the page.
+      media.add({ fine: `${MOTION} and (pointer: fine)`, coarse: `${MOTION} and (pointer: coarse)` }, (context, contextSafe) => {
+        const area = root.current!.querySelector<HTMLElement>("#skills")!;
+        const reset = area.querySelector<HTMLButtonElement>("[data-reset]")!;
+        const tags = all("[data-skills] > li");
+        const drags = Draggable.create(tags, {
+          type: context.conditions!.coarse ? "x" : "x,y",
+          bounds: area,
+          inertia: true,
+          edgeResistance: 0.75,
+          cursor: "grab",
+          activeCursor: "grabbing",
+          onDragStart: () => {
+            reset.hidden = false;
+          },
+        });
+
+        const putBack = contextSafe!(() => {
+          reset.hidden = true;
+          gsap.to(tags, { x: 0, y: 0, duration: 0.6, ease: "back.out(1.2)", overwrite: true });
+        }) as () => void;
+        // A new width reflows the rows, so thrown offsets no longer mean anything.
+        let width = window.innerWidth;
+        const resized = () => {
+          if (window.innerWidth === width) return;
+          width = window.innerWidth;
+          reset.hidden = true;
+          gsap.set(tags, { x: 0, y: 0, overwrite: true });
+        };
+        reset.addEventListener("click", putBack);
+        window.addEventListener("resize", resized);
+        return () => {
+          reset.removeEventListener("click", putBack);
+          window.removeEventListener("resize", resized);
+          reset.hidden = true;
+          drags.forEach((drag) => drag.kill());
+          gsap.set(tags, { clearProps: "all" });
+        };
+      });
+
+      // Social icons lean toward a cursor that comes close.
+      media.add(POINTER, (_, contextSafe) => {
+        const magnets = all("[data-magnet]").map((icon) => ({
+          icon,
+          x: gsap.quickTo(icon, "x", { duration: 0.4, ease: "power3" }),
+          y: gsap.quickTo(icon, "y", { duration: 0.4, ease: "power3" }),
+        }));
+        const pull = contextSafe!((event: PointerEvent) => {
+          magnets.forEach(({ icon, x, y }) => {
+            const box = icon.getBoundingClientRect();
+            // Measured from where the icon rests, not from where it has been pulled to.
+            const dx = event.clientX - (box.x + box.width / 2 - Number(gsap.getProperty(icon, "x")));
+            const dy = event.clientY - (box.y + box.height / 2 - Number(gsap.getProperty(icon, "y")));
+            const near = box.width > 0 && Math.hypot(dx, dy) < 56;
+            x(near ? dx * 0.4 : 0);
+            y(near ? dy * 0.4 : 0);
+          });
+        }) as Handler;
+        const rest = contextSafe!(() => magnets.forEach(({ x, y }) => (x(0), y(0)))) as () => void;
+        window.addEventListener("pointermove", pull);
+        document.documentElement.addEventListener("pointerleave", rest);
+        return () => {
+          window.removeEventListener("pointermove", pull);
+          document.documentElement.removeEventListener("pointerleave", rest);
+        };
       });
 
       // Project cards: the screenshot leans toward the cursor and a "View" tag follows it.
