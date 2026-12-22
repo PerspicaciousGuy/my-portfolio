@@ -8,6 +8,7 @@ import { StructuredData } from "@/components/structured-data";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 import { PixelWorld } from "@/components/pixel/pixel-world";
 import { Nav } from "@/components/nav";
+import { PixelOnly } from "@/components/pixel-only";
 import "./globals.css";
 
 // Pixel display face for headings and labels, pixel mono for everything else.
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   openGraph: {
@@ -71,8 +72,10 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
-          <PixelWorld />
-          <Nav />
+          <PixelOnly>
+            <PixelWorld />
+            <Nav />
+          </PixelOnly>
           {children}
         </ThemeProvider>
         <StructuredData />
