@@ -260,6 +260,58 @@
   width: 28px;
   height: 28px;
 }
+/* The logo is a mask, so the brand colour can rise through it. Above the glow, which would tint it. */
+.social {
+  position: relative;
+  z-index: 2;
+}
+.social span {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: #737373;
+  mask: var(--logo) center / contain no-repeat;
+  forced-color-adjust: none;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.social span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.3s ease-out;
+}
+.social[data-brand="github"] {
+  --brand: #181717;
+}
+.social[data-brand="x"] {
+  --brand: #000000;
+}
+:global(html.dark) .social:is([data-brand="github"], [data-brand="x"]) {
+  --brand: #ffffff;
+}
+.social[data-brand="linkedin"] {
+  --brand: #0a66c2;
+}
+.social[data-brand="instagram"] {
+  --brand: radial-gradient(circle at 28% 105%, #fdd05b 8%, #fd5949 42%, #d6249f 62%, #285aeb 95%);
+}
+.social:is(:hover, :focus-visible, :active) span {
+  transform: translateY(-2px) scale(1.12);
+}
+.social:is(:hover, :focus-visible, :active) span::after {
+  clip-path: inset(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .social span,
+  .social span::after {
+    transition: none;
+  }
+  .social:is(:hover, :focus-visible, :active) span {
+    transform: none;
+  }
+}
 .themeButton svg {
   overflow: visible;
 }
