@@ -13,7 +13,7 @@
   background: var(--bg);
   color: var(--fg);
   font-family: var(--home-sans), system-ui, sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.7;
 }
 :global(html.dark) .root {
@@ -212,7 +212,8 @@
   flex-wrap: wrap;
   gap: 0 14px;
   margin-left: auto;
-  font-size: 15.2px;
+  font-size: 14px;
+  line-height: 28px;
   color: var(--muted);
 }
 .nav a:hover,
@@ -309,13 +310,11 @@
   border-radius: calc(16px * var(--squircle, 1));
   background: var(--subtle);
   object-fit: cover;
-  font: 500 24px var(--home-head), sans-serif;
+  font: italic 500 28px var(--home-serif), Georgia, serif;
 }
 .who h1 {
-  font-size: 34.4px;
-  font-weight: 600;
-  line-height: 41px;
-  letter-spacing: -0.025em;
+  font: italic 500 clamp(34px, 9.4vw, 46px) / 1.1 var(--home-serif), Georgia, serif;
+  letter-spacing: -0.035em;
 }
 .who p {
   margin-top: 4px;
@@ -400,7 +399,7 @@ a.strong:hover {
   align-items: center;
   gap: 12px;
   height: 20px;
-  margin: 62px 0 38px;
+  margin: 72px 0 48px;
 }
 .band span {
   flex: 1;
@@ -422,8 +421,8 @@ a.strong:hover {
 }
 
 .h2 {
-  font: 500 20px / 28px var(--home-head), sans-serif;
-  letter-spacing: -0.025em;
+  font: italic 500 32px / 40px var(--home-serif), Georgia, serif;
+  letter-spacing: -0.03em;
 }
 .h2::after {
   content: "";
@@ -435,8 +434,15 @@ a.strong:hover {
   corner-shape: round;
   background: var(--blue);
 }
-.serif {
-  font: italic 500 22px / 28px var(--home-serif), Georgia, serif;
+.section {
+  margin-top: 72px;
+}
+.roomy {
+  margin-top: 104px;
+}
+.roomy .h2 {
+  font-size: 44px;
+  line-height: 52px;
 }
 .sub {
   margin-top: 6px;
@@ -451,7 +457,7 @@ a.strong:hover {
   gap: 16px;
 }
 .more {
-  font-size: 15px;
+  font-size: 14px;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
   text-underline-offset: 3px;
@@ -461,7 +467,6 @@ a.strong:hover {
 .job {
   margin-top: 24px;
   padding: 14px 12px;
-  font-family: var(--home-ui), system-ui, sans-serif;
 }
 .job summary {
   display: flex;
@@ -549,7 +554,7 @@ a.strong:hover {
   padding: 0 9px;
   border: 1px solid var(--line-color);
   border-radius: calc(6px * var(--squircle, 1));
-  font: 12px var(--home-ui), system-ui, sans-serif;
+  font: 12px var(--home-sans), system-ui, sans-serif;
   color: var(--muted);
 }
 .skills {
@@ -572,7 +577,7 @@ a.strong:hover {
   padding: 0;
   border: 0;
   background: none;
-  font: 13px var(--home-ui), system-ui, sans-serif;
+  font: 13px var(--home-sans), system-ui, sans-serif;
   color: var(--muted);
   cursor: pointer;
 }
@@ -582,14 +587,14 @@ a.strong:hover {
 
 /* ── Projects ─────────────────────────────────────────────────────────── */
 .group {
-  margin: 30px 0 12px;
-  font: 500 14px var(--home-head), sans-serif;
+  margin: 40px 0 14px;
+  font: 500 14px var(--home-sans), system-ui, sans-serif;
   color: var(--muted);
 }
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: 32px 22px;
+  gap: 44px 22px;
 }
 .card {
   display: block;
@@ -665,7 +670,7 @@ a.strong:hover {
   border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
-  font: 500 12px / 18px var(--home-ui), system-ui, sans-serif;
+  font: 500 12px / 18px var(--home-sans), system-ui, sans-serif;
   white-space: nowrap;
   visibility: hidden;
   pointer-events: none;
@@ -676,7 +681,7 @@ a.strong:hover {
   justify-content: center;
   background-image: radial-gradient(color-mix(in srgb, var(--fg) 9%, transparent) 1px, transparent 1px);
   background-size: 9px 9px;
-  font: 500 18px var(--home-head), sans-serif;
+  font: 500 18px var(--home-sans), system-ui, sans-serif;
 }
 .badges {
   position: absolute;
@@ -711,10 +716,10 @@ a.strong:hover {
   height: 20px;
   border: 1px solid var(--line-color);
   border-radius: calc(6px * var(--squircle, 1));
-  font: 600 11px var(--home-ui), sans-serif;
+  font: 600 11px var(--home-sans), system-ui, sans-serif;
 }
 .cardTitle h4 {
-  font: 500 16px / 22px var(--home-head), sans-serif;
+  font: 500 16px / 22px var(--home-sans), system-ui, sans-serif;
 }
 .status {
   margin-top: 2px;
@@ -724,7 +729,7 @@ a.strong:hover {
 }
 .blurb {
   margin-top: 2px;
-  font: 12.5px / 19px var(--home-ui), system-ui, sans-serif;
+  font: 12.5px / 19px var(--home-sans), system-ui, sans-serif;
   color: var(--muted);
 }
 
@@ -746,10 +751,10 @@ a.strong:hover {
 }
 .services h3 {
   margin: 8px 0 4px;
-  font: 500 15px var(--home-head), sans-serif;
+  font: 500 15px var(--home-sans), system-ui, sans-serif;
 }
 .services p {
-  font: 12.5px / 19px var(--home-ui), system-ui, sans-serif;
+  font: 12.5px / 19px var(--home-sans), system-ui, sans-serif;
   color: var(--muted);
 }
 .pill {
@@ -760,7 +765,7 @@ a.strong:hover {
   padding: 0 16px;
   border: 1px solid var(--line-color);
   border-radius: 999px;
-  font: 500 14px var(--home-head), sans-serif;
+  font: 500 14px var(--home-sans), system-ui, sans-serif;
 }
 .pill:hover {
   background: var(--subtle);
@@ -770,7 +775,6 @@ a.strong:hover {
   align-items: center;
   gap: 12px;
   margin-top: 22px;
-  font-family: var(--home-ui), system-ui, sans-serif;
 }
 .school > span {
   display: flex;
@@ -831,7 +835,7 @@ a.strong:hover {
   border-radius: calc(8px * var(--squircle, 1));
   background: var(--fg);
   color: color-mix(in srgb, var(--bg) 72%, var(--fg));
-  font: 12px / 17px var(--home-ui), system-ui, sans-serif;
+  font: 12px / 17px var(--home-sans), system-ui, sans-serif;
   text-align: center;
   transform: translate(-50%, calc(-100% - 8px));
   transition: left 0.12s ease-out, top 0.12s ease-out;
@@ -864,6 +868,44 @@ a.strong:hover {
 }
 .graph i[data-level="4"] {
   background: var(--link);
+}
+
+/* ── The closing line ─────────────────────────────────────────────────── */
+.closing {
+  position: relative;
+  margin: 104px -24px 0;
+}
+.closingArt {
+  height: auto;
+  overflow: visible;
+  fill: var(--fg);
+}
+.closingThread {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4.5px;
+  stroke-linecap: round;
+}
+.socket {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2px;
+}
+.halo {
+  fill: color-mix(in srgb, var(--blue) 18%, transparent);
+}
+/* Centred on the socket, which is 300 down and 44 across in the 768 by 340 drawing. */
+.closing p {
+  position: absolute;
+  top: calc(300% / 3.4);
+  left: 11%;
+  font-size: clamp(16px, 2.8vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  transform: translateY(-50%);
+}
+.closing p a:hover {
+  color: var(--link);
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────── */
@@ -925,6 +967,10 @@ a.strong:hover {
   }
   .jobBody {
     margin-left: 0;
+  }
+  /* The drawing's own margin shrinks with it, so its text lines up again. */
+  .closing {
+    margin-inline: -12px;
   }
 }
 
