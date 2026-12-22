@@ -376,6 +376,8 @@ export type HomeProject = {
     /** A line chart in the screenshot that draws itself: the image's width / height, and where the plot is. */
     chart?: { ratio: number; box: { left: string; top: string; width: string; height: string } };
   };
+  /** Three phone screenshots, left to right, shown fanned out in place of `image`. */
+  phones?: { src: string; alt: string }[];
   /** Keys of `logos`. */
   stack: string[];
   color?: string;
@@ -502,6 +504,11 @@ export const home = {
       name: "FitTrack",
       status: "In development",
       blurb: "A native iOS workout logger and plan coach, written in SwiftUI.",
+      phones: [
+        { src: "/home/fittrack-train.webp", alt: "FitTrack's Train tab with this week's workouts and today's finished session" },
+        { src: "/home/fittrack-row.webp", alt: "Logging a barbell row in FitTrack, with a new record and the rest timer" },
+        { src: "/home/fittrack-plank.webp", alt: "Timing a plank in FitTrack, three seconds over the target" },
+      ],
       stack: ["Swift"],
       color: "#f05138",
     },

@@ -16,6 +16,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 - **Theme switch** (`switchTheme` in `src/lib/theme.ts`): a view transition. Dark floods out of the button in a circle with a blue rim, light sends it back. Instant with reduced motion or in old browsers.
 - **Travelling pictures** (`follow` in `motion.tsx`): a link containing `[data-morph]` carries that picture to the `[data-hero]` of the page it opens. Not React's `<ViewTransition>`: that measures the new page before it scrolls to the top, so links further down never paired. The browser's back button has no such effect.
 - **Card images** (`image` in `site.ts`): `dark` is the dark-theme screenshot (TraderLark and GymPlanner have none), `scenes` are SVGs that play on hover (from the ClaudeCodeThemes repo, MIT), `chart` is where TraderLark's equity curve sits in its screenshot. A new TraderLark screenshot needs new `chart` numbers.
+- **Phone apps** (`phones` in `site.ts`): three screenshots in CSS phone frames that fan out on scroll, used by FitTrack.
 - **Dark theme:** a light follows the cursor (`[data-glow]`, color-dodge, so it lights lines and dots), and the busiest commit days glow.
 - **Commit graph** (`commits.tsx`) names the day under the pointer. **Email** (`copy-email.tsx`) copies on click; the "Email me" links still open the mail app.
 - **Type:** three fonts. Lora italic for headings, Geist for everything else, Geist Mono for dates and code.
@@ -26,7 +27,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 The homepage's GSAP effects are all in `src/components/home/motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), a menu underline that follows the section, section headings that rise into place, skill tags to drag and throw (Draggable and InertiaPlugin; sideways only on touch so swipes still scroll; a "Put them back" button appears). Effects far down the page are set up only when they come near the screen (`whenNear`), and the commit squares are a CSS animation, because preparing it all at load froze phones for about 4 s. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT. On the inner pages the same file also draws the post drawings, tilts the case-study screenshot upright, sweeps the highlighter, fills the reading bar and marks the current chapter in the contents list.
 
 ## Last Action
-Polish pass: three fonts instead of five, serif headings, fewer dividers, more room for Projects and a closing line with the thread. Removed the letter-by-letter headings and the leaning social icons. On branch `ccr-ef219bef-t9yfes`, not merged.
+FitTrack card shows three real screenshots in phone frames, in place of the empty plate. On branch `ccr-ef219bef-t9yfes`, not merged. The polish pass (three fonts, closing line) is live as PR #29.
 
 ## In Progress
 None.
