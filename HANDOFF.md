@@ -4,6 +4,8 @@ Personal Next.js portfolio. The homepage was redesigned again as a clean single-
 ## Current State
 The new homepage is on branch `ccr-ef219bef-t9yfes`, not merged, so the live site still shows the pixel homepage. It lives in `src/components/home` (CSS module, own fonts), reads the `home` object in `src/data/site.ts`, and keeps the pixel chrome off `/` with `src/components/pixel-only.tsx`. It has a light and dark theme that shares the pixel pages' stored choice; without a stored choice the homepage is light and the other pages night (`data-chosen` on `<html>`, set in `theme-script.ts`). `/rss.xml` and `/llms.txt` are new. The old homepage sections and the pieces only they used (hero critter, typewriter, git city, desk scene, stats) were deleted; they are in git history.
 
+The homepage has five GSAP effects, all in `src/components/home/home-motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), and a menu underline that follows the section. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT.
+
 ## Last Action
 Built the new homepage from the canvas.
 

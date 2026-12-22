@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Geist, Geist_Mono, Lora, Source_Sans_3, Space_Grotesk } from "next/font/google";
 import { home, logos, portrait, shippingSince, site, socials, type HomeProject, type Rich } from "@/data/site";
+import { HomeMotion } from "./home-motion";
 import { ThemeButton } from "./theme-button";
 import s from "./home.module.css";
 
@@ -23,11 +24,11 @@ function Text({ parts }: { parts: Rich }) {
     if (typeof part === "string") return part;
     const className = [part.mark && s.mark, part.accent && s.accent, part.strong && s.strong].filter(Boolean).join(" ");
     return part.href ? (
-      <Link key={i} href={part.href} className={className}>
+      <Link key={i} href={part.href} className={className} data-mark={part.mark || undefined}>
         {part.text}
       </Link>
     ) : (
-      <span key={i} className={className}>
+      <span key={i} className={className} data-mark={part.mark || undefined}>
         {part.text}
       </span>
     );
@@ -68,7 +69,7 @@ function Fact({ path, children }: { path: string; children: ReactNode }) {
 
 function Divider() {
   return (
-    <div className={s.band} aria-hidden="true">
+    <div className={s.band} aria-hidden="true" data-band>
       <span />
       <i />
       <span />
@@ -80,7 +81,7 @@ function Card({ project }: { project: HomeProject }) {
   const { name, status, blurb, href, image, stack, color } = project;
   const body = (
     <>
-      <div className={image ? s.shot : `${s.shot} ${s.plate}`}>
+      <div className={image ? s.shot : `${s.shot} ${s.plate}`} data-shot>
         {image ? (
           <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 100vw, 350px" className={image.centered ? s.centered : undefined} />
         ) : (
@@ -93,6 +94,11 @@ function Card({ project }: { project: HomeProject }) {
             </span>
           ))}
         </div>
+        {href && (
+          <span className={s.view} data-view aria-hidden="true">
+            View →
+          </span>
+        )}
       </div>
       <div className={s.cardTitle}>
         <span aria-hidden="true" style={{ color }}>
@@ -105,7 +111,7 @@ function Card({ project }: { project: HomeProject }) {
     </>
   );
   return href ? (
-    <Link href={href} className={`${s.card} ${s.linked}`}>
+    <Link href={href} className={s.card} data-card>
       {body}
     </Link>
   ) : (
@@ -126,7 +132,7 @@ function Commits({ weeks }: { weeks: number[][] }) {
       </h2>
       <p className={s.sub}>{total.toLocaleString("en-US")} contributions on GitHub in the last year.</p>
       <div className={s.graphScroll}>
-        <div className={s.graph} role="img" aria-label={`GitHub contribution graph: ${total} contributions in the last year`}>
+        <div className={s.graph} data-graph role="img" aria-label={`GitHub contribution graph: ${total} contributions in the last year`}>
           {days.map((count, i) => (
             <i key={i} data-level={level(count)} />
           ))}
@@ -140,7 +146,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
   const { experience, education } = home;
 
   return (
-    <div id="top" className={`${s.root} ${FONTS}`}>
+    <HomeMotion className={`${s.root} ${FONTS}`}>
       <div className={`${s.rail} ${s.railLeft}`}>
         <div>
           <span className={s.line} />
@@ -163,12 +169,13 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           <Link href="/" className={s.brand}>
             {site.name}
           </Link>
-          <nav aria-label="Primary" className={s.nav}>
+          <nav aria-label="Primary" className={s.nav} data-nav>
             <a href="#experience">Work</a>
             <a href="#work">Projects</a>
             <a href="#services">Services</a>
             <Link href="/blog">Blog</Link>
             <Link href="/resume">Resume</Link>
+            <span className={s.indicator} data-indicator aria-hidden="true" />
           </nav>
           <div className={s.headerIcons}>
             {profiles.slice(0, 2).map((link) => (
@@ -371,6 +378,6 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           </p>
         </footer>
       </div>
-    </div>
+    </HomeMotion>
   );
 }
