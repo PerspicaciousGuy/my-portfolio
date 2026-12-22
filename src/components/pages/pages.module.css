@@ -455,7 +455,7 @@
   overflow: hidden;
   margin-left: 10px;
   font: 11.5px var(--home-mono), monospace;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 85%, var(--fg));
   text-overflow: ellipsis;
   white-space: nowrap;
 }

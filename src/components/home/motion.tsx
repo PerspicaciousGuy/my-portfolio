@@ -12,6 +12,20 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, Draggable, InertiaPlugin, SplitText)
 
 type Handler = (event: PointerEvent) => void;
 
+/** Runs `setup` once when the element comes within `margin` of the screen, so that nothing far below costs time at load. */
+function whenNear(element: Element, margin: string, setup: () => void) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setup();
+    },
+    { rootMargin: margin },
+  );
+  observer.observe(element);
+  return () => observer.disconnect();
+}
+
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const MOTION = "(prefers-reduced-motion: no-preference)";
 const POINTER = `${MOTION} and (hover: hover) and (pointer: fine)`;
@@ -139,20 +153,24 @@ export function Motion({ className, children }: { className: string; children: R
           });
         });
 
-        // Commit squares fill in a week at a time, seven squares to a column.
-        const graph = root.current?.querySelector("[data-graph]");
+        // Commit squares fill in a week at a time, seven squares to a column. CSS does the
+        // moving: preparing 371 tweens froze slower phones.
+        const graph = root.current?.querySelector<HTMLElement>("[data-graph]");
+        const stops: (() => void)[] = [];
         if (graph) {
-          gsap.from(graph.children, {
-            scale: 0,
-            opacity: 0,
-            duration: 0.3,
-            delay: (day: number) => Math.floor(day / 7) * 0.02,
-            scrollTrigger: { trigger: graph, start: "top 90%", once: true },
-          });
+          graph.dataset.graph = "wait";
+          stops.push(
+            whenNear(graph, "0px 0px -10% 0px", () => {
+              [...graph.children].forEach((day, i) => ((day as HTMLElement).style.animationDelay = `${Math.floor(i / 7) * 20}ms`));
+              graph.dataset.graph = "fill";
+            }),
+            () => (graph.dataset.graph = ""),
+          );
         }
 
         // Section headings assemble from scattered letters, then go back to plain text.
-        all("[data-split]").forEach((heading) => {
+        // Each is split just before it is reached.
+        const assemble = contextSafe!((heading: Element) => {
           const split = SplitText.create(heading, { type: "words,chars" });
           gsap.from(split.chars, {
             opacity: 0,
@@ -165,10 +183,12 @@ export function Motion({ className, children }: { className: string; children: R
             scrollTrigger: { trigger: heading, start: "top 88%", once: true },
             onComplete: () => split.revert(),
           });
-        });
+        }) as (heading: Element) => void;
+        all("[data-split]").forEach((heading) => stops.push(whenNear(heading, "0px 0px 300px 0px", () => assemble(heading))));
 
         return () => {
           seen.disconnect();
+          stops.forEach((stop) => stop());
           replays.forEach((link) => link.removeEventListener("pointerenter", replay));
           marks.forEach((mark) => mark.removeEventListener("pointerenter", redraw));
         };
@@ -181,17 +201,21 @@ export function Motion({ className, children }: { className: string; children: R
         if (!area) return;
         const reset = area.querySelector<HTMLButtonElement>("[data-reset]")!;
         const tags = all("[data-skills] > li");
-        const drags = Draggable.create(tags, {
-          type: context.conditions!.coarse ? "x" : "x,y",
-          bounds: area,
-          inertia: true,
-          edgeResistance: 0.75,
-          cursor: "grab",
-          activeCursor: "grabbing",
-          onDragStart: () => {
-            reset.hidden = false;
-          },
-        });
+        let drags: Draggable[] = [];
+        const makeDraggable = contextSafe!(() => {
+          drags = Draggable.create(tags, {
+            type: context.conditions!.coarse ? "x" : "x,y",
+            bounds: area,
+            inertia: true,
+            edgeResistance: 0.75,
+            cursor: "grab",
+            activeCursor: "grabbing",
+            onDragStart: () => {
+              reset.hidden = false;
+            },
+          });
+        }) as () => void;
+        const stop = whenNear(area, "0px 0px 300px 0px", makeDraggable);
 
         const putBack = contextSafe!(() => {
           reset.hidden = true;
@@ -211,6 +235,7 @@ export function Motion({ className, children }: { className: string; children: R
           reset.removeEventListener("click", putBack);
           window.removeEventListener("resize", resized);
           reset.hidden = true;
+          stop();
           drags.forEach((drag) => drag.kill());
           gsap.set(tags, { clearProps: "all" });
         };

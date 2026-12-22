@@ -682,6 +682,18 @@ a.strong:hover {
   border-radius: calc(2px * var(--squircle, 1));
   background: var(--subtle);
 }
+.graph[data-graph="wait"] i {
+  opacity: 0;
+}
+.graph[data-graph="fill"] i {
+  animation: fill 0.3s ease-out backwards;
+}
+@keyframes fill {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
 .graph i[data-level="1"] {
   background: color-mix(in srgb, var(--blue) 30%, var(--bg));
 }

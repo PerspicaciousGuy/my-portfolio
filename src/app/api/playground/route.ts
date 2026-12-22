@@ -69,6 +69,8 @@ export async function GET(req: Request) {
     // The API answers with JSON on success and problem+json on error. Either
     // way we hand the real body straight back — the point is that it's real.
     const body = await upstream.json().catch(() => null);
+    // No JSON means the host answered in its place, which it does while starting up.
+    if (body === null) throw new Error("Not the API");
 
     return NextResponse.json({
       status: upstream.status,
@@ -82,7 +84,7 @@ export async function GET(req: Request) {
     });
   } catch {
     return NextResponse.json(
-      { error: "Couldn't reach the API. It may be waking up — try again." },
+      { error: "Couldn't reach the API. It may still be waking up. Try again in a minute." },
       { status: 502 },
     );
   }
