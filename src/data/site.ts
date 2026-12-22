@@ -11,7 +11,7 @@ export const site = {
   heroIntro: "Building beautiful interfaces and scalable backends.",
   tagline:
     "I build beautiful interfaces and scalable backends — production APIs, and the apps, dashboards and billing around them.",
-  location: "Ganganagar, Rajasthan, India",
+  location: "Jaipur, Rajasthan, India",
   email: "joy.0839b@gmail.com",
   url: "https://www.harshitbishnoi.dev",
   // ↑ The canonical host. Vercel redirects harshitbishnoi.dev to www, so this
@@ -426,7 +426,7 @@ export const home = {
   stackLine: ["React", "Next.js", "Node.js", "PostgreSQL", "Supabase", "Swift"],
   experience: {
     title: "Independent developer",
-    org: "Self-directed projects · Ganganagar, India",
+    org: "Self-directed projects · Jaipur, India",
     period: "Aug 2023 – Present",
     summary: "Building and running my own products, from the database to the interface.",
     points: [
