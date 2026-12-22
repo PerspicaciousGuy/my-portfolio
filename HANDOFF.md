@@ -13,7 +13,7 @@ None.
 ## Before merging
 - Owner to confirm the four services and the bio wording (written for the redesign).
 - No photo yet (initials show; set `portrait` in site.ts) and no college name under Education.
-- The commit graph needs `GITHUB_TOKEN` on Vercel; it was tested with made-up numbers.
+- The commit graph needs `GITHUB_TOKEN`; the Vercel preview has it and shows real contributions.
 - Blog, case studies, résumé and 404 need their new design (canvas first), as do the share cards and favicon.
 - `projects` still says Sessionbook, and its case study still describes a NestJS backend; the app is now TraderLark on Supabase. ExerciseDB's description says 221 exercises; its docs say 495.
 
