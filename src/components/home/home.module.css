@@ -661,6 +661,37 @@ a.strong:hover {
   background: #ffffff;
   visibility: hidden;
 }
+/* Three phones, fanned out from the middle one as the card scrolls in (--fan, set by motion.tsx). */
+.phones {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  background: radial-gradient(90% 120% at 50% 100%, #f8a27f, #fbd9c9 55%, #fdf0ea);
+}
+:global(html.dark) .phones {
+  background: radial-gradient(90% 120% at 50% 100%, #a8431f, #4a2115 55%, #21130e);
+}
+.phones > div {
+  position: absolute;
+  top: 9cqh;
+  left: 50%;
+  width: 27cqw;
+  padding: 0.7cqw;
+  border-radius: calc(3.9cqw * var(--squircle, 1));
+  background: #0b0b0b;
+  box-shadow:
+    0 0 0 1px #4a4a4a,
+    0 2cqw 5cqw rgb(60 20 5 / 32%);
+  transform: translate(calc(-50% + var(--side) * var(--fan, 1) * 112%), calc(var(--side) * var(--side) * 5%)) rotate(calc(var(--side) * var(--fan, 1) * 6deg));
+}
+.phones > div:nth-child(2) {
+  z-index: 1;
+}
+.phones img {
+  width: 100%;
+  height: auto;
+  border-radius: calc(3.2cqw * var(--squircle, 1));
+}
 .view {
   position: absolute;
   top: 0;

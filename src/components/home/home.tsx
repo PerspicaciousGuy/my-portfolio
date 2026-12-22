@@ -64,11 +64,11 @@ function Divider() {
 
 /** An odd group leads with a full-width card, so no card is left alone in a row. */
 function Card({ project, wide }: { project: HomeProject; wide: boolean }) {
-  const { name, status, blurb, href, image, stack, color } = project;
+  const { name, status, blurb, href, image, phones, stack, color } = project;
   const card = wide ? `${s.card} ${s.wide}` : s.card;
   const body = (
     <>
-      <div className={image ? s.shot : `${s.shot} ${s.plate}`} data-shot data-morph data-scenes={image?.scenes && JSON.stringify(image.scenes)}>
+      <div className={image || phones ? s.shot : `${s.shot} ${s.plate}`} data-shot data-morph data-scenes={image?.scenes && JSON.stringify(image.scenes)}>
         {image ? (
           <>
             <Shot image={image} sizes={`(max-width: 640px) 100vw, ${wide ? 720 : 350}px`} />
@@ -80,6 +80,14 @@ function Card({ project, wide }: { project: HomeProject; wide: boolean }) {
               </span>
             )}
           </>
+        ) : phones ? (
+          <div className={s.phones} data-phones>
+            {phones.map((phone, i) => (
+              <div key={phone.src} style={{ "--side": i - 1 } as CSSProperties}>
+                <Image src={phone.src} alt={phone.alt} width={721} height={1568} sizes="(max-width: 640px) 32vw, 210px" />
+              </div>
+            ))}
+          </div>
         ) : (
           <span aria-hidden="true">{name}</span>
         )}

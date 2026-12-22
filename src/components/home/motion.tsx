@@ -191,6 +191,11 @@ export function Motion({ className, children }: { className: string; children: R
           );
         });
 
+        // FitTrack's phones fan out from behind the middle one.
+        all("[data-phones]").forEach((phones) => {
+          gsap.fromTo(phones, { "--fan": 0.25 }, { "--fan": 1, ease: "none", scrollTrigger: { trigger: phones, start: "top bottom", end: "center 60%", scrub: 0.5 } });
+        });
+
         // Underlines draw themselves, and draw again on hover.
         const marks = all("[data-mark]");
         gsap.fromTo(marks, { "--draw": 0 }, { "--draw": 1, duration: 0.6, delay: 0.2, stagger: 0.18, ease: "power1.inOut" });
