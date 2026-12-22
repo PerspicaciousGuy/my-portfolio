@@ -71,7 +71,7 @@ const DOTS = svgUri(
 function sheet(children: ReactNode, left: string, right: string = new URL(site.url).host.replace("www.", "")) {
   const gutter = { position: "absolute", top: 0, width: GUTTER, height: 630 } as const;
   return (
-    <div style={{ display: "flex", width: "100%", height: "100%", background: C.paper, color: C.ink, fontFamily: "Source Sans 3" }}>
+    <div style={{ display: "flex", width: "100%", height: "100%", background: C.paper, color: C.ink, fontFamily: "Geist" }}>
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       <img src={HATCH} width={GUTTER} height={630} style={{ ...gutter, left: 0, borderRight: `1px solid ${C.line}` }} />
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
@@ -226,13 +226,13 @@ function draw(input: ShareCardInput) {
 export async function shareCard(input: ShareCardInput) {
   // The renderer reads TTF, OTF and WOFF, not WOFF2.
   const [lora, sans, mono] = await Promise.all(
-    ["lora-latin-500-italic", "source-sans-3-latin-400-normal", "geist-mono-latin-400-normal"].map((name) => fs.readFile(path.join(process.cwd(), "src", "assets", "fonts", `${name}.woff`))),
+    ["lora-latin-500-italic", "geist-sans-latin-400-normal", "geist-mono-latin-400-normal"].map((name) => fs.readFile(path.join(process.cwd(), "src", "assets", "fonts", `${name}.woff`))),
   );
   return new ImageResponse(await draw(input), {
     ...SHARE_SIZE,
     fonts: [
       { name: "Lora", data: lora, weight: 500, style: "italic" },
-      { name: "Source Sans 3", data: sans, weight: 400, style: "normal" },
+      { name: "Geist", data: sans, weight: 400, style: "normal" },
       { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
     ],
   });

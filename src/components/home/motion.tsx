@@ -7,10 +7,9 @@ import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import s from "./home.module.css";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, Draggable, InertiaPlugin, SplitText);
+gsap.registerPlugin(useGSAP, ScrollTrigger, Draggable, InertiaPlugin);
 
 type Handler = (event: PointerEvent) => void;
 
@@ -139,10 +138,11 @@ export function Motion({ className, children }: { className: string; children: R
         // An observer, because filtering the blog list moves rows without a scroll.
         const draw = contextSafe!((art: Element) => {
           const lines = art.querySelectorAll("[data-draw]");
+          const slow = art.hasAttribute("data-slow");
           gsap
             .timeline({ defaults: { overwrite: true } })
-            .fromTo(lines, { "--d": 0 }, { "--d": 1, duration: 1.1, ease: "power2.inOut", stagger: { amount: 0.7 } })
-            .fromTo(art.querySelectorAll("[data-pop]"), { "--p": 0 }, { "--p": 1, duration: 0.45, ease: "back.out(2.5)", stagger: { amount: 0.5 } }, 0.7);
+            .fromTo(lines, { "--d": 0 }, { "--d": 1, duration: slow ? 2.6 : 1.1, ease: "power2.inOut", stagger: { amount: 0.7 } })
+            .fromTo(art.querySelectorAll("[data-pop]"), { "--p": 0 }, { "--p": 1, duration: 0.45, ease: "back.out(2.5)", stagger: { amount: slow ? 0.1 : 0.5 } }, slow ? 2.4 : 0.7);
         }) as (art: Element) => void;
         const seen = new IntersectionObserver(
           (entries) =>
@@ -223,23 +223,11 @@ export function Motion({ className, children }: { className: string; children: R
           );
         }
 
-        // Section headings assemble from scattered letters, then go back to plain text.
-        // Each is split just before it is reached.
-        const assemble = contextSafe!((heading: Element) => {
-          const split = SplitText.create(heading, { type: "words,chars" });
-          gsap.from(split.chars, {
-            opacity: 0,
-            x: () => gsap.utils.random(-30, 30),
-            y: () => gsap.utils.random(-30, 30),
-            rotation: () => gsap.utils.random(-90, 90),
-            duration: 0.5,
-            ease: "back.out(1.5)",
-            stagger: 0.04,
-            scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-            onComplete: () => split.revert(),
-          });
+        // Section headings rise into place. Each is set up just before it is reached.
+        const rise = contextSafe!((heading: Element) => {
+          gsap.from(heading, { opacity: 0, y: 14, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 92%", once: true } });
         }) as (heading: Element) => void;
-        all("[data-split]").forEach((heading) => stops.push(whenNear(heading, "0px 0px 300px 0px", () => assemble(heading))));
+        all("[data-rise]").forEach((heading) => stops.push(whenNear(heading, "0px 0px 300px 0px", () => rise(heading))));
 
         return () => {
           seen.disconnect();
@@ -293,33 +281,6 @@ export function Motion({ className, children }: { className: string; children: R
           stop();
           drags.forEach((drag) => drag.kill());
           gsap.set(tags, { clearProps: "all" });
-        };
-      });
-
-      // Social icons lean toward a cursor that comes close.
-      media.add(POINTER, (_, contextSafe) => {
-        const magnets = all("[data-magnet]").map((icon) => ({
-          icon,
-          x: gsap.quickTo(icon, "x", { duration: 0.4, ease: "power3" }),
-          y: gsap.quickTo(icon, "y", { duration: 0.4, ease: "power3" }),
-        }));
-        const pull = contextSafe!((event: PointerEvent) => {
-          magnets.forEach(({ icon, x, y }) => {
-            const box = icon.getBoundingClientRect();
-            // Measured from where the icon rests, not from where it has been pulled to.
-            const dx = event.clientX - (box.x + box.width / 2 - Number(gsap.getProperty(icon, "x")));
-            const dy = event.clientY - (box.y + box.height / 2 - Number(gsap.getProperty(icon, "y")));
-            const near = box.width > 0 && Math.hypot(dx, dy) < 56;
-            x(near ? dx * 0.4 : 0);
-            y(near ? dy * 0.4 : 0);
-          });
-        }) as Handler;
-        const rest = contextSafe!(() => magnets.forEach(({ x, y }) => (x(0), y(0)))) as () => void;
-        window.addEventListener("pointermove", pull);
-        document.documentElement.addEventListener("pointerleave", rest);
-        return () => {
-          window.removeEventListener("pointermove", pull);
-          document.documentElement.removeEventListener("pointerleave", rest);
         };
       });
 

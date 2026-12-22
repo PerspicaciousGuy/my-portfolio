@@ -35,8 +35,8 @@ export function Commits({ days }: { days: Day[] }) {
   };
 
   return (
-    <section aria-labelledby="commits" className={s.commits}>
-      <h2 id="commits" className={s.h2} data-split>
+    <section aria-labelledby="commits" className={`${s.section} ${s.commits}`}>
+      <h2 id="commits" className={s.h2} data-rise>
         A year in commits
       </h2>
       <p className={s.sub}>{total.toLocaleString("en-US")} contributions on GitHub in the last year.</p>

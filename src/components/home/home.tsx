@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { home, logos, portrait, shippingSince, site, socials, type HomeProject, type Rich } from "@/data/site";
 import type { Day } from "@/lib/github";
+import { Closing } from "./closing";
 import { Commits } from "./commits";
 import { CopyEmail } from "./copy-email";
 import { Frame, mailto, Profiles } from "./frame";
@@ -160,7 +161,7 @@ export function Home({ days }: { days: Day[] | null }) {
       <Divider />
 
       <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title" className={s.h2} data-split>
+        <h2 id="experience-title" className={s.h2} data-rise>
           Experience
         </h2>
         <details className={s.job} open>
@@ -195,11 +196,9 @@ export function Home({ days }: { days: Day[] | null }) {
         </details>
       </section>
 
-      <Divider />
-
-      <section id="work" aria-labelledby="work-title">
+      <section id="work" aria-labelledby="work-title" className={s.roomy}>
         <div className={s.headRow}>
-          <h2 id="work-title" className={s.h2} data-split>
+          <h2 id="work-title" className={s.h2} data-rise>
             Projects
           </h2>
           <a href={socials.find((link) => link.label === "GitHub")!.href} className={s.more}>
@@ -224,7 +223,7 @@ export function Home({ days }: { days: Day[] | null }) {
       <Divider />
 
       <section id="services" aria-labelledby="services-title">
-        <h2 id="services-title" className={s.h2} data-split>
+        <h2 id="services-title" className={s.h2} data-rise>
           Services I offer
         </h2>
         <p className={s.sub}>Freelance work I take directly, by email.</p>
@@ -242,11 +241,9 @@ export function Home({ days }: { days: Day[] | null }) {
         </a>
       </section>
 
-      <Divider />
-
-      <section id="skills" aria-labelledby="skills-title" className={s.playground}>
+      <section id="skills" aria-labelledby="skills-title" className={`${s.section} ${s.playground}`}>
         <div className={s.headRow}>
-          <h2 id="skills-title" className={s.h2} data-split>
+          <h2 id="skills-title" className={s.h2} data-rise>
             Skills
           </h2>
           <button type="button" className={s.reset} data-reset hidden>
@@ -258,10 +255,8 @@ export function Home({ days }: { days: Day[] | null }) {
         </ul>
       </section>
 
-      <Divider />
-
-      <section aria-labelledby="education-title">
-        <h2 id="education-title" className={`${s.h2} ${s.serif}`} data-split>
+      <section aria-labelledby="education-title" className={s.section}>
+        <h2 id="education-title" className={s.h2} data-rise>
           Education
         </h2>
         <div className={s.school}>
@@ -273,12 +268,8 @@ export function Home({ days }: { days: Day[] | null }) {
         </div>
       </section>
 
-      {days && (
-        <>
-          <Divider />
-          <Commits days={days} />
-        </>
-      )}
+      {days && <Commits days={days} />}
+      <Closing />
     </Frame>
   );
 }

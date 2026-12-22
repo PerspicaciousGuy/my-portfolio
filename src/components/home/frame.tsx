@@ -1,19 +1,17 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Geist, Geist_Mono, Lora, Source_Sans_3, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Lora } from "next/font/google";
 import { site, socials } from "@/data/site";
 import { CopyEmail } from "./copy-email";
 import { Motion } from "./motion";
 import { ThemeButton } from "./theme-button";
 import s from "./home.module.css";
 
-const sans = Source_Sans_3({ subsets: ["latin"], variable: "--home-sans" });
+const sans = Geist({ subsets: ["latin"], variable: "--home-sans" });
 const serif = Lora({ subsets: ["latin"], style: "italic", weight: "500", variable: "--home-serif" });
-const head = Space_Grotesk({ subsets: ["latin"], weight: "500", variable: "--home-head" });
-const ui = Geist({ subsets: ["latin"], variable: "--home-ui" });
 const mono = Geist_Mono({ subsets: ["latin"], weight: "400", variable: "--home-mono" });
-const FONTS = [sans, serif, head, ui, mono].map((f) => f.variable).join(" ");
+const FONTS = [sans, serif, mono].map((f) => f.variable).join(" ");
 
 const ICONS: Record<string, string> = { GitHub: "github", LinkedIn: "linkedin", X: "x", Instagram: "instagram" };
 const profiles = Object.keys(ICONS).map((label) => socials.find((link) => link.label === label)!);
@@ -30,7 +28,7 @@ const NAV: { label: string; href: string; page: Page }[] = [
 
 export function Profiles() {
   return profiles.map((link) => (
-    <a key={link.label} href={link.href} aria-label={link.label} className={s.icon} data-magnet>
+    <a key={link.label} href={link.href} aria-label={link.label} className={s.icon}>
       <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
     </a>
   ));
@@ -89,7 +87,7 @@ export function Frame({ current, aside, progress, children }: Props) {
           </nav>
           <div className={s.headerIcons}>
             {profiles.slice(0, 2).map((link) => (
-              <a key={link.label} href={link.href} aria-label={link.label} className={s.icon} data-magnet>
+              <a key={link.label} href={link.href} aria-label={link.label} className={s.icon}>
                 <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
               </a>
             ))}
