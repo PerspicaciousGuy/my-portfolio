@@ -11,6 +11,10 @@ type Result = {
   body: unknown;
 };
 
+/** The API sleeps on free hosting after 15 idle minutes and takes about a minute to start. */
+const WAKE_LIMIT_MS = 100_000;
+const WAKE_NOTICE_MS = 3_000;
+
 const TOKEN = /("(?:\\.|[^"\\])*")(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?/g;
 
 /** JSON with keys, strings and literals coloured. */
@@ -42,14 +46,23 @@ export function Console() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [waking, setWaking] = useState(false);
   // Ignore a slow response if the visitor has since picked another request.
   const seq = useRef(0);
 
   const fetchResult = useCallback(async (path: string, mine: number) => {
+    const current = () => mine === seq.current;
+    const started = Date.now();
+    const notice = setTimeout(() => current() && setWaking(true), WAKE_NOTICE_MS);
     try {
-      const res = await fetch(`/api/playground?path=${encodeURIComponent(path)}`);
+      let res: Response;
+      // A 502 means the API has not started yet, so keep asking until it answers.
+      do {
+        res = await fetch(`/api/playground?path=${encodeURIComponent(path)}`);
+        if (res.status === 502) await new Promise((resolve) => setTimeout(resolve, 3_000));
+      } while (res.status === 502 && current() && Date.now() - started < WAKE_LIMIT_MS);
       const json = await res.json();
-      if (mine !== seq.current) return;
+      if (!current()) return;
       if (!res.ok) {
         setError(json.error ?? "Something went wrong.");
         setResult(null);
@@ -57,15 +70,20 @@ export function Console() {
         setResult(json);
       }
     } catch {
-      if (mine === seq.current) setError("Couldn't reach the server.");
+      if (current()) setError("Couldn't reach the server.");
     } finally {
-      if (mine === seq.current) setLoading(false);
+      clearTimeout(notice);
+      if (current()) {
+        setLoading(false);
+        setWaking(false);
+      }
     }
   }, []);
 
   const run = (path: string) => {
     const mine = ++seq.current;
     setLoading(true);
+    setWaking(false);
     setError(null);
     return fetchResult(path, mine);
   };
@@ -105,14 +123,18 @@ export function Console() {
         <span>GET</span>
         <code>{active.path}</code>
         <button type="button" onClick={() => run(active.path)} disabled={loading}>
-          {loading ? "Sending" : "Send"}
+          {waking ? "Waking" : loading ? "Sending" : "Send"}
         </button>
       </div>
-      <pre tabIndex={0} aria-label="Response" aria-busy={loading}>
-        {error ? <span className={s.jsonLiteral}>{error}</span> : result ? <Json value={result.body} /> : "Waiting for the first response"}
+      <pre tabIndex={0} aria-label="Response" aria-busy={loading && !waking}>
+        {waking ? (
+          <span role="status">
+            {"Waking the API up.\n\nIt runs on free hosting and sleeps when nobody is using it,\nso the first request can take about a minute.\nThe response will appear here."}
+          </span>
+        ) : error ? <span className={s.jsonLiteral}>{error}</span> : result ? <Json value={result.body} /> : "Waiting for the first response"}
       </pre>
       <footer>
-        {result && (
+        {result && !waking && (
           <p className={s.meta} aria-live="polite">
             <span data-ok={ok}>{result.status}</span>
             <span>{result.ms} ms</span>

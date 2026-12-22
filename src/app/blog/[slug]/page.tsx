@@ -70,7 +70,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       />
       <Frame current="blog" progress aside={<Toc chapters={chapters} />}>
         <article>
-          <div className={s.plate}>
+          <div className={s.plate} data-hero>
             <Art slug={slug} />
           </div>
           <header className={s.title}>
@@ -115,7 +115,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <nav aria-label="More posts" className={s.around}>
           {around.map((n) => (
             <Link key={n.label} href={`/blog/${n.post.slug}`} data-side={n.label} data-replay>
-              <span className={s.thumb}>
+              <span className={s.thumb} data-morph>
                 <Art slug={n.post.slug} thumb />
               </span>
               <span className={s.meta}>{n.label}</span>

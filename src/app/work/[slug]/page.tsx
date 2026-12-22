@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -8,6 +7,7 @@ import { getCaseStudy, getCaseStudySlugs } from "@/lib/case-studies";
 import { splitChapters } from "@/lib/chapters";
 import { Frame } from "@/components/home/frame";
 import { Chips } from "@/components/home/home";
+import { Shot } from "@/components/home/shot";
 import { Art } from "@/components/pages/art";
 import { Prose } from "@/components/pages/prose";
 import { Toc } from "@/components/pages/toc";
@@ -76,7 +76,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <i />
               <b>{project.live?.replace("https://", "")}</b>
             </span>
-            <div className={s.shot}>{card?.image ? <Image src={card.image.src} alt={card.image.alt} fill priority sizes="(max-width: 768px) 92vw, 660px" /> : <Art slug={slug} />}</div>
+            <div className={s.shot} data-hero>{card?.image ? <Shot image={card.image} priority sizes="(max-width: 768px) 92vw, 660px" /> : <Art slug={slug} />}</div>
           </div>
         </div>
 
@@ -106,7 +106,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {next && (
         <Link href={`/work/${next.slug}`} className={s.next} data-replay>
-          <span className={s.nextShot}>{nextImage ? <Image src={nextImage.src} alt="" fill sizes="(max-width: 640px) 92vw, 340px" /> : <Art slug={next.slug} thumb />}</span>
+          <span className={s.nextShot} data-morph>{nextImage ? <Shot image={nextImage} decorative sizes="(max-width: 640px) 92vw, 340px" /> : <Art slug={next.slug} thumb />}</span>
           <span>
             <span className={s.meta}>Next case study</span>
             <strong>{next.project.name}</strong>

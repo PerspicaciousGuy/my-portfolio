@@ -1,8 +1,12 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { home, logos, portrait, shippingSince, site, socials, type HomeProject, type Rich } from "@/data/site";
+import type { Day } from "@/lib/github";
+import { Commits } from "./commits";
+import { CopyEmail } from "./copy-email";
 import { Frame, mailto, Profiles } from "./frame";
+import { Shot } from "./shot";
 import s from "./home.module.css";
 
 const yearsSince = (iso: string) => Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / (365.25 * 24 * 3600 * 1000)));
@@ -57,13 +61,24 @@ function Divider() {
   );
 }
 
-function Card({ project }: { project: HomeProject }) {
+/** An odd group leads with a full-width card, so no card is left alone in a row. */
+function Card({ project, wide }: { project: HomeProject; wide: boolean }) {
   const { name, status, blurb, href, image, stack, color } = project;
+  const card = wide ? `${s.card} ${s.wide}` : s.card;
   const body = (
     <>
-      <div className={image ? s.shot : `${s.shot} ${s.plate}`} data-shot>
+      <div className={image ? s.shot : `${s.shot} ${s.plate}`} data-shot data-morph data-scenes={image?.scenes && JSON.stringify(image.scenes)}>
         {image ? (
-          <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 100vw, 350px" className={image.centered ? s.centered : undefined} />
+          <>
+            <Shot image={image} sizes={`(max-width: 640px) 100vw, ${wide ? 720 : 350}px`} />
+            {image.chart && (
+              <span aria-hidden="true" className={s.chart} data-overlay style={{ "--ratio": image.chart.ratio } as CSSProperties}>
+                <span style={image.chart.box}>
+                  <i data-chart />
+                </span>
+              </span>
+            )}
+          </>
         ) : (
           <span aria-hidden="true">{name}</span>
         )}
@@ -91,38 +106,15 @@ function Card({ project }: { project: HomeProject }) {
     </>
   );
   return href ? (
-    <Link href={href} className={s.card} data-card>
+    <Link href={href} className={card} data-card>
       {body}
     </Link>
   ) : (
-    <div className={s.card}>{body}</div>
+    <div className={card}>{body}</div>
   );
 }
 
-/** Last 53 weeks of GitHub contributions, one square a day. */
-function Commits({ weeks }: { weeks: number[][] }) {
-  const days = weeks.flat();
-  const total = days.reduce((sum, count) => sum + count, 0);
-  const level = (count: number) => (count === 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 10 ? 3 : 4);
-
-  return (
-    <section aria-labelledby="commits">
-      <h2 id="commits" className={s.h2} data-split>
-        A year in commits
-      </h2>
-      <p className={s.sub}>{total.toLocaleString("en-US")} contributions on GitHub in the last year.</p>
-      <div className={s.graphScroll}>
-        <div className={s.graph} data-graph role="img" aria-label={`GitHub contribution graph: ${total} contributions in the last year`}>
-          {days.map((count, i) => (
-            <i key={i} data-level={level(count)} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Home({ weeks }: { weeks: number[][] | null }) {
+export function Home({ days }: { days: Day[] | null }) {
   const { experience, education } = home;
 
   return (
@@ -157,7 +149,7 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
           <Fact path="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z">{site.location}</Fact>
           <Fact path="m16 18 6-6-6-6M8 6l-6 6 6 6">{home.stackLine.join(" · ")}</Fact>
           <Fact path="M3 5h18v14H3zM3 7l9 6 9-6">
-            <a href={mailto}>{site.email}</a>
+            <CopyEmail />
           </Fact>
         </ul>
         <div className={s.profiles}>
@@ -217,14 +209,14 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
         <p className={s.sub}>Highlights. The rest are on my GitHub.</p>
         <h3 className={s.group}>Live</h3>
         <div className={s.cards}>
-          {home.live.map((project) => (
-            <Card key={project.name} project={project} />
+          {home.live.map((project, i, all) => (
+            <Card key={project.name} project={project} wide={i === 0 && all.length % 2 === 1} />
           ))}
         </div>
         <h3 className={s.group}>I&apos;m building</h3>
         <div className={s.cards}>
-          {home.building.map((project) => (
-            <Card key={project.name} project={project} />
+          {home.building.map((project, i, all) => (
+            <Card key={project.name} project={project} wide={i === 0 && all.length % 2 === 1} />
           ))}
         </div>
       </section>
@@ -281,10 +273,10 @@ export function Home({ weeks }: { weeks: number[][] | null }) {
         </div>
       </section>
 
-      {weeks && (
+      {days && (
         <>
           <Divider />
-          <Commits weeks={weeks} />
+          <Commits days={days} />
         </>
       )}
     </Frame>

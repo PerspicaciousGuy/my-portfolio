@@ -1,0 +1,50 @@
+---
+summary: "An open-source library of 122 themes for the Claude Code desktop app. Most draw an animated scene behind the conversation, and one plugin switches between them."
+facts:
+  - label: "Themes"
+    value: "122, 114 with a drawn scene"
+  - label: "Started"
+    value: "November 2026"
+  - label: "Licence"
+    value: "MIT, open to contributors"
+---
+
+## What it is
+
+Each theme is a small plugin that gives the Claude Code desktop app new colours and, usually, a backdrop: a koi pond, a night train, a black hole, a lighthouse that follows your clock. You can install one theme, or install `theme-library`, which holds 117 of them.
+
+The library adds one command, `/ccthemes`. It opens a card where you filter, search, preview a theme for 20 seconds or apply it. It can also:
+
+- switch between the light and dark halves of a pair by your clock
+- lay widgets over the scene that show context used, plan limits and session cost
+- add a small mascot that works while Claude works
+
+The other five are live themes. In one of them, a campfire burns down as you use up your five-hour limit.
+
+## Working inside the app's rules
+
+A theme can't restyle the app. It can only send colours and a picture, so most of the work is fitting inside those limits.
+
+- **Colours.** The app uses about 100 colour names, and a wrong one fails silently. Authors pick a handful of colours, and `makeColors` builds the full set and reports contrast problems.
+- **Scenes.** Every backdrop is a single SVG under 131,072 characters, animated only with CSS. No scripts, no images, no external links.
+- **Readability.** The subject stays away from the middle, where the text sits, and the panels are frosted over the scene.
+- **Reduced motion.** Every animated scene has a rule that stops it when the system asks for less motion.
+
+## Keeping 122 themes in order
+
+The theme folders are the source, and everything else is generated. One Node script builds the combined plugin, the marketplace file, the gallery and the README tables.
+
+The same script checks every theme for missing files, colours the app would refuse to paint, oversized scenes, forbidden SVG content and missing reduced-motion rules. GitHub Actions runs it on every pull request, and fails if the generated files are out of date.
+
+There is also a starter template and a contributor guide with the quality bar written down.
+
+## What I got wrong
+
+**Glows turned solid.** A CSS animation on opacity replaces the element's own `opacity` value while it runs, so a faint glow became a solid shape. Eight scenes had the bug. I fixed them and taught the check script to find it.
+
+**Loops popped.** In five scenes, leaves, petals and seeds vanished in mid-air or the water flickered when the animation restarted. They now fade in and out, or start somewhere hidden.
+
+## What is not done
+
+- Themes don't draw in the terminal or in editor extensions, only in the desktop and mobile apps.
+- Making a palette from a single colour or an image is still an idea on the roadmap.

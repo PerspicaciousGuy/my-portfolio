@@ -29,7 +29,7 @@ export default async function BlogIndex() {
       {newest && (
         <>
           <Link href={`/blog/${newest.slug}`} className={s.feature} data-replay>
-            <span className={s.plate}>
+            <span className={s.plate} data-morph>
               <Art slug={newest.slug} />
             </span>
             <span className={s.featureText}>

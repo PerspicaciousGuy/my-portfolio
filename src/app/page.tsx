@@ -1,6 +1,6 @@
 import { Home } from "@/components/home/home";
-import { getContributionWeeks } from "@/lib/github";
+import { getContributions } from "@/lib/github";
 
 export default async function Page() {
-  return <Home weeks={await getContributionWeeks()} />;
+  return <Home days={await getContributions()} />;
 }
