@@ -1,5 +1,4 @@
-import type { ReactNode } from "react";
-import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { Geist, Geist_Mono, Lora } from "next/font/google";
 import { site, socials } from "@/data/site";
@@ -26,10 +25,11 @@ const NAV: { label: string; href: string; page: Page }[] = [
   { label: "Resume", href: "/resume", page: "resume" },
 ];
 
-export function Profiles() {
-  return profiles.map((link) => (
-    <a key={link.label} href={link.href} aria-label={link.label} className={s.icon}>
-      <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
+/** Grey until pointed at, then filled with the brand's own colour (`data-brand` in the CSS). */
+export function Profiles({ only = profiles.length }: { only?: number }) {
+  return profiles.slice(0, only).map((link) => (
+    <a key={link.label} href={link.href} aria-label={link.label} className={`${s.icon} ${s.social}`} data-brand={ICONS[link.label]}>
+      <span style={{ "--logo": `url(/home/logos/${ICONS[link.label]}.svg)` } as CSSProperties} />
     </a>
   ));
 }
@@ -86,11 +86,7 @@ export function Frame({ current, aside, progress, children }: Props) {
             <span className={s.indicator} data-indicator aria-hidden="true" />
           </nav>
           <div className={s.headerIcons}>
-            {profiles.slice(0, 2).map((link) => (
-              <a key={link.label} href={link.href} aria-label={link.label} className={s.icon}>
-                <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
-              </a>
-            ))}
+            <Profiles only={2} />
             <ThemeButton />
           </div>
           {progress && <span className={s.progress} data-progress aria-hidden="true" />}
