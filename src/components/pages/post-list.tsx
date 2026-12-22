@@ -32,7 +32,7 @@ export function PostList({ posts, art }: { posts: PostMeta[]; art: Record<string
         {posts.map((post) => (
           <li key={post.slug} hidden={!shown.includes(post)}>
             <Link href={`/blog/${post.slug}`} className={s.row} data-replay>
-              <span className={s.thumb}>{art[post.slug]}</span>
+              <span className={s.thumb} data-morph>{art[post.slug]}</span>
               <span className={s.rowText}>
                 <strong>{post.title}</strong>
                 <span className={s.rowSummary}>{post.summary}</span>

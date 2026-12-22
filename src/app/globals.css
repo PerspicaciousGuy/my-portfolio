@@ -13,7 +13,40 @@
   }
 }
 
+/* Theme switch: see switchTheme() in lib/theme.ts. */
+html[data-wipe]::view-transition-group(root) {
+  background: #3b82f6;
+}
+html[data-wipe]::view-transition-old(root),
+html[data-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-wipe="in"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* A picture carried from a link to its page: see motion.tsx. */
+::view-transition-group(morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-image-pair(morph) {
+  overflow: clip;
+}
+::view-transition-old(morph),
+::view-transition-new(morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

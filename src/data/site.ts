@@ -365,7 +365,17 @@ export type HomeProject = {
   /** Omit when there is nothing public to open. */
   href?: string;
   /** Screenshot under /public. Without one the card shows the name on a plate. */
-  image?: { src: string; alt: string; centered?: boolean };
+  image?: {
+    src: string;
+    alt: string;
+    centered?: boolean;
+    /** Shown in the dark theme instead, for projects that have one. */
+    dark?: { src: string; alt: string };
+    /** Animated SVGs under /public that play while the card is hovered, per theme. */
+    scenes?: { light: string[]; dark: string[] };
+    /** A line chart in the screenshot that draws itself: the image's width / height, and where the plot is. */
+    chart?: { ratio: number; box: { left: string; top: string; width: string; height: string } };
+  };
   /** Keys of `logos`. */
   stack: string[];
   color?: string;
@@ -425,8 +435,12 @@ export const home = {
       name: "TraderLark",
       status: "Live · 30+ users",
       blurb: "A trading journal for forex and prop traders that records every trade and ends each week with one action.",
-      href: "https://www.traderlark.com",
-      image: { src: "/home/traderlark.jpg", alt: "TraderLark dashboard showing results and an equity curve" },
+      href: "/work/traderlark",
+      image: {
+        src: "/home/traderlark.jpg",
+        alt: "TraderLark dashboard showing results and an equity curve",
+        chart: { ratio: 1.6, box: { left: "23.35%", top: "41%", width: "45.4%", height: "16.5%" } },
+      },
       stack: ["Next.js", "Supabase", "TypeScript"],
       color: "#0d9488",
     },
@@ -435,7 +449,11 @@ export const home = {
       status: "Live · API and docs",
       blurb: "A metered API product: catalog, incremental sync, API keys, billing, dashboard and docs.",
       href: "/work/exercisedb-api",
-      image: { src: "/home/exercisedb.jpg", alt: "ExerciseDB API documentation home with live search" },
+      image: {
+        src: "/home/exercisedb.jpg",
+        alt: "ExerciseDB API documentation home with live search",
+        dark: { src: "/home/exercisedb-dark.jpg", alt: "ExerciseDB API documentation home with live search, in its dark theme" },
+      },
       stack: ["Node.js", "PostgreSQL", "Zod"],
       color: "#2563eb",
     },
@@ -452,7 +470,15 @@ export const home = {
       status: "Open source · MIT",
       blurb: "122 themes for the Claude Code desktop app, most with an animated scene behind the chat.",
       href: "/work/claudecodethemes",
-      image: { src: "/home/claudecodethemes.jpg", alt: "Claude Code desktop app with the papercut-peaks theme and its theme picker open" },
+      image: {
+        src: "/home/claudecodethemes.jpg",
+        alt: "Claude Code desktop app with the papercut-peaks theme and its theme picker open",
+        dark: { src: "/home/claudecodethemes-dark.jpg", alt: "The scene from the black-hole theme" },
+        scenes: {
+          light: ["/home/scenes/papercut-peaks.svg", "/home/scenes/ukiyo-e-wave.svg", "/home/scenes/tulip-windmill.svg"],
+          dark: ["/home/scenes/black-hole.svg", "/home/scenes/koi-pond.svg", "/home/scenes/onsen-snow.svg"],
+        },
+      },
       stack: ["TypeScript", "Node.js"],
       color: "#7c3aed",
     },
@@ -461,7 +487,12 @@ export const home = {
       status: "Open source · MIT",
       blurb: "A tappable front and rear muscle map: SVG art, JSON data and a small JavaScript controller.",
       href: "https://perspicaciousguy.github.io/Open-Muscle-Map/",
-      image: { src: "/home/musclemap.jpg", alt: "Open Muscle Map front and rear body diagrams", centered: true },
+      image: {
+        src: "/home/musclemap.jpg",
+        alt: "Open Muscle Map front and rear body diagrams",
+        centered: true,
+        dark: { src: "/home/musclemap-dark.jpg", alt: "Open Muscle Map front and rear body diagrams, in its dark theme" },
+      },
       stack: ["JavaScript"],
       color: "#ea580c",
     },

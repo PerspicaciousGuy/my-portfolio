@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import s from "./home.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, Draggable, InertiaPlugin, SplitText);
 
@@ -30,6 +32,9 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
 const MOTION = "(prefers-reduced-motion: no-preference)";
 const POINTER = `${MOTION} and (hover: hover) and (pointer: fine)`;
 
+/** Set while a picture travels to the page it links to. The next page calls it once it is in place. */
+let arrive: (() => void) | undefined;
+
 /**
  * The site's GSAP effects. The pages themselves stay server-rendered; this
  * wraps them and finds its targets by data attribute. The CSS hides what will be
@@ -38,11 +43,45 @@ const POINTER = `${MOTION} and (hover: hover) and (pointer: fine)`;
  */
 export function Motion({ className, children }: { className: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useGSAP(
     () => {
       const all = <T extends Element = HTMLElement>(selector: string) => gsap.utils.toArray<T>(selector, root.current);
       const media = gsap.matchMedia();
+
+      const page = root.current!;
+
+      // A link with a picture carries it to the top of the page it opens. Done here and
+      // not with React's ViewTransition, which measures the new page before it scrolls up.
+      const arrived = arrive;
+      arrive = undefined;
+      const hero = arrived && page.querySelector<HTMLElement>("[data-hero]");
+      if (hero) hero.style.viewTransitionName = "morph";
+      arrived?.();
+      const follow = (event: MouseEvent) => {
+        const link = (event.target as Element).closest("a");
+        const picture = link?.querySelector<HTMLElement>("[data-morph]");
+        if (!link || !picture || link.origin !== location.origin || !document.startViewTransition) return;
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.matchMedia(REDUCED).matches) return;
+        event.preventDefault();
+        picture.style.viewTransitionName = "morph";
+        const travel = document.startViewTransition(
+          () =>
+            new Promise<void>((resolve) => {
+              arrive = resolve;
+              // The page is frozen until this resolves, so a slow one appears without the effect.
+              setTimeout(resolve, 1000);
+              router.push(link.pathname);
+            }),
+        );
+        travel.ready.catch(() => {});
+        travel.finished.finally(() => {
+          picture.style.viewTransitionName = "";
+          document.querySelector<HTMLElement>("[data-hero]")?.style.removeProperty("view-transition-name");
+        });
+      };
+      page.addEventListener("click", follow);
 
       // The menu underline follows the section being read. It works with
       // reduced motion too, only without the slide.
@@ -114,7 +153,14 @@ export function Motion({ className, children }: { className: string; children: R
             }),
           { threshold: 0.3 },
         );
-        all<SVGElement>("[data-art]").forEach((art) => seen.observe(art));
+        const drawings = all<SVGElement>("[data-art]");
+        // One that just travelled here arrives drawn instead of starting over.
+        const travelled = hero?.querySelector<SVGElement>("[data-art]");
+        if (travelled) {
+          gsap.set(travelled.querySelectorAll("[data-draw]"), { "--d": 1 });
+          gsap.set(travelled.querySelectorAll("[data-pop]"), { "--p": 1 });
+        }
+        drawings.forEach((art) => art !== travelled && seen.observe(art));
         const replay = (event: Event) => {
           const art = (event.currentTarget as Element).querySelector("[data-art]");
           if (art && !gsap.isTweening(art.querySelectorAll("[data-draw]"))) draw(art);
@@ -133,6 +179,15 @@ export function Motion({ className, children }: { className: string; children: R
             stage.querySelector("[data-screen]"),
             { rotateX: 22, scale: 0.86, y: 0 },
             { rotateX: 0, scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: stage, start: "clamp(top 75%)", end: "clamp(top 12%)", scrub: 0.5 } },
+          );
+        });
+
+        // A curtain slides off the equity curve in TraderLark's screenshot, so the line draws itself.
+        all("[data-chart]").forEach((curtain) => {
+          gsap.fromTo(
+            curtain,
+            { autoAlpha: 1, xPercent: 0 },
+            { xPercent: 101, duration: 2, ease: "power1.inOut", scrollTrigger: { trigger: curtain, start: "top 80%", once: true }, onComplete: () => curtain.remove() },
           );
         });
 
@@ -268,14 +323,77 @@ export function Motion({ className, children }: { className: string; children: R
         };
       });
 
+      // In the dark theme a soft light follows the cursor.
+      media.add(POINTER, () => {
+        const glow = root.current!.querySelector("[data-glow]");
+        const to = { x: gsap.quickTo(glow, "x", { duration: 0.6, ease: "power3" }), y: gsap.quickTo(glow, "y", { duration: 0.6, ease: "power3" }) };
+        let lit = false;
+        const move = (event: PointerEvent) => {
+          to.x(event.clientX, lit ? undefined : event.clientX);
+          to.y(event.clientY, lit ? undefined : event.clientY);
+          if (!lit) gsap.to(glow, { opacity: 1, duration: 0.5 });
+          lit = true;
+        };
+        const leave = () => {
+          lit = false;
+          gsap.to(glow, { opacity: 0, duration: 0.5 });
+        };
+        window.addEventListener("pointermove", move);
+        document.documentElement.addEventListener("pointerleave", leave);
+        return () => {
+          window.removeEventListener("pointermove", move);
+          document.documentElement.removeEventListener("pointerleave", leave);
+        };
+      });
+
+      // A card with scenes plays them while the cursor is on it, a new one every few seconds.
+      media.add(POINTER, () => {
+        const cleanups = all("[data-scenes]").map((frame) => {
+          const card = frame.closest<HTMLElement>("[data-card]")!;
+          const scenes = JSON.parse(frame.dataset.scenes!) as Record<"light" | "dark", string[]>;
+          let timer: ReturnType<typeof setTimeout> | undefined;
+          let turn = 0;
+          const clear = () => {
+            clearTimeout(timer);
+            timer = undefined;
+            frame.querySelectorAll(`.${s.scene}`).forEach((old) => {
+              old.animate({ opacity: 0 }, 300).onfinish = () => old.remove();
+            });
+          };
+          const play = () => {
+            const list = scenes[document.documentElement.classList.contains("dark") ? "dark" : "light"];
+            const scene = new Image();
+            scene.alt = "";
+            scene.className = s.scene;
+            scene.src = list[turn++ % list.length];
+            timer = setTimeout(play, 3200);
+            const mine = timer;
+            scene.onload = () => {
+              if (timer !== mine) return;
+              const before = [...frame.querySelectorAll(`.${s.scene}`)];
+              frame.querySelector(`.${s.badges}`)!.before(scene);
+              scene.animate({ opacity: [0, 1] }, 500).onfinish = () => before.forEach((old) => old.remove());
+            };
+          };
+          card.addEventListener("pointerenter", play);
+          card.addEventListener("pointerleave", clear);
+          return () => {
+            clear();
+            card.removeEventListener("pointerenter", play);
+            card.removeEventListener("pointerleave", clear);
+          };
+        });
+        return () => cleanups.forEach((cleanup) => cleanup());
+      });
+
       // Project cards: the screenshot leans toward the cursor and a "View" tag follows it.
       media.add(POINTER, (_, contextSafe) => {
         const cleanups = all("[data-card]").map((card) => {
           const frame = card.querySelector<HTMLElement>("[data-shot]")!;
           const tag = card.querySelector<HTMLElement>("[data-view]")!;
-          const image = frame.querySelector("img");
+          const image = frame.querySelectorAll("img, [data-overlay]");
           const tagTo = { x: gsap.quickTo(tag, "x", { duration: 0.25, ease: "power3" }), y: gsap.quickTo(tag, "y", { duration: 0.25, ease: "power3" }) };
-          const imageTo = image && { x: gsap.quickTo(image, "x", { duration: 0.5, ease: "power3" }), y: gsap.quickTo(image, "y", { duration: 0.5, ease: "power3" }) };
+          const imageTo = { x: gsap.quickTo(image, "x", { duration: 0.5, ease: "power3" }), y: gsap.quickTo(image, "y", { duration: 0.5, ease: "power3" }) };
 
           const at = (event: PointerEvent) => {
             const box = frame.getBoundingClientRect();
@@ -292,8 +410,8 @@ export function Motion({ className, children }: { className: string; children: R
             tagTo.x(to.x);
             tagTo.y(to.y);
             // At scale 1.07 there is 3.5% spare on each side, so 3% never shows an edge.
-            imageTo?.x((0.5 - p.x / p.width) * p.width * 0.06);
-            imageTo?.y((0.5 - p.y / p.height) * p.height * 0.06);
+            imageTo.x((0.5 - p.x / p.width) * p.width * 0.06);
+            imageTo.y((0.5 - p.y / p.height) * p.height * 0.06);
           }) as Handler;
           const enter = contextSafe!((event: PointerEvent) => {
             const p = at(event);
@@ -302,13 +420,13 @@ export function Motion({ className, children }: { className: string; children: R
             tagTo.x(to.x, to.x);
             tagTo.y(to.y, to.y);
             gsap.to(tag, { autoAlpha: 1, duration: 0.2 });
-            if (image) gsap.to(image, { scale: 1.07, duration: 0.4 });
+            gsap.to(image, { scale: 1.07, duration: 0.4 });
           }) as Handler;
           const leave = contextSafe!(() => {
             gsap.to(tag, { autoAlpha: 0, duration: 0.2 });
-            if (image) gsap.to(image, { scale: 1, duration: 0.4 });
-            imageTo?.x(0);
-            imageTo?.y(0);
+            gsap.to(image, { scale: 1, duration: 0.4 });
+            imageTo.x(0);
+            imageTo.y(0);
           }) as Handler;
 
           card.addEventListener("pointerenter", enter);
@@ -323,7 +441,10 @@ export function Motion({ className, children }: { className: string; children: R
         return () => cleanups.forEach((cleanup) => cleanup());
       });
 
-      return () => ScrollTrigger.removeEventListener("refresh", remeasure);
+      return () => {
+        ScrollTrigger.removeEventListener("refresh", remeasure);
+        page.removeEventListener("click", follow);
+      };
     },
     { scope: root },
   );

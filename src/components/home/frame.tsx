@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Geist, Geist_Mono, Lora, Source_Sans_3, Space_Grotesk } from "next/font/google";
 import { site, socials } from "@/data/site";
+import { CopyEmail } from "./copy-email";
 import { Motion } from "./motion";
 import { ThemeButton } from "./theme-button";
 import s from "./home.module.css";
@@ -49,6 +50,7 @@ type Props = {
 export function Frame({ current, aside, progress, children }: Props) {
   return (
     <Motion className={`${s.root} ${FONTS}`}>
+      <span aria-hidden="true" className={s.glow} data-glow />
       <div className={`${s.rail} ${s.railLeft}`}>
         <div>
           <span className={s.line} />
@@ -60,9 +62,7 @@ export function Frame({ current, aside, progress, children }: Props) {
         <div className={`${s.rail} ${s.railRight}`}>
           <div>
             <span className={s.line} />
-            <a href={mailto} className={s.email}>
-              {site.email}
-            </a>
+            <CopyEmail className={s.email} />
             <span className={s.line} />
           </div>
         </div>
@@ -93,7 +93,7 @@ export function Frame({ current, aside, progress, children }: Props) {
                 <Image src={`/home/logos/${ICONS[link.label]}.svg`} alt="" width={18} height={18} />
               </a>
             ))}
-            <ThemeButton className={`${s.icon} ${s.themeButton}`} />
+            <ThemeButton />
           </div>
           {progress && <span className={s.progress} data-progress aria-hidden="true" />}
         </header>

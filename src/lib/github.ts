@@ -1,11 +1,13 @@
 const USER = "PerspicaciousGuy";
 
+export type Day = { date: string; count: number };
+
 /**
- * Contributions per day for the last year, 53 weeks x 7 days. The calendar is
+ * Contributions per day for the last year, oldest first. The calendar is
  * GraphQL-only and needs a token: without GITHUB_TOKEN this returns null and
  * the commit graph is simply not rendered. Cached for a day.
  */
-export async function getContributionWeeks(): Promise<number[][] | null> {
+export async function getContributions(): Promise<Day[] | null> {
   if (!process.env.GITHUB_TOKEN) return null;
 
   const query = `
@@ -13,7 +15,7 @@ export async function getContributionWeeks(): Promise<number[][] | null> {
       user(login: "${USER}") {
         contributionsCollection {
           contributionCalendar {
-            weeks { contributionDays { contributionCount } }
+            weeks { contributionDays { date contributionCount } }
           }
         }
       }
@@ -30,8 +32,8 @@ export async function getContributionWeeks(): Promise<number[][] | null> {
     const json = await res.json();
     const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
     if (!cal) return null;
-    return (cal.weeks as { contributionDays: { contributionCount: number }[] }[]).map((w) =>
-      w.contributionDays.map((d) => d.contributionCount),
+    return (cal.weeks as { contributionDays: { date: string; contributionCount: number }[] }[]).flatMap((w) =>
+      w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })),
     );
   } catch {
     return null;
