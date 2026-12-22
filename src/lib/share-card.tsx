@@ -16,6 +16,7 @@ export const SHARE_SIZE = { width: 1200, height: 630 };
 export type ShareCardInput =
   | { kind: "home" }
   | { kind: "resume" }
+  | { kind: "play" }
   | { kind: "blog"; slugs: string[] }
   | { kind: "post"; slug: string; title: string; meta: string }
   | { kind: "project"; slug: string; name: string; blurb: string; url?: string };
@@ -150,6 +151,24 @@ function resumeCard() {
   );
 }
 
+/** "good" with the thread through its four eyes: in behind each letter, out in front. */
+function playCard() {
+  const eyes = [214, 428, 636, 833];
+  const thread = `<path d="M-20 330C60 420 130 210 ${eyes[0]} 236S330 330 ${eyes[1]} 236S540 140 ${eyes[2]} 236S740 330 ${eyes[3]} 236S960 150 1010 330" fill="none" stroke="${C.blue}" stroke-width="13" stroke-linecap="round"/><circle cx="1010" cy="330" r="25" fill="${C.blue}"/>`;
+  const layer = (clip: string) => svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${INNER}" height="554"><defs><clipPath id="c">${clip}</clipPath></defs><g clip-path="url(#c)">${thread}</g></svg>`);
+  const full = { position: "absolute", left: 0, top: 0 } as const;
+  return sheet(
+    <div style={{ display: "flex", width: INNER, height: 554 }}>
+      {picture(DOTS, INNER, 554, full)}
+      {picture(layer(`<rect width="${INNER}" height="554"/>`), INNER, 554, full)}
+      <div style={{ ...SERIF, position: "absolute", left: 120, top: -50, display: "flex", fontSize: 400, lineHeight: 1.28 }}>good</div>
+      {picture(layer(eyes.map((x) => `<rect x="${x}" width="96" height="554"/>`).join("")), INNER, 554, full)}
+      <div style={{ ...SERIF, position: "absolute", left: 44, bottom: 22, display: "flex", fontSize: 58, letterSpacing: "-0.03em" }}>Thread the needle</div>
+    </div>,
+    `A small game by ${site.name}`,
+  );
+}
+
 function blogCard(slugs: string[]) {
   return sheet(
     <div style={{ display: "flex", width: INNER, height: 554 }}>
@@ -213,6 +232,8 @@ function draw(input: ShareCardInput) {
       return homeCard();
     case "resume":
       return resumeCard();
+    case "play":
+      return playCard();
     case "blog":
       return blogCard(input.slugs);
     case "post":

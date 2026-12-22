@@ -108,6 +108,7 @@ export function Frame({ current, aside, progress, children }: Props) {
               <Link href="/#work">Projects</Link>
               <Link href="/#services">Services</Link>
               <Link href="/resume">Resume</Link>
+              <Link href="/play">A small game</Link>
             </div>
             <div>
               <h2>Elsewhere</h2>
