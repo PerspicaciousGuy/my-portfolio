@@ -36,7 +36,8 @@ export function Profiles() {
 }
 
 type Props = {
-  current: Page;
+  /** The nav entry this page belongs to, if any. */
+  current?: Page;
   /** Takes the place of the email rail on the right. */
   aside?: ReactNode;
   /** Shows how far down the page the reader is, under the header. */

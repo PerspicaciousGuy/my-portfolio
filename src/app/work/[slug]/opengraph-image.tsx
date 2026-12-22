@@ -16,8 +16,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!study) notFound();
   return shareCard({
     kind: "project",
-    eyebrow: `Case study · ${study.project.year}`,
-    title: study.project.name,
-    art: study.project.art,
+    slug,
+    name: study.project.name,
+    blurb: study.project.blurb,
+    url: study.project.live,
   });
 }

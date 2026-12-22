@@ -1,27 +1,10 @@
 import type { Metadata } from "next";
-import { Pixelify_Sans, VT323 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/data/site";
-import { ThemeProvider } from "@/components/theme-provider";
 import { StructuredData } from "@/components/structured-data";
-import { THEME_SCRIPT } from "@/lib/theme-script";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
-
-// Pixel display face for headings and labels, pixel mono for everything else.
-const pixelify = Pixelify_Sans({
-  variable: "--font-pixelify",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const vt323 = VT323({
-  variable: "--font-vt323",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
 
 const title = `${site.name} — ${site.role}, Next.js & Node.js`;
 const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.location}. ${site.tagline} Next.js, Node.js, TypeScript, PostgreSQL.`;
@@ -59,16 +42,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${pixelify.variable} ${vt323.variable} dark h-full`}
-    >
+    <html lang="en" suppressHydrationWarning className="h-full">
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
         <StructuredData />
         <Analytics />
         <SpeedInsights />

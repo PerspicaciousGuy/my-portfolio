@@ -1,25 +1,19 @@
+const THEME_KEY = "hb-theme";
+
 /**
- * Theme model shared by the inline pre-paint script, the hook and the backdrop.
- *
- * Three modes: "night" (the default design), "day", and "auto", which follows
- * the visitor's clock. Night is a dark theme, day is a light one; the choice
- * is stored in localStorage and applied as the `dark` class on <html>.
+ * Runs before first paint so a dark-theme visitor never sees a white flash.
+ * Light until the visitor picks. "auto" is no longer offered, but earlier
+ * visitors may have it stored: it is dark from 18:30 to 06:30.
  */
-export type ThemeMode = "night" | "auto" | "day";
+export const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("${THEME_KEY}"),d=new Date(),h=d.getHours()+d.getMinutes()/60;if(s==="night"||(s==="auto"&&(h<6.5||h>=18.5))){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}})();`;
 
-export const THEME_KEY = "hb-theme";
-
-/** Night runs from 18:30 to 06:30. The same cut-off drives the sky. */
-function isNightHour(hour: number) {
-  return hour < 6.5 || hour >= 18.5;
+export function toggleTheme() {
+  const root = document.documentElement;
+  const dark = root.classList.toggle("dark");
+  root.style.colorScheme = dark ? "dark" : "light";
+  try {
+    localStorage.setItem(THEME_KEY, dark ? "night" : "day");
+  } catch {
+    // Private mode: the choice just won't persist.
+  }
 }
-
-export function resolveNight(mode: ThemeMode, hour: number) {
-  return mode === "night" || (mode === "auto" && isNightHour(hour));
-}
-
-export const NEXT_MODE: Record<ThemeMode, ThemeMode> = {
-  night: "auto",
-  auto: "day",
-  day: "night",
-};
