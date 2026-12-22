@@ -1,32 +1,20 @@
 import type { Metadata } from "next";
-import { Pixelify_Sans, VT323 } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/data/site";
-import { ThemeProvider } from "@/components/theme-provider";
-import { StructuredData } from "@/components/structured-data";
-import { THEME_SCRIPT } from "@/lib/theme-script";
-import { PixelWorld } from "@/components/pixel/pixel-world";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { Nav } from "@/components/nav";
+import { SideRails } from "@/components/side-rails";
+import { StructuredData } from "@/components/structured-data";
 import "./globals.css";
 
-// Pixel display face for headings and labels, pixel mono for everything else.
-const pixelify = Pixelify_Sans({
-  variable: "--font-pixelify",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const vt323 = VT323({
-  variable: "--font-vt323",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
+const sans = Source_Sans_3({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
+const serif = Source_Serif_4({ variable: "--font-serif-face", subsets: ["latin"], style: "italic", display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"], display: "swap" });
 
 const title = `${site.name} — ${site.role}, Next.js & Node.js`;
-const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.location}. ${site.tagline} Next.js, Node.js, TypeScript, PostgreSQL.`;
+const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.city}, India. ${site.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -50,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    creator: "@obrakar",
+    creator: "@untitled_pg",
   },
   robots: { index: true, follow: true },
 };
@@ -61,20 +49,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${pixelify.variable} ${vt323.variable} dark h-full`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col">
-        <ThemeProvider>
-          <PixelWorld />
+      <body>
+        <a href="#content" className="skip">
+          Skip to content
+        </a>
+        <SideRails />
+        <div className="frame">
           <Nav />
-          {children}
-        </ThemeProvider>
+          <div id="content">{children}</div>
+        </div>
         <StructuredData />
         <Analytics />
         <SpeedInsights />

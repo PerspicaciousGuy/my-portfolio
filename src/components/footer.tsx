@@ -1,19 +1,49 @@
-import { site } from "@/data/site";
-import { Road } from "@/components/pixel/road";
+import Link from "next/link";
+import { site, socials } from "@/data/site";
 
-/** The small print, and below it the street the page ends on. */
+const columns: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Writing",
+    links: [{ label: "Blog", href: "/blog" }],
+  },
+  {
+    title: "Work",
+    links: [
+      { label: "Experience", href: "/#work" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Résumé", href: "/resume" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: socials.map((s) => ({ label: s.label, href: s.href })),
+  },
+  {
+    title: "Contact",
+    links: [{ label: "Email", href: `mailto:${site.email}` }],
+  },
+];
+
 export function Footer() {
   return (
-    <footer className="relative z-[1] mt-[120px] border-t-8 border-border">
-      <div className="px-wrap flex flex-wrap items-center justify-between gap-3 pb-10 pt-8">
-        <span className="px-label">
-          © {new Date().getFullYear()} {site.name}
-        </span>
-        <a href="#top" className="px-label inline-flex min-h-11 items-center hover:text-accent">
-          Back to top ↑
-        </a>
+    <footer className="footer">
+      <div className="footer-cols">
+        {columns.map((c) => (
+          <div key={c.title}>
+            <h2>{c.title}</h2>
+            <ul>
+              {c.links.map((l) => (
+                <li key={l.label}>
+                  {l.href.startsWith("/") ? <Link href={l.href}>{l.label}</Link> : <a href={l.href}>{l.label}</a>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <Road />
+      <p className="copyright">
+        © 2026 {site.name} · {site.city}, India
+      </p>
     </footer>
   );
 }

@@ -1,38 +1,30 @@
 "use client";
 
-import { useTheme } from "@/lib/use-theme";
+import { THEME_KEY } from "@/lib/theme";
+import { Icon } from "./icon";
 
-const LABEL = {
-  night: "Night theme. Click to follow your clock.",
-  auto: "Theme follows your clock. Click for day.",
-  day: "Day theme. Click for night.",
-} as const;
-
-const BADGE = { night: "night", auto: "auto", day: "day" } as const;
-
-/** Cycles night, auto (the visitor's clock) and day. */
+/** Flips the `dark` class on <html>. Which icon shows is decided by CSS. */
 export function ThemeToggle() {
-  const { mode, cycle } = useTheme();
-
   return (
     <button
       type="button"
-      onClick={cycle}
-      aria-label={LABEL[mode]}
-      title={LABEL[mode]}
-      className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 text-fg"
+      className="icon-link theme-toggle"
+      aria-label="Switch between light and dark theme"
+      onClick={() => {
+        const dark = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+        } catch {
+          // Private windows can refuse storage; the theme still changes for this visit.
+        }
+      }}
     >
-      <svg
-        width="33"
-        height="33"
-        viewBox="0 0 11 11"
-        shapeRendering="crispEdges"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M4 4h3v3H4zM5 0h1v2H5zM5 9h1v2H5zM0 5h2v1H0zM9 5h2v1H9zM2 2h1v1H2zM8 2h1v1H8zM2 8h1v1H2zM8 8h1v1H8z" />
-      </svg>
-      <span className="px-label hidden text-[11px] md:inline">{BADGE[mode]}</span>
+      <span className="moon">
+        <Icon name="moon" />
+      </span>
+      <span className="sun">
+        <Icon name="sun" />
+      </span>
     </button>
   );
 }

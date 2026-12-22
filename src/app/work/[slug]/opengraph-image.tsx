@@ -18,6 +18,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     kind: "project",
     eyebrow: `Case study · ${study.project.year}`,
     title: study.project.name,
-    art: study.project.art,
   });
 }

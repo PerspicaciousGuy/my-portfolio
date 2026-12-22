@@ -1,4 +1,4 @@
-import { site, socials, skills, alsoUsed } from "@/data/site";
+import { site, socials, skills } from "@/data/site";
 
 /**
  * schema.org markup for the whole site, as one JSON-LD graph: a WebSite and
@@ -30,11 +30,11 @@ export function StructuredData() {
         address: {
           "@type": "PostalAddress",
           addressCountry: "IN",
-          addressRegion: "Rajasthan",
-          addressLocality: "Ganganagar",
+          addressRegion: site.region,
+          addressLocality: site.city,
         },
         sameAs: socials.filter((s) => s.label === "LinkedIn" || s.label === "GitHub" || s.label === "X").map((s) => s.href),
-        knowsAbout: [...skills.flatMap((g) => g.items), ...alsoUsed],
+        knowsAbout: skills.flatMap((g) => g.items),
       },
     ],
   };

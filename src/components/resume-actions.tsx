@@ -6,13 +6,13 @@ import { useState } from "react";
 export function ResumeActions({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="print:hidden">
-      <button type="button" onClick={() => window.print()} className="px-btn px-btn-primary cursor-pointer">
+    <div className="resume-actions">
+      <button type="button" className="btn btn-solid" onClick={() => window.print()}>
         Print / save as PDF
       </button>
-      <br />
       <button
         type="button"
+        className="btn"
         onClick={() => {
           navigator.clipboard
             .writeText(text)
@@ -22,7 +22,6 @@ export function ResumeActions({ text }: { text: string }) {
             })
             .catch(() => {});
         }}
-        className="px-btn px-btn-ghost cursor-pointer"
       >
         {copied ? "Copied" : "Copy plain text"}
       </button>

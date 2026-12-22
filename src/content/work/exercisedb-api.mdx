@@ -6,7 +6,7 @@ facts:
   - label: "Scope"
     value: "API, dashboard, docs, billing"
   - label: "Tests"
-    value: "116 across 25 files"
+    value: "292 across 42 files"
 ---
 
 ## The problem
@@ -114,7 +114,7 @@ route boundary. Past that line the types are real and I stop writing defensive
 checks. A malformed request fails in one predictable place instead of five
 unpredictable ones.
 
-**Test the API, not the functions.** 116 tests across 25 files, Vitest and
+**Test the API, not the functions.** 292 tests across 42 files, Vitest and
 Supertest, hitting real routes and asserting real responses. I don't unit-test
 helpers that exist to serve exactly one endpoint — if the endpoint is right, the
 helper is right. The tests document the contract, which is the only thing a

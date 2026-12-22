@@ -1,0 +1,49 @@
+---
+summary: "A trading journal for forex and prop traders. I built it because the journals I found cost too much for what they give, and I wanted my own data and my own dashboard."
+facts:
+  - label: "Role"
+    value: "Sole developer"
+  - label: "Timeline"
+    value: "October 2026 onwards"
+  - label: "Users"
+    value: "30 (December 2026)"
+  - label: "Status"
+    value: "Live and free"
+---
+
+**Stack:** Next.js 16, React 19, TypeScript, React Aria Components, Decimal.js, Supabase (PostgreSQL), Vitest, Playwright.
+
+<Figure
+  src="/previews/traderlark-dashboard.jpg"
+  alt="TraderLark dashboard showing demo trades"
+  href="https://www.traderlark.com"
+  caption="The dashboard with demo data."
+/>
+
+## The problem
+
+I trade forex on prop firm accounts. Forex and prop traders need more from a journal than a list of trades:
+
+- A broker exports individual deals, not trades. One position can have several entries and exits.
+- Prop accounts have their own costs, payouts and rules to track.
+- Reviewing a day or a week matters as much as reviewing a single trade.
+
+## What I built
+
+- **Imports.** CSV and MT4/MT5 statements. Deals are grouped by position, and every row is checked and reconciled before anything is saved. Anything ambiguous is reported, not guessed.
+- **Sync.** Read-only cTrader sync and a read-only MetaTrader EA.
+- **Reports and review.** Breakdowns by setup, symbol, session, weekday and mistake, and a weekly review that ends in one action.
+- **Strategies and backtesting.** Versioned rules, bar-by-bar replay that hides future candles, and a comparison of backtest against live results.
+- **Prop business.** Attempts, fees, payouts and return on costs.
+- **MCP server.** Traders can use their own journal from Claude and ChatGPT.
+
+## Decisions and why
+
+- **Money uses `Decimal`, never floats.** Float rounding errors are not acceptable in a P&L figure.
+- **Invalid data blocks writes instead of being discarded.** A journal is a record. Silently dropping data is worse than refusing to save.
+- **MT5 server time has no default; the user chooses the clock.** The export carries no time zone and it cannot be derived from the file. A wrong guess moves trades to the wrong day.
+- **Supabase for the backend.** I started a NestJS and Prisma API, then removed it in favour of Supabase with row-level security.
+
+## Process
+
+Screens were designed as boards on a design canvas first and then built to match them. The work went through more than 490 merged pull requests, with Vitest tests for the business logic and Playwright tests in the browser.
