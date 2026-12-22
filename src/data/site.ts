@@ -89,7 +89,7 @@ export const skills: SkillGroup[] = [
   },
   {
     title: "Testing & shipping",
-    note: "Integration tests against real routes. 116 of them on the API alone.",
+    note: "Integration tests against real routes. 304 of them on the API alone.",
     items: ["Vitest", "Supertest", "Docker", "Git", "Vercel"],
     proof: {
       label: "Test the API, not the function",
@@ -155,7 +155,7 @@ export const timeline: TimelineEntry[] = [
     period: "2026 — now",
     title: "Shipped a product, not just an API",
     description:
-      "ExerciseDB went from a catalog to a metered API product: API keys and usage tiers, an incremental sync protocol, RFC 9457 errors, billing, a developer dashboard and a docs site. Live in production, 116 tests. That's where I learned the difference between writing an endpoint and running a service other people depend on.",
+      "ExerciseDB went from a catalog to a metered API product: API keys and usage tiers, an incremental sync protocol, RFC 9457 errors, billing, a developer dashboard and a docs site. Live in production, 304 tests. That's where I learned the difference between writing an endpoint and running a service other people depend on.",
     kind: "milestone",
   },
 ];
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     slug: "exercisedb-api",
     blurb: "A metered, production API product — catalog, incremental sync, API keys, billing, dashboard and docs.",
     description:
-      "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 495 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 116 tests. You can run real requests against it from the case study.",
+      "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 495 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 304 tests. You can run real requests against it from the case study.",
     stack: ["Node.js", "Express", "PostgreSQL", "Supabase", "Zod", "Vitest", "OpenAPI", "Vue"],
     repo: "https://github.com/PerspicaciousGuy/exercises-api",
     live: "https://docs.harshitbishnoi.dev",
