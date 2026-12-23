@@ -139,22 +139,28 @@ export function Motion({ className, children }: { className: string; children: R
         const draw = contextSafe!((art: Element) => {
           const lines = art.querySelectorAll("[data-draw]");
           const slow = art.hasAttribute("data-slow");
-          // A signature is written first and underlined after.
+          // A signature is written at a hand's pace, then underlined.
           const signed = art.hasAttribute("data-signed");
           gsap
             .timeline({ defaults: { overwrite: true } })
-            .fromTo(lines, { "--d": 0 }, { "--d": 1, duration: slow ? 2.6 : signed ? 1.5 : 1.1, ease: "power2.inOut", stagger: { amount: signed ? 1.2 : 0.7 } })
+            .fromTo(
+              lines,
+              { "--d": 0 },
+              signed
+                ? { "--d": 1, duration: (i: number) => (i ? 1.1 : 2.8), ease: "sine.inOut", stagger: 2.6 }
+                : { "--d": 1, duration: slow ? 2.6 : 1.1, ease: "power2.inOut", stagger: { amount: 0.7 } },
+            )
             .fromTo(art.querySelectorAll("[data-pop]"), { "--p": 0 }, { "--p": 1, duration: 0.45, ease: "back.out(2.5)", stagger: { amount: slow ? 0.1 : 0.5 } }, slow ? 2.4 : 0.7);
         }) as (art: Element) => void;
-        const seen = new IntersectionObserver(
-          (entries) =>
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              seen.unobserve(entry.target);
-              draw(entry.target);
-            }),
-          { threshold: 0.3 },
-        );
+        const drawOnce: IntersectionObserverCallback = (entries, observer) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            draw(entry.target);
+          });
+        const seen = new IntersectionObserver(drawOnce, { threshold: 0.3 });
+        // A signature waits until it is well up the screen, so it is not missed.
+        const reached = new IntersectionObserver(drawOnce, { threshold: 1, rootMargin: "0px 0px -22% 0px" });
         const drawings = all<SVGElement>("[data-art]");
         // One that just travelled here arrives drawn instead of starting over.
         const travelled = hero?.querySelector<SVGElement>("[data-art]");
@@ -162,7 +168,7 @@ export function Motion({ className, children }: { className: string; children: R
           gsap.set(travelled.querySelectorAll("[data-draw]"), { "--d": 1 });
           gsap.set(travelled.querySelectorAll("[data-pop]"), { "--p": 1 });
         }
-        drawings.forEach((art) => art !== travelled && seen.observe(art));
+        drawings.forEach((art) => art !== travelled && (art.hasAttribute("data-signed") ? reached : seen).observe(art));
         const replay = (event: Event) => {
           const art = (event.currentTarget as Element).querySelector("[data-art]");
           if (art && !gsap.isTweening(art.querySelectorAll("[data-draw]"))) draw(art);
@@ -273,6 +279,7 @@ export function Motion({ className, children }: { className: string; children: R
 
         return () => {
           seen.disconnect();
+          reached.disconnect();
           stops.forEach((stop) => stop());
           replays.forEach((item) => item.removeEventListener(cue, replay));
           marks.forEach((mark) => mark.removeEventListener("pointerenter", redraw));
