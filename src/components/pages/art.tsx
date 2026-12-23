@@ -12,15 +12,15 @@ import s from "./art.module.css";
 type Tone = "ink" | "faint" | "blue";
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-function L({ d, tone = "ink", wide }: { d: string; tone?: Tone; wide?: boolean }) {
+export function L({ d, tone = "ink", wide }: { d: string; tone?: Tone; wide?: boolean }) {
   return <path d={d} pathLength={1} data-draw className={`${s.line} ${s[tone]} ${wide ? s.wide : ""}`} />;
 }
-function Dot({ x, y, r = 6, tone = "ink" }: { x: number; y: number; r?: number; tone?: Tone }) {
+export function Dot({ x, y, r = 6, tone = "ink" }: { x: number; y: number; r?: number; tone?: Tone }) {
   return <circle cx={x} cy={y} r={r} data-pop className={`${s.fill} ${s[tone]}`} />;
 }
-const box = (x: number, y: number, w: number, h: number, r = 6) =>
+export const box = (x: number, y: number, w: number, h: number, r = 6) =>
   `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}z`;
-const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1-${2 * r} 0`;
+export const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1-${2 * r} 0`;
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 /** An empty practice streak, and one line that leaves it. */

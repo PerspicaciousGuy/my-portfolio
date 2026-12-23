@@ -8,6 +8,7 @@ import { Commits } from "./commits";
 import { CopyEmail } from "./copy-email";
 import { Frame, mailto, Profiles } from "./frame";
 import { Shot } from "./shot";
+import { ServiceArt, type ServiceDrawing } from "./service-art";
 import s from "./home.module.css";
 
 const yearsSince = (iso: string) => Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / (365.25 * 24 * 3600 * 1000)));
@@ -172,7 +173,7 @@ export function Home({ days }: { days: Day[] | null }) {
         <h2 id="experience-title" className={s.h2} data-rise>
           Experience
         </h2>
-        <details className={s.job} open>
+        <details className={s.job} open data-fold>
           <summary>
             <span aria-hidden="true" className={s.jobMark}>
               &lt;/&gt;
@@ -210,7 +211,7 @@ export function Home({ days }: { days: Day[] | null }) {
             Projects
           </h2>
           <a href={socials.find((link) => link.label === "GitHub")!.href} className={s.more}>
-            All on GitHub →
+            All on GitHub <span aria-hidden="true" data-arrow="right">→</span>
           </a>
         </div>
         <p className={s.sub}>Highlights. The rest are on my GitHub.</p>
@@ -237,7 +238,8 @@ export function Home({ days }: { days: Day[] | null }) {
         <p className={s.sub}>Freelance work I take directly, by email.</p>
         <ol className={s.services}>
           {home.services.map((service, i) => (
-            <li key={service.title}>
+            <li key={service.title} data-replay>
+              <ServiceArt name={service.art as ServiceDrawing} />
               <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <h3>{service.title}</h3>
               <p>{service.text}</p>

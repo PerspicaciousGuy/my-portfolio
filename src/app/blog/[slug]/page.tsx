@@ -75,7 +75,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
           <header className={s.title}>
             <Link href="/blog" className={s.back}>
-              ← All posts
+              <span aria-hidden="true" data-arrow="left">←</span> All posts
             </Link>
             <h1>{post.title}</h1>
             <p>{post.summary}</p>

@@ -95,6 +95,12 @@
   font-weight: 500;
   line-height: 46px;
   white-space: nowrap;
+  transition:
+    scale 0.15s,
+    background 0.15s;
+}
+.stage:active .play {
+  scale: 0.96;
 }
 .stage:hover .play {
   background: var(--link);

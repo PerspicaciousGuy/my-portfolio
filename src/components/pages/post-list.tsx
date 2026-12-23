@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import type { PostMeta } from "@/lib/posts";
 import { formatDate } from "@/lib/format-date";
@@ -18,17 +19,34 @@ export function PostList({ posts, art }: { posts: PostMeta[]; art: Record<string
   const topics = ["all", ...TOPICS.filter((t) => posts.some((post) => matches(post, t)))];
   const [newest] = posts;
   const shown = posts.filter((post) => matches(post, topic) && (topic !== "all" || post !== newest));
+  const list = useRef<HTMLUListElement>(null);
+
+  /** Rows that stay slide to their new place, new ones fade in. */
+  const pick = (next: string) => {
+    const rows = [...list.current!.children] as HTMLElement[];
+    const before = rows.map((row) => (row.hidden ? null : row.getBoundingClientRect().top));
+    rows.forEach((row) => row.getAnimations().forEach((animation) => animation.cancel()));
+    flushSync(() => setTopic(next));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    rows.forEach((row, i) => {
+      if (row.hidden) return;
+      const from = before[i];
+      const moved = from === null ? 0 : from - row.getBoundingClientRect().top;
+      if (from !== null && !moved) return;
+      row.animate(from === null ? { opacity: [0, 1], translate: ["0 14px", "0 0"] } : { translate: [`0 ${moved}px`, "0 0"] }, { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+    });
+  };
 
   return (
     <>
       <div className={s.filters} role="group" aria-label="Filter posts by topic">
         {topics.map((t) => (
-          <button key={t} type="button" aria-pressed={t === topic} onClick={() => setTopic(t)}>
+          <button key={t} type="button" aria-pressed={t === topic} onClick={() => pick(t)}>
             {label(t)} <span>{posts.filter((post) => matches(post, t)).length}</span>
           </button>
         ))}
       </div>
-      <ul className={s.rows}>
+      <ul ref={list} className={s.rows}>
         {posts.map((post) => (
           <li key={post.slug} hidden={!shown.includes(post)}>
             <Link href={`/blog/${post.slug}`} className={s.row} data-replay>

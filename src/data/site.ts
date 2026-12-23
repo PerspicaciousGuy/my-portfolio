@@ -514,10 +514,10 @@ export const home = {
     },
   ] satisfies HomeProject[],
   services: [
-    { title: "Web apps and dashboards", text: "Next.js and React apps with sign-in, billing and admin screens." },
-    { title: "APIs and backends", text: "Documented APIs in Node.js and Express on PostgreSQL, with auth and rate limiting." },
-    { title: "Mobile apps", text: "iOS apps in SwiftUI, and Expo apps that share logic with a web app." },
-    { title: "Bots and automation", text: "Telegram bots and small services that run scheduled or repetitive work." },
+    { art: "web", title: "Web apps and dashboards", text: "Next.js and React apps with sign-in, billing and admin screens." },
+    { art: "api", title: "APIs and backends", text: "Documented APIs in Node.js and Express on PostgreSQL, with auth and rate limiting." },
+    { art: "mobile", title: "Mobile apps", text: "iOS apps in SwiftUI, and Expo apps that share logic with a web app." },
+    { art: "bots", title: "Bots and automation", text: "Telegram bots and small services that run scheduled or repetitive work." },
   ],
   skills: [
     "TypeScript", "JavaScript", "Python", "Swift", "React", "Next.js", "Vite", "Tailwind CSS", "Node.js", "Express",
