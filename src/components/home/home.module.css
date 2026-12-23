@@ -29,6 +29,26 @@
 .root summary {
   cursor: pointer;
 }
+/* Arrows lean the way they point. */
+.root [data-arrow] {
+  display: inline-block;
+  transition: translate 0.2s;
+}
+.root a:hover [data-arrow="right"] {
+  translate: 3px 0;
+}
+.root a:hover [data-arrow="left"] {
+  translate: -3px 0;
+}
+.root a:hover [data-arrow="up"] {
+  translate: 2px -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root [data-arrow],
+  .chevron svg {
+    transition: none;
+  }
+}
 .root :focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
@@ -527,6 +547,7 @@ a.strong:hover {
   gap: 8px 14px;
   list-style: none;
 }
+/* Folds and unfolds in motion.tsx. */
 .job summary::-webkit-details-marker {
   display: none;
 }
@@ -569,7 +590,10 @@ a.strong:hover {
   border-radius: calc(8px * var(--squircle, 1));
   color: var(--muted);
 }
-.job[open] .chevron svg {
+.chevron svg {
+  transition: transform 0.3s;
+}
+.job[open]:not([data-folding]) .chevron svg {
   transform: rotate(180deg);
 }
 .jobBody {
@@ -824,9 +848,21 @@ a.strong:hover {
   margin-top: 22px;
 }
 .services li {
-  padding: 14px 16px;
+  padding: 0 16px 16px;
+  overflow: hidden;
+  transition: border-color 0.2s;
   border: 1px solid var(--line-color);
   border-radius: calc(12px * var(--squircle, 1));
+}
+.services li:hover {
+  border-color: var(--blue);
+}
+.services .serviceArt {
+  width: calc(100% + 32px);
+  height: 132px;
+  margin: 0 -16px 14px;
+  border-bottom: 1px solid var(--line-color);
+  background: radial-gradient(color-mix(in srgb, var(--fg) 13%, transparent) 1px, transparent 1px) center / 16px 16px;
 }
 .services span {
   font: 11px var(--home-mono), monospace;
@@ -849,6 +885,14 @@ a.strong:hover {
   border: 1px solid var(--line-color);
   border-radius: 999px;
   font: 500 14px var(--home-sans), system-ui, sans-serif;
+}
+.pill {
+  transition:
+    scale 0.15s,
+    background 0.15s;
+}
+.pill:active {
+  scale: 0.96;
 }
 .pill:hover {
   background: var(--subtle);

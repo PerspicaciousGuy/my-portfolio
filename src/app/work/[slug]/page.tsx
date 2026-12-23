@@ -50,19 +50,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <article style={{ "--tint": card?.color ?? "var(--blue)" } as CSSProperties}>
         <header className={s.title}>
           <Link href="/#work" className={s.back}>
-            ← All projects
+            <span aria-hidden="true" data-arrow="left">←</span> All projects
           </Link>
           <h1>{project.name}</h1>
           <p>{study.summary}</p>
           <div className={s.actions}>
             {project.live && (
               <a href={project.live} className={s.primary}>
-                {project.liveLabel ?? "Open it live"} ↗
+                {project.liveLabel ?? "Open it live"} <span aria-hidden="true" data-arrow="up">↗</span>
               </a>
             )}
             {project.repo && (
               <a href={project.repo} className={s.secondary}>
-                Source ↗
+                Source <span aria-hidden="true" data-arrow="up">↗</span>
               </a>
             )}
           </div>
@@ -96,6 +96,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         {chapters.map((c) => (
           <section key={c.id} id={c.id} className={c.title === "What I got wrong" ? `${s.chapter} ${s.wrong}` : s.chapter}>
             <span aria-hidden="true" className={s.numeral}>
+              <svg viewBox="0 0 28 40" className={s.knot}>
+                <path d="M14 0C19 8 26 14 23 22S11 31 7 25S11 11 17 16S8 30 14 40" />
+              </svg>
               <b>{c.n}</b>
             </span>
             <h2>{c.title}</h2>

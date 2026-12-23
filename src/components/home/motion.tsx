@@ -168,6 +168,40 @@ export function Motion({ className, children }: { className: string; children: R
         const replays = all("[data-replay]");
         if (window.matchMedia("(hover: hover)").matches) replays.forEach((link) => link.addEventListener("pointerenter", replay));
 
+        const stops: (() => void)[] = [];
+        // A <details> opens and closes smoothly. It stays open until it has finished closing.
+        all<HTMLDetailsElement>("[data-fold]").forEach((fold) => {
+          const summary = fold.querySelector("summary")!;
+          const toggle = contextSafe!((event: Event) => {
+            event.preventDefault();
+            const opening = !fold.open || "folding" in fold.dataset;
+            const from = fold.offsetHeight;
+            gsap.killTweensOf(fold);
+            gsap.set(fold, { clearProps: "height" });
+            fold.open = opening;
+            const to = fold.offsetHeight;
+            fold.open = true;
+            fold.toggleAttribute("data-folding", !opening);
+            gsap.fromTo(
+              fold,
+              { height: from, overflow: "hidden" },
+              {
+                height: to,
+                duration: 0.35,
+                ease: "power2.inOut",
+                onComplete: () => {
+                  fold.open = opening;
+                  delete fold.dataset.folding;
+                  gsap.set(fold, { clearProps: "height,overflow" });
+                  ScrollTrigger.refresh();
+                },
+              },
+            );
+          }) as (event: Event) => void;
+          summary.addEventListener("click", toggle);
+          stops.push(() => summary.removeEventListener("click", toggle));
+        });
+
         // A marker runs over key sentences as they are reached.
         all("[data-key]").forEach((text) => {
           gsap.fromTo(text, { "--draw": 0 }, { "--draw": 1, duration: 0.9, ease: "power2.inOut", scrollTrigger: { trigger: text, start: "top 78%", once: true } });
@@ -216,7 +250,6 @@ export function Motion({ className, children }: { className: string; children: R
         // Commit squares fill in a week at a time, seven squares to a column. CSS does the
         // moving: preparing 371 tweens froze slower phones.
         const graph = root.current?.querySelector<HTMLElement>("[data-graph]");
-        const stops: (() => void)[] = [];
         if (graph) {
           graph.dataset.graph = "wait";
           stops.push(
