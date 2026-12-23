@@ -443,6 +443,15 @@
   width: 250px;
   margin: 64px 0 -44px -8px;
 }
+/* The gap runs past the end, so a stroke's round tip shows nothing before it starts. */
+.signature .pen {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.2 3;
+  stroke-dashoffset: calc(1.4 * (1 - var(--d, 1)));
+}
 .author {
   display: flex;
   align-items: center;

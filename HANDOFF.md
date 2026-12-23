@@ -22,7 +22,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 - **Type:** three fonts. Lora italic for headings, Geist for everything else, Geist Mono for dates and code.
 - **Social icons** (`Profiles` in `frame.tsx`): grey, filled with the brand colour on hover. GitHub and X turn white in the dark theme.
 - **Initials** (`initials.tsx`): "HB" with the thread sewn through, on the homepage and under posts. The owner does not want a photo or a portrait of their face on the site.
-- **Signature** (`signature.tsx`): closes each post. A font's outlines, not the owner's real signature, which should never go on the site.
+- **Signature** (`signature.tsx`): closes each post. Each letter is a font outline behind a mask, and a pen path in the mask writes it stroke by stroke, with its own start and length in seconds. A font's outlines, not the owner's real signature, which should never go on the site.
 - **Service drawings** (`service-art.tsx`): one per service, picked by `art` in `site.ts`. They use the blog drawings' code and draw again on hover.
 - **Case study thread** (`.numeral` and `.knot` in `pages.module.css`): CSS scroll timelines, no script. It fills to 60% down the screen, with a knot between chapters. Hidden under 900px, like the chapter numbers.
 - **Small motion:** `[data-fold]` opens and closes a `<details>` smoothly, `[data-arrow]` leans on hover, and the blog filter slides rows to their new place (`pick` in `post-list.tsx`).
@@ -34,7 +34,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 The homepage's GSAP effects are all in `src/components/home/motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), a menu underline that follows the section, section headings that rise into place, skill tags to drag and throw (Draggable and InertiaPlugin; sideways only on touch so swipes still scroll; a "Put them back" button appears). Effects far down the page are set up only when they come near the screen (`whenNear`), and the commit squares are a CSS animation, because preparing it all at load froze phones for about 4 s. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT. On the inner pages the same file also draws the post drawings, tilts the case-study screenshot upright, sweeps the highlighter, fills the reading bar and marks the current chapter in the contents list.
 
 ## Last Action
-A signature that writes itself at the end of each blog post, slowed down and started later so readers catch it. Before it, the thread sewn through the "HB" initials (PR #35).
+The signature under each blog post is now written letter by letter along the pen's real path, instead of being wiped in.
 
 ## In Progress
 None.
