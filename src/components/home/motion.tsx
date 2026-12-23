@@ -139,9 +139,11 @@ export function Motion({ className, children }: { className: string; children: R
         const draw = contextSafe!((art: Element) => {
           const lines = art.querySelectorAll("[data-draw]");
           const slow = art.hasAttribute("data-slow");
+          // A signature is written first and underlined after.
+          const signed = art.hasAttribute("data-signed");
           gsap
             .timeline({ defaults: { overwrite: true } })
-            .fromTo(lines, { "--d": 0 }, { "--d": 1, duration: slow ? 2.6 : 1.1, ease: "power2.inOut", stagger: { amount: 0.7 } })
+            .fromTo(lines, { "--d": 0 }, { "--d": 1, duration: slow ? 2.6 : signed ? 1.5 : 1.1, ease: "power2.inOut", stagger: { amount: signed ? 1.2 : 0.7 } })
             .fromTo(art.querySelectorAll("[data-pop]"), { "--p": 0 }, { "--p": 1, duration: 0.45, ease: "back.out(2.5)", stagger: { amount: slow ? 0.1 : 0.5 } }, slow ? 2.4 : 0.7);
         }) as (art: Element) => void;
         const seen = new IntersectionObserver(

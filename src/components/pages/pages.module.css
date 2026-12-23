@@ -439,6 +439,10 @@
 }
 
 /* ── After a post ─────────────────────────────────────────────────────── */
+.signature {
+  width: 250px;
+  margin: 64px 0 -44px -8px;
+}
 .author {
   display: flex;
   align-items: center;

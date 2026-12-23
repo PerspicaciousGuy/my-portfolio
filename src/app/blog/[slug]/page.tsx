@@ -9,6 +9,7 @@ import { Frame, mailto } from "@/components/home/frame";
 import { Initials } from "@/components/home/initials";
 import { Art } from "@/components/pages/art";
 import { Prose } from "@/components/pages/prose";
+import { Signature } from "@/components/pages/signature";
 import { Toc } from "@/components/pages/toc";
 import s from "@/components/pages/pages.module.css";
 
@@ -95,6 +96,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           ))}
         </article>
 
+        <Signature />
         <aside className={s.author}>
           <Initials />
           <p>
