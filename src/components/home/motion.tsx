@@ -166,7 +166,9 @@ export function Motion({ className, children }: { className: string; children: R
           if (art && !gsap.isTweening(art.querySelectorAll("[data-draw]"))) draw(art);
         };
         const replays = all("[data-replay]");
-        if (window.matchMedia("(hover: hover)").matches) replays.forEach((link) => link.addEventListener("pointerenter", replay));
+        // Without hover, a tap does it, except on links, which leave the page.
+        const cue = window.matchMedia("(hover: hover)").matches ? "pointerenter" : "click";
+        replays.forEach((item) => (cue === "click" && item.matches("a") ? null : item.addEventListener(cue, replay)));
 
         const stops: (() => void)[] = [];
         // A <details> opens and closes smoothly. It stays open until it has finished closing.
@@ -270,7 +272,7 @@ export function Motion({ className, children }: { className: string; children: R
         return () => {
           seen.disconnect();
           stops.forEach((stop) => stop());
-          replays.forEach((link) => link.removeEventListener("pointerenter", replay));
+          replays.forEach((item) => item.removeEventListener(cue, replay));
           marks.forEach((mark) => mark.removeEventListener("pointerenter", redraw));
         };
       });

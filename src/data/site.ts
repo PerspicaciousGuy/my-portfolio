@@ -19,12 +19,6 @@ export const site = {
   available: true,
 } as const;
 
-/**
- * Portrait shown on the homepage and on post pages, as a path under /public.
- * Leave it null until the photo exists: the homepage then shows initials.
- */
-export const portrait: string | null = null;
-
 /** When the first public repository went up; "years shipping" counts from here. */
 export const shippingSince = "2023-08-10";
 
