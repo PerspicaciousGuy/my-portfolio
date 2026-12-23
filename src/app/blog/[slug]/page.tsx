@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPost, getPosts } from "@/lib/posts";
 import { splitChapters } from "@/lib/chapters";
 import { formatDate } from "@/lib/format-date";
-import { portrait, site } from "@/data/site";
+import { site } from "@/data/site";
 import { Frame, mailto } from "@/components/home/frame";
+import { Initials } from "@/components/home/initials";
 import { Art } from "@/components/pages/art";
 import { Prose } from "@/components/pages/prose";
 import { Toc } from "@/components/pages/toc";
@@ -96,16 +96,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </article>
 
         <aside className={s.author}>
-          {portrait ? (
-            <Image src={portrait} alt="" width={64} height={64} />
-          ) : (
-            <span aria-hidden="true">
-              {site.name
-                .split(" ")
-                .map((word) => word[0])
-                .join("")}
-            </span>
-          )}
+          <Initials />
           <p>
             Written by <strong>{site.name}</strong>, {site.role.toLowerCase()}. Have a project or a role in mind? <a href={mailto}>Email me</a> or read{" "}
             <Link href="/resume">my résumé</Link>.

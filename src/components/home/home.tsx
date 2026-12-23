@@ -1,13 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { home, logos, portrait, shippingSince, site, socials, type HomeProject, type Rich } from "@/data/site";
+import { home, logos, shippingSince, site, socials, type HomeProject, type Rich } from "@/data/site";
 import type { Day } from "@/lib/github";
 import { Closing } from "./closing";
 import { Commits } from "./commits";
 import { CopyEmail } from "./copy-email";
 import { Frame, mailto, Profiles } from "./frame";
 import { Shot } from "./shot";
+import { Initials } from "./initials";
 import { ServiceArt, type ServiceDrawing } from "./service-art";
 import s from "./home.module.css";
 
@@ -131,16 +132,7 @@ export function Home({ days }: { days: Day[] | null }) {
     <Frame current="home">
       <section aria-labelledby="intro">
         <div className={s.who}>
-          {portrait ? (
-            <Image src={portrait} alt={site.name} width={80} height={80} className={s.photo} />
-          ) : (
-            <span aria-hidden="true" className={s.photo}>
-              {site.name
-                .split(" ")
-                .map((word) => word[0])
-                .join("")}
-            </span>
-          )}
+          <Initials />
           <div>
             <h1 id="intro">{site.name}</h1>
             <p>
