@@ -153,49 +153,91 @@
   z-index: 2;
 }
 
-/* The address, and "Copied" in its place with the blue dot landing as its full stop. */
+/* The address. Once copied, the thread runs along it and ends in a tick; then
+   it slips out at the far end. */
 .copy {
-  display: inline-grid;
-}
-.copy > span {
-  grid-area: 1 / 1;
-  transition: opacity 0.2s, translate 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
-}
-.copy > span:last-child,
-.copy[data-copied] > span:first-child {
-  opacity: 0;
-}
-.copy > span:last-child {
-  translate: 0 6px;
-}
-.copy[data-copied] > span:last-child {
-  opacity: 1;
-  translate: 0;
-}
-.copy > span:last-child::after {
-  content: "";
+  --along: 0 1;
+  --from: left;
+  --to: right;
+  position: relative;
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-left: 3px;
-  border-radius: 50%;
-  corner-shape: round;
+  transition: color 0.4s;
+}
+.copy::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
   background: var(--blue);
+  scale: var(--along);
+  transform-origin: var(--to);
+  transition: scale 0.4s cubic-bezier(0.5, 0, 0.2, 1);
 }
-.copy[data-copied] > span:last-child::after {
-  animation: land 0.5s 0.12s cubic-bezier(0.3, 0, 0.6, 1) backwards;
+.copy[data-copied] {
+  color: var(--fg);
 }
-@keyframes land {
-  0% {
-    opacity: 0;
-    translate: 0 -26px;
-  }
-  55% {
-    opacity: 1;
-    translate: 0;
-  }
-  75% {
-    translate: 0 -5px;
+.copy[data-copied]::after {
+  scale: 1;
+  transform-origin: var(--from);
+  transition-duration: 0.55s;
+}
+.copy .tick {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7px);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.2;
+  opacity: 0;
+  transition: opacity 0.2s, stroke-dashoffset 0s 0.2s;
+}
+.copy[data-copied] .tick {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: opacity 0s 0.45s, stroke-dashoffset 0.3s 0.45s ease-out;
+}
+/* In the rail it runs downwards, and the line below makes room for the tick. */
+.email {
+  --along: 1 0;
+  --from: top;
+  --to: bottom;
+}
+.email::after {
+  top: 0;
+  bottom: auto;
+  left: -5px;
+  width: 2px;
+  height: 100%;
+}
+.email .tick {
+  top: calc(100% + 3px);
+  left: 50%;
+  margin: 0 0 0 -6px;
+}
+.email ~ .line {
+  transition: translate 0.45s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.email[data-copied] ~ .line {
+  translate: 0 14px;
+  transition-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .copy::after,
+  .copy .tick,
+  .email ~ .line {
+    transition: none !important;
   }
 }
 .srOnly {

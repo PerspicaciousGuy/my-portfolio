@@ -18,7 +18,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 - **Card images** (`image` in `site.ts`): `dark` is the dark-theme screenshot (TraderLark and GymPlanner have none), `scenes` are SVGs that play on hover (from the ClaudeCodeThemes repo, MIT), `chart` is where TraderLark's equity curve sits in its screenshot. A new TraderLark screenshot needs new `chart` numbers.
 - **Phone apps** (`phones` in `site.ts`): three screenshots in CSS phone frames that fan out on scroll, used by FitTrack.
 - **Dark theme:** a light follows the cursor (`[data-glow]`, color-dodge, so it lights lines and dots), and the busiest commit days glow.
-- **Commit graph** (`commits.tsx`) names the day under the pointer. **Email** (`copy-email.tsx`) copies on click; the "Email me" links still open the mail app.
+- **Commit graph** (`commits.tsx`) names the day under the pointer. **Email** (`copy-email.tsx`) copies on click, and the thread runs along the address and ends in a tick; the "Email me" links still open the mail app.
 - **Type:** three fonts. Lora italic for headings, Geist for everything else, Geist Mono for dates and code.
 - **Social icons** (`Profiles` in `frame.tsx`): grey, filled with the brand colour on hover. GitHub and X turn white in the dark theme.
 - **Initials** (`initials.tsx`): "HB" with the thread sewn through, on the homepage and under posts. The owner does not want a photo or a portrait of their face on the site.
@@ -34,7 +34,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 The homepage's GSAP effects are all in `src/components/home/motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), a menu underline that follows the section, section headings that rise into place, skill tags to drag and throw (Draggable and InertiaPlugin; sideways only on touch so swipes still scroll; a "Put them back" button appears). Effects far down the page are set up only when they come near the screen (`whenNear`), and the commit squares are a CSS animation, because preparing it all at load froze phones for about 4 s. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT. On the inner pages the same file also draws the post drawings, tilts the case-study screenshot upright, sweeps the highlighter, fills the reading bar and marks the current chapter in the contents list.
 
 ## Last Action
-The signature under each blog post is now written letter by letter along the pen's real path, instead of being wiped in.
+Copying the email now runs the thread along the address instead of swapping it for "Copied". Before it, the signature written letter by letter (PR #38).
 
 ## In Progress
 None.
