@@ -6,6 +6,7 @@ import { home, type HomeProject } from "@/data/site";
 import { getCaseStudy, getCaseStudySlugs } from "@/lib/case-studies";
 import { splitChapters } from "@/lib/chapters";
 import { Frame } from "@/components/home/frame";
+import { Scenery } from "@/components/home/scenery";
 import { Chips } from "@/components/home/home";
 import { Shot } from "@/components/home/shot";
 import { Art } from "@/components/pages/art";
@@ -46,7 +47,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const nextImage = next && cardFor(next.project.name)?.image;
 
   return (
-    <Frame current="work" progress aside={<Toc chapters={chapters} />}>
+    <Frame current="work" progress sides={<Scenery gutters />} aside={<Toc chapters={chapters} />}>
       <article style={{ "--tint": card?.color ?? "var(--blue)" } as CSSProperties}>
         <header className={s.title}>
           <Link href="/#work" className={s.back}>

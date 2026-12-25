@@ -4,9 +4,14 @@ import { useEffect, useRef } from "react";
 import s from "./home.module.css";
 
 const COLUMN = 768;
+const GUTTER = 56;
 
-/** The pixel sea behind the homepage column, by day in the light theme and by night in the dark one. The drawing is only loaded where there is room for it. */
-export function Scenery() {
+/**
+ * The pixel sea behind the column, by day in the light theme and by night in the dark one.
+ * The drawing is only loaded where there is room for it. `gutters` keeps it off the strips
+ * beside the column, for pages that use them.
+ */
+export function Scenery({ gutters = false }: { gutters?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -33,7 +38,7 @@ export function Scenery() {
       const scale = innerHeight < 820 ? 2 : 3; // the height in the CSS goes with this
       const width = Math.ceil(room / scale);
       canvas.style.width = `${width * scale}px`;
-      draw = lighthouse(canvas, width, (room - COLUMN) / 2 / scale, document.documentElement.classList.contains("dark"));
+      draw = lighthouse(canvas, width, ((room - COLUMN) / 2 - (gutters ? GUTTER : 0)) / scale, document.documentElement.classList.contains("dark"));
       draw(performance.now() / 1000);
       if (!still.matches) frame = requestAnimationFrame(loop);
     };
@@ -50,7 +55,7 @@ export function Scenery() {
       removeEventListener("resize", setUp);
       still.removeEventListener("change", setUp);
     };
-  }, []);
+  }, [gutters]);
 
-  return <canvas ref={ref} aria-hidden="true" className={s.scenery} />;
+  return <canvas ref={ref} aria-hidden="true" className={gutters ? `${s.scenery} ${s.clear}` : s.scenery} />;
 }

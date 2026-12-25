@@ -305,7 +305,7 @@
     align-items: center;
     justify-content: center;
     height: 56px;
-    border-block: 1px solid var(--line-color);
+    border-block: 1px solid var(--gutter-line, var(--line-color));
     background: var(--bg);
     font: italic 500 28px var(--home-serif), Georgia, serif;
     color: var(--link);

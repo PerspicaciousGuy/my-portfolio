@@ -6,6 +6,7 @@ import { splitChapters } from "@/lib/chapters";
 import { formatDate } from "@/lib/format-date";
 import { site } from "@/data/site";
 import { Frame, mailto } from "@/components/home/frame";
+import { Scenery } from "@/components/home/scenery";
 import { Initials } from "@/components/home/initials";
 import { Art } from "@/components/pages/art";
 import { Prose } from "@/components/pages/prose";
@@ -69,7 +70,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, "\\u003c") }}
       />
-      <Frame current="blog" progress aside={<Toc chapters={chapters} />}>
+      <Frame current="blog" progress sides={<Scenery />} aside={<Toc chapters={chapters} />}>
         <article>
           <div className={s.plate} data-hero>
             <Art slug={slug} />
