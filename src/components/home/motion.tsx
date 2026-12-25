@@ -129,6 +129,31 @@ export function Motion({ className, children }: { className: string; children: R
           onToggle: (self) => (self.isActive ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current")),
         });
       });
+      // The homepage's map: its thread reaches as far as the reader has. Measured on
+      // each scroll, because opening the experience entry moves everything below it.
+      all("[data-trail]").forEach((trail) => {
+        const stops = [...trail.querySelectorAll("a")];
+        const knots = trail.querySelectorAll("circle");
+        const fill = trail.querySelector<SVGPathElement>("[data-fill]")!;
+        const last = stops.length - 1;
+        const update = () => {
+          if (!trail.offsetParent) return;
+          const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+          // The last parts are short, so the line being read moves up towards the end; else it would skip past them.
+          const line = Math.min(innerHeight * 0.4, 160 + left * 0.4);
+          const tops = stops.map((stop) => (page.querySelector(stop.hash) ?? page).getBoundingClientRect().top);
+          const now = left < 4 ? last : Math.max(0, tops.findLastIndex((top) => top <= line));
+          const part = now < last ? gsap.utils.clamp(0, 1, (line - tops[now]) / (tops[now + 1] - tops[now])) : 0;
+          fill.style.strokeDashoffset = String(1.02 * (1 - (now + part) / last));
+          stops.forEach((stop, i) => {
+            if (i === now) stop.setAttribute("aria-current", "location");
+            else stop.removeAttribute("aria-current");
+            knots[i].toggleAttribute("data-now", i === now);
+            knots[i].toggleAttribute("data-past", i < now);
+          });
+        };
+        ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });
+      });
       all("[data-progress]").forEach((bar) => {
         gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
       });
@@ -394,6 +419,16 @@ export function Motion({ className, children }: { className: string; children: R
           };
         });
         return () => cleanups.forEach((cleanup) => cleanup());
+      });
+
+      // Remarks beside the homepage slide in as they are reached, then their arrow is drawn.
+      media.add(`${MOTION} and (min-width: 1280px)`, () => {
+        all("[data-remark]").forEach((remark) => {
+          gsap
+            .timeline({ scrollTrigger: { trigger: remark, start: "top 75%" } })
+            .from(remark, { autoAlpha: 0, x: 14, duration: 0.6, ease: "power3.out" })
+            .from(remark.querySelector("path"), { strokeDashoffset: 1.1, duration: 0.7, ease: "power2.inOut" }, 0.25);
+        });
       });
 
       // Project cards: the screenshot leans toward the cursor and a "View" tag follows it.

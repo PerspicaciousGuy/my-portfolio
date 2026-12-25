@@ -375,9 +375,12 @@ export type HomeProject = {
   /** Keys of `logos`. */
   stack: string[];
   color?: string;
+  /** A short fact shown beside the card on wide screens. Only for cards at the right edge. */
+  remark?: string;
 };
 
 export const home = {
+  game: { text: "Read this far? There’s a small game too.", label: "Play it", href: "/play" },
   availability: "Open to work and freelance",
   bio: [
     "I like it when an idea becomes ",
@@ -430,6 +433,7 @@ export const home = {
     {
       name: "TraderLark",
       status: "Live · 30+ users",
+      remark: "109 test files and 58 browser specs keep this one honest.",
       blurb: "A trading journal for forex and prop traders that records every trade and ends each week with one action.",
       href: "/work/traderlark",
       image: {
@@ -457,6 +461,7 @@ export const home = {
       name: "GymPlanner",
       status: "Live",
       blurb: "A fitness planner with AM/PM scheduling, nutrition tracking, and cloud sync.",
+      remark: "Works fully offline. Firebase only syncs behind it.",
       href: "/work/gymplanner",
       image: { src: "/home/gymplanner.jpg", alt: "GymPlanner home page" },
       stack: ["React", "Vite", "Firebase"],
