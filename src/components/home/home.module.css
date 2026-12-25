@@ -124,8 +124,8 @@
   height: 80px;
   background: linear-gradient(transparent, var(--muted), transparent);
 }
-/* Wide windows on the homepage: a map of the page on the left, over a pixel sea
-   that runs behind the column. The column bleeds into it (`edges` in lighthouse.ts),
+/* Wide windows: a pixel sea runs behind the column, and the homepage has a map of
+   itself on the left. The column bleeds into it (`edges` in lighthouse.ts),
    so it has no hatching here. */
 .trail,
 .scenery {
@@ -149,6 +149,16 @@
   .scenery ~ .column::before,
   .scenery ~ .column::after {
     display: none;
+  }
+  /* Case studies run their thread down the gutter, so there it stays, as plain page. */
+  .clear ~ .column::before,
+  .clear ~ .column::after {
+    display: block;
+    border-color: transparent;
+    background: var(--bg);
+  }
+  .clear ~ .column {
+    --gutter-line: transparent;
   }
 }
 @media (max-height: 819px) {

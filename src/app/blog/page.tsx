@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/format-date";
 import { Frame } from "@/components/home/frame";
+import { Scenery } from "@/components/home/scenery";
 import { Art } from "@/components/pages/art";
 import { PostList } from "@/components/pages/post-list";
 import s from "@/components/pages/pages.module.css";
@@ -21,7 +22,7 @@ export default async function BlogIndex() {
   const [newest] = posts;
 
   return (
-    <Frame current="blog">
+    <Frame current="blog" sides={<Scenery />}>
       <header className={s.masthead}>
         <h1>Blog</h1>
         <p>{description}</p>

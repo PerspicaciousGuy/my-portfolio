@@ -39,7 +39,7 @@ type Props = {
   current?: Page;
   /** Takes the place of the email rail on the right. */
   aside?: ReactNode;
-  /** Takes the place of both rails where the window is wide enough for it. */
+  /** What fills the empty sides where the window is wide enough: the scenery, the homepage's map. */
   sides?: ReactNode;
   /** Shows how far down the page the reader is, under the header. */
   progress?: boolean;
