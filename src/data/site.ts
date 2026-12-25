@@ -3,6 +3,8 @@
  * Edit this file to update the portfolio — no component changes needed.
  */
 
+import type { SceneName } from "@/lib/scenes";
+
 export const site = {
   name: "Harshit Bishnoi",
   shortName: "Harshit",
@@ -159,6 +161,8 @@ export type Project = {
   /** Set this to publish a case study at /work/<slug>. It must match the
    *  filename of an MDX file in src/content/work/. Omit for repo-only links. */
   slug?: string;
+  /** The pixel scene beside its case study on wide windows. The lighthouse if left out. */
+  scene?: SceneName;
   blurb: string;
   description: string;
   stack: string[];
@@ -182,6 +186,7 @@ export const projects: Project[] = [
   {
     name: "TraderLark",
     slug: "traderlark",
+    scene: "market",
     blurb: "A trading journal for forex and prop traders: it records every trade, totals your mistakes and setups, and ends each week with one action.",
     description:
       "A trading journal for forex and prop traders. Statements import from CSV with every row checked and reconciled before anything is saved. Trades carry R multiples, chart snapshots and a strategy checklist; results break down by setup, symbol, session, weekday and mistake; a weekly review puts the week's results next to the trades behind them. Strategies are versioned with adherence per rule, and backtesting studies sit beside live results. Journals are stored in Supabase (Postgres, Auth and Storage) behind row-level security.",
@@ -200,6 +205,7 @@ export const projects: Project[] = [
   {
     name: "ExerciseDB API",
     slug: "exercisedb-api",
+    scene: "freight",
     blurb: "A metered, production API product — catalog, incremental sync, API keys, billing, dashboard and docs.",
     description:
       "A public exercise catalog client apps can sync and cache offline. Beyond the endpoints: API-key auth with usage tiers and rate limiting, an incremental sync protocol with tombstones, RFC 9457 errors, Lemon Squeezy billing, a developer dashboard and a docs site. The catalog holds 495 exercises across eight movement patterns, with a graph layer for variations, progressions and equipment-aware substitutes, plus a typed SDK and client examples in five languages. 304 tests. You can run real requests against it from the case study.",
@@ -213,6 +219,7 @@ export const projects: Project[] = [
   {
     name: "GymPlanner",
     slug: "gymplanner",
+    scene: "trail",
     blurb: "A full fitness planner with AM/PM scheduling, nutrition tracking, and cloud sync.",
     description:
       "Workout scheduling, exercise logging, nutrition and health tracking, with local-first persistence and optional Firebase sync. Wrapped in a 'Liquid Glass' interface I designed to feel like a premium mobile app.",
@@ -225,6 +232,7 @@ export const projects: Project[] = [
   {
     name: "ClaudeCodeThemes",
     slug: "claudecodethemes",
+    scene: "launch",
     blurb: "122 open-source themes for the Claude Code desktop app, most with an animated SVG scene behind the chat.",
     description:
       "An open-source library of 122 themes for the Claude Code desktop app, 114 of them with a drawn SVG scene animated in CSS. One plugin holds the library with a /ccthemes switcher: filter, search, preview, day and night pairs, usage widgets and a small mascot. A Node script builds the plugin, gallery, marketplace file and README tables from the theme folders, and checks every theme on each pull request. MIT licensed.",
