@@ -27,6 +27,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 - **Case study thread** (`.numeral` and `.knot` in `pages.module.css`): CSS scroll timelines, no script. It fills to 60% down the screen, with a knot between chapters. Hidden under 900px, like the chapter numbers.
 - **Small motion:** `[data-fold]` opens and closes a `<details>` smoothly, `[data-arrow]` leans on hover, and the blog filter slides rows to their new place (`pick` in `post-list.tsx`).
 - **Game** (`needle.tsx`, on `/play` and under the 404 links): "Thread the needle", a canvas game. `EYES` holds each letter's opening, measured from Lora; a new letter needs its numbers. The best score is in localStorage (`hb-thread-best`).
+- **Sides of the homepage** (`trail.tsx`, a trial since December 25, 2026): from 1280px a map of the page on the left (`[data-trail]` in `motion.tsx`) and three remarks on the right (`remark` on a project and `home.game` in `site.ts`) replace the two rails. Narrower windows keep the rails. To end the trial, revert the commit that added it.
 - **Closing line** (`closing.tsx`): "Have something to build?" as Lora outlines, so the thread can pass behind half the letters. Changing the words means making new outlines. It draws with the same `data-art` code as the blog drawings (`data-slow`).
 - **Homepage spacing:** two dividers only (after the intro, after Projects); other sections use `.section`, and Projects has a larger heading and more room (`.roomy`).
 - **Squircle corners:** `corner-shape: squircle` with larger radii through `--squircle` in `home.module.css`. Browsers without it show plain rounded corners. Circles set `corner-shape: round`.
@@ -34,7 +35,7 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 The homepage's GSAP effects are all in `src/components/home/motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), a menu underline that follows the section, section headings that rise into place, skill tags to drag and throw (Draggable and InertiaPlugin; sideways only on touch so swipes still scroll; a "Put them back" button appears). Effects far down the page are set up only when they come near the screen (`whenNear`), and the commit squares are a CSS animation, because preparing it all at load froze phones for about 4 s. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT. On the inner pages the same file also draws the post drawings, tilts the case-study screenshot upright, sweeps the highlighter, fills the reading bar and marks the current chapter in the contents list.
 
 ## Last Action
-Copying the email now runs the thread along the address instead of swapping it for "Copied". Before it, the signature written letter by letter (PR #38).
+The homepage's empty sides carry a map of the page and three remarks, as a trial. Before it, copying the email runs the thread along the address (PR #39).
 
 ## In Progress
 None.
