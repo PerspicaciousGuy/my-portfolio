@@ -10,7 +10,7 @@ export function CopyEmail({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1800);
+    const timer = setTimeout(() => setCopied(false), 2200);
     return () => clearTimeout(timer);
   }, [copied]);
 
@@ -29,8 +29,10 @@ export function CopyEmail({ className = "" }: { className?: string }) {
   return (
     <>
       <a href={`mailto:${site.email}`} onClick={copy} aria-label={`Copy email address ${site.email}`} title="Copy" className={`${s.copy} ${className}`} data-copied={copied || undefined}>
-        <span>{site.email}</span>
-        <span aria-hidden="true">Copied</span>
+        {site.email}
+        <svg viewBox="0 0 12 12" aria-hidden="true" className={s.tick}>
+          <path d="M2 6.5 5 9.5 10.5 2.5" pathLength={1} />
+        </svg>
       </a>
       <span role="status" className={s.srOnly}>
         {copied ? "Email address copied" : ""}
