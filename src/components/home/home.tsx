@@ -7,8 +7,9 @@ import { Closing } from "./closing";
 import { Commits } from "./commits";
 import { CopyEmail } from "./copy-email";
 import { Frame, mailto, Profiles } from "./frame";
+import { Scenery } from "./scenery";
 import { Shot } from "./shot";
-import { GameRemark, Remark, Trail } from "./trail";
+import { Trail } from "./trail";
 import { Initials } from "./initials";
 import { ServiceArt, type ServiceDrawing } from "./service-art";
 import s from "./home.module.css";
@@ -67,7 +68,7 @@ function Divider() {
 
 /** An odd group leads with a full-width card, so no card is left alone in a row. */
 function Card({ project, wide }: { project: HomeProject; wide: boolean }) {
-  const { name, status, blurb, href, image, phones, stack, color, remark } = project;
+  const { name, status, blurb, href, image, phones, stack, color } = project;
   const card = wide ? `${s.card} ${s.wide}` : s.card;
   const body = (
     <>
@@ -115,7 +116,6 @@ function Card({ project, wide }: { project: HomeProject; wide: boolean }) {
       </div>
       <p className={s.status}>{status}</p>
       <p className={s.blurb}>{blurb}</p>
-      {remark && <Remark text={remark} />}
     </>
   );
   return href ? (
@@ -131,7 +131,15 @@ export function Home({ days }: { days: Day[] | null }) {
   const { experience, education } = home;
 
   return (
-    <Frame current="home" trail={<Trail />}>
+    <Frame
+      current="home"
+      sides={
+        <>
+          <Scenery />
+          <Trail />
+        </>
+      }
+    >
       <section aria-labelledby="intro">
         <div className={s.who}>
           <Initials />
@@ -259,7 +267,7 @@ export function Home({ days }: { days: Day[] | null }) {
         </ul>
       </section>
 
-      <section id="education" aria-labelledby="education-title" className={`${s.section} ${s.beside}`}>
+      <section id="education" aria-labelledby="education-title" className={s.section}>
         <h2 id="education-title" className={s.h2} data-rise>
           Education
         </h2>
@@ -270,7 +278,6 @@ export function Home({ days }: { days: Day[] | null }) {
             <p>{education.period}</p>
           </div>
         </div>
-        <GameRemark />
       </section>
 
       {days && <Commits days={days} />}

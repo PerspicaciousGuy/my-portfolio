@@ -40,18 +40,18 @@ type Props = {
   /** Takes the place of the email rail on the right. */
   aside?: ReactNode;
   /** Takes the place of both rails where the window is wide enough for it. */
-  trail?: ReactNode;
+  sides?: ReactNode;
   /** Shows how far down the page the reader is, under the header. */
   progress?: boolean;
   children: ReactNode;
 };
 
 /** What every page shares: fonts and tokens, side rails, header, hatched column and footer. */
-export function Frame({ current, aside, trail, progress, children }: Props) {
+export function Frame({ current, aside, sides, progress, children }: Props) {
   return (
     <Motion className={`${s.root} ${FONTS}`}>
       <span aria-hidden="true" className={s.glow} data-glow />
-      {trail}
+      {sides}
       <div className={`${s.rail} ${s.railLeft}`}>
         <div>
           <span className={s.line} />

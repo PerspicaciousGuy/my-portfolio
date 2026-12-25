@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { home } from "@/data/site";
 import s from "./home.module.css";
 
 const PARTS = [
@@ -40,37 +38,5 @@ export function Trail() {
         </ol>
       </div>
     </nav>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg viewBox="0 0 70 44" width="70" height="44" aria-hidden="true">
-      <path pathLength={1} d="M66 8C48 2 22 6 8 30M6 16 7 31 21 26" />
-    </svg>
-  );
-}
-
-/** A remark in the empty space right of the column, beside the project it is about. */
-export function Remark({ text }: { text: string }) {
-  return (
-    <span className={s.remark} data-remark>
-      <Arrow />
-      <span>{text}</span>
-    </span>
-  );
-}
-
-/** The last remark, which leads to the game. */
-export function GameRemark() {
-  const { text, label, href } = home.game;
-  return (
-    <p className={s.remark} data-remark>
-      <Arrow />
-      <span>{text}</span>
-      <Link href={href}>
-        {label} <span aria-hidden="true" data-arrow="right">→</span>
-      </Link>
-    </p>
   );
 }
