@@ -9,6 +9,7 @@
   --blue: #3b82f6;
   --link: #2563eb;
   position: relative;
+  isolation: isolate;
   flex: 1;
   background: var(--bg);
   color: var(--fg);
@@ -123,14 +124,36 @@
   height: 80px;
   background: linear-gradient(transparent, var(--muted), transparent);
 }
-/* Wide windows on the homepage: a map of the page on the left, remarks on the right. */
+/* Wide windows on the homepage: a map of the page on the left, over a pixel sea
+   that runs behind the column. The sea covers the hatching, hence the -1. */
 .trail,
-.remark {
+.scenery {
   display: none;
 }
-.card,
-.beside {
-  position: relative;
+@media screen and (min-width: 1280px) and (min-height: 660px) {
+  .scenery {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    /* 150 art pixels, at the scale scenery.tsx picks. Set here so that nothing shifts once it is drawn. */
+    width: 100%;
+    height: 450px;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .scenery ~ .column {
+    background: var(--bg);
+  }
+  .scenery ~ .column::before,
+  .scenery ~ .column::after {
+    z-index: -1;
+  }
+}
+@media (max-height: 819px) {
+  .scenery {
+    height: 300px;
+  }
 }
 @media screen and (min-width: 1280px) {
   .trail ~ .rail {
@@ -190,34 +213,6 @@
   }
   .trail a[aria-current] {
     font: italic 500 19px / 24px var(--home-serif), Georgia, serif;
-  }
-  .remark {
-    display: block;
-    position: absolute;
-    top: 40px;
-    left: calc(100% + 100px);
-    width: min(200px, 50vw - 484px);
-    font: italic 500 18px / 1.35 var(--home-serif), Georgia, serif;
-    color: var(--fg);
-  }
-  .remark svg {
-    display: block;
-    margin-bottom: 4px;
-    fill: none;
-    stroke: var(--blue);
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1 2;
-  }
-  .remark a {
-    display: block;
-    margin-top: 6px;
-    font: 13px var(--home-sans), system-ui, sans-serif;
-    color: var(--link);
-  }
-  .card .remark {
-    pointer-events: none;
   }
 }
 .email {

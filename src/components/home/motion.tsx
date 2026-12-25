@@ -421,16 +421,6 @@ export function Motion({ className, children }: { className: string; children: R
         return () => cleanups.forEach((cleanup) => cleanup());
       });
 
-      // Remarks beside the homepage slide in as they are reached, then their arrow is drawn.
-      media.add(`${MOTION} and (min-width: 1280px)`, () => {
-        all("[data-remark]").forEach((remark) => {
-          gsap
-            .timeline({ scrollTrigger: { trigger: remark, start: "top 75%" } })
-            .from(remark, { autoAlpha: 0, x: 14, duration: 0.6, ease: "power3.out" })
-            .from(remark.querySelector("path"), { strokeDashoffset: 1.1, duration: 0.7, ease: "power2.inOut" }, 0.25);
-        });
-      });
-
       // Project cards: the screenshot leans toward the cursor and a "View" tag follows it.
       media.add(POINTER, (_, contextSafe) => {
         const cleanups = all("[data-card]").map((card) => {
