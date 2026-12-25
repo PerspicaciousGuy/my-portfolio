@@ -4,6 +4,8 @@
  * the page. Everything is measured up from the bottom edge, in art pixels.
  */
 const HEIGHT = 150;
+/** How far the page bleeds into the scene on each side, thinning out pixel by pixel. */
+const BLEED = 22;
 
 type Pair = readonly [day: string, night: string];
 
@@ -131,6 +133,17 @@ export function lighthouse(canvas: HTMLCanvasElement, width: number, side: numbe
   for (let i = 0; i < 6; i++) rect(island + 15 + i, HEIGHT - 25 - i, 18 - i * 2, 1, pick("#e2bd74", "#6f5a60"));
   rect(island + 22, HEIGHT - 23, 4, 6, pick("#6a4526", LAMP));
 
+  // ── The page's edges: what is painted here is cut out of every frame.
+  const edges = layer();
+  to = edges;
+  for (let y = 0; y < HEIGHT; y++) {
+    for (let x = 0; x < BLEED; x++) {
+      if (1 - x / BLEED <= (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16) continue;
+      rect(Math.floor(side) - x, y, 1, 1, "#000000");
+      rect(Math.ceil(width - side) - 1 + x, y, 1, 1, "#000000");
+    }
+  }
+
   // ── What moves
   const stars = Array.from({ length: 70 }, (_, i) => [Math.floor(random(i + 1) * width), Math.floor(20 + random(i + 90) * 75), i % 5]);
 
@@ -209,5 +222,9 @@ export function lighthouse(canvas: HTMLCanvasElement, width: number, side: numbe
         gull(Math.round(left + 20 + Math.cos(t * 0.4 + turn) * (26 + i * 4)), Math.round(HEIGHT - 92 + Math.sin(t * 0.8 + turn) * 9), Math.floor((t + i * 0.3) * 5) % 2 === 1);
       }
     }
+
+    screen.globalCompositeOperation = "destination-out";
+    screen.drawImage(edges.canvas, 0, 0);
+    screen.globalCompositeOperation = "source-over";
   };
 }

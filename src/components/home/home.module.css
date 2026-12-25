@@ -125,7 +125,8 @@
   background: linear-gradient(transparent, var(--muted), transparent);
 }
 /* Wide windows on the homepage: a map of the page on the left, over a pixel sea
-   that runs behind the column. The sea covers the hatching, hence the -1. */
+   that runs behind the column. The column bleeds into it (`edges` in lighthouse.ts),
+   so it has no hatching here. */
 .trail,
 .scenery {
   display: none;
@@ -147,7 +148,7 @@
   }
   .scenery ~ .column::before,
   .scenery ~ .column::after {
-    z-index: -1;
+    display: none;
   }
 }
 @media (max-height: 819px) {
