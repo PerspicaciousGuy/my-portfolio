@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const nextImage = next && cardFor(next.project.name)?.image;
 
   return (
-    <Frame current="work" progress sides={<Scenery gutters />} aside={<Toc chapters={chapters} />}>
+    <Frame current="work" progress sides={<Scenery scene={project.scene} gutters />} aside={<Toc chapters={chapters} />}>
       <article style={{ "--tint": card?.color ?? "var(--blue)" } as CSSProperties}>
         <header className={s.title}>
           <Link href="/#work" className={s.back}>

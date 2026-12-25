@@ -124,8 +124,8 @@
   height: 80px;
   background: linear-gradient(transparent, var(--muted), transparent);
 }
-/* Wide windows: a pixel sea runs behind the column, and the homepage has a map of
-   itself on the left. The column bleeds into it (`edges` in lighthouse.ts),
+/* Wide windows: a pixel scene runs behind the column, and the homepage has a map of
+   itself on the left. The column bleeds into it (`edges` in scenes/kit.ts),
    so it has no hatching here. */
 .trail,
 .scenery {

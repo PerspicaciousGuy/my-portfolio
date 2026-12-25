@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { scenes, type SceneName } from "@/lib/scenes";
 import s from "./home.module.css";
 
 const COLUMN = 768;
 const GUTTER = 56;
 
 /**
- * The pixel sea behind the column, by day in the light theme and by night in the dark one.
+ * A pixel scene behind the column, by day in the light theme and by night in the dark one.
  * The drawing is only loaded where there is room for it. `gutters` keeps it off the strips
  * beside the column, for pages that use them.
  */
-export function Scenery({ gutters = false }: { gutters?: boolean }) {
+export function Scenery({ scene = "lighthouse", gutters = false }: { scene?: SceneName; gutters?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -31,15 +32,15 @@ export function Scenery({ gutters = false }: { gutters?: boolean }) {
     const setUp = async () => {
       cancelAnimationFrame(frame);
       if (getComputedStyle(canvas).display === "none") return;
-      const { lighthouse } = await import("@/lib/lighthouse");
+      const [{ stage }, picture] = await Promise.all([import("@/lib/scenes/kit"), scenes[scene]()]);
       if (gone) return;
       cancelAnimationFrame(frame);
       const room = document.documentElement.clientWidth;
       const scale = innerHeight < 820 ? 2 : 3; // the height in the CSS goes with this
       const width = Math.ceil(room / scale);
       canvas.style.width = `${width * scale}px`;
-      draw = lighthouse(canvas, width, ((room - COLUMN) / 2 - (gutters ? GUTTER : 0)) / scale, document.documentElement.classList.contains("dark"));
-      draw(performance.now() / 1000);
+      draw = stage(picture.scene, canvas, width, ((room - COLUMN) / 2 - (gutters ? GUTTER : 0)) / scale, document.documentElement.classList.contains("dark"));
+      draw(still.matches ? 0 : performance.now() / 1000);
       if (!still.matches) frame = requestAnimationFrame(loop);
     };
 
@@ -55,7 +56,7 @@ export function Scenery({ gutters = false }: { gutters?: boolean }) {
       removeEventListener("resize", setUp);
       still.removeEventListener("change", setUp);
     };
-  }, [gutters]);
+  }, [scene, gutters]);
 
   return <canvas ref={ref} aria-hidden="true" className={gutters ? `${s.scenery} ${s.clear}` : s.scenery} />;
 }
