@@ -183,7 +183,7 @@ export function lighthouse(canvas: HTMLCanvasElement, width: number, side: numbe
       [0.05, 0.54, 0.82].forEach((start, i) => cloud(((start * width + t * (2 + i * 0.5)) % (width + 40)) - 20, 52 + i * 5));
     }
 
-    boat(Math.round(((t * 9 + left * 0.2) % (width + 60)) - 30), horizon + 6 + Math.round(Math.sin(t * 1.5)));
+    boat(Math.round(((t * 4 + 30 + left * 0.2) % (width + 60)) - 30), horizon + 6 + Math.round(Math.sin(t * 1.5)));
     for (let i = 0; i < width / 6; i++) {
       const depth = 3 + Math.floor(random(i) * 36);
       if (Math.sin(t * 1.8 + i * 2) > -0.2) rect((random(i + 60) * width + t * (2 + depth * 0.12)) % width, horizon + depth, 3 + depth / 8, 1, pick("#ffffff88", "#9fc3ea55"));
@@ -199,7 +199,7 @@ export function lighthouse(canvas: HTMLCanvasElement, width: number, side: numbe
 
     if (night) {
       // The beam shortens as it swings towards the viewer, then reaches out the other way.
-      const swing = Math.cos(t * 0.7);
+      const swing = Math.cos(t * 0.3);
       screen.globalAlpha = 0.16 + 0.12 * Math.abs(swing);
       for (let i = 4; i < 170 * Math.abs(swing); i += 2) rect(tower + Math.sign(swing) * i, HEIGHT - 82 - i * 0.07, 2, 3 + i * 0.14, "#ffeeb0");
       screen.globalAlpha = 1;
