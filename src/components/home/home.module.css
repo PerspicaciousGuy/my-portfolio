@@ -1201,9 +1201,55 @@ a.strong:hover {
 .columns a:hover {
   color: var(--fg);
 }
-.footer > p {
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 24px;
   margin-top: 32px;
   font-size: 13px;
+}
+/* The visit counter. A digit is 5 by 7 art pixels, two screen pixels each, and
+   a new one waits 11 rows below the old. */
+.visits {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.digits {
+  display: flex;
+  gap: 2px;
+}
+.digits > span {
+  width: 18px;
+  height: 24px;
+  padding: 5px 4px;
+  overflow: hidden;
+  border-radius: calc(3px * var(--squircle, 1));
+  background: var(--subtle);
+  box-shadow: inset 0 0 0 1px var(--line-color);
+}
+.digits svg {
+  display: block;
+  width: 10px;
+  height: 36px;
+  fill: var(--fg);
+}
+.digits .rolls {
+  transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) 0.5s;
+}
+.rolls path:last-child {
+  fill: var(--link);
+}
+[data-seen] .rolls {
+  transform: translateY(-22px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .digits .rolls {
+    transition: none;
+  }
 }
 
 @media (max-width: 1100px) {
