@@ -36,13 +36,12 @@ The inner pages are in `src/components/pages` (one CSS module, `pages.module.css
 The homepage's GSAP effects are all in `src/components/home/motion.tsx`, which finds its targets by `data-` attribute: underlines that draw, dividers that grow on scroll, a commit graph that fills in, a cursor "View" tag with a screenshot shift on project cards (mouse only), a menu underline that follows the section, section headings that rise into place, skill tags to drag and throw (Draggable and InertiaPlugin; sideways only on touch so swipes still scroll; a "Put them back" button appears). Effects far down the page are set up only when they come near the screen (`whenNear`), and the commit squares are a CSS animation, because preparing it all at load froze phones for about 4 s. With reduced motion only the menu underline remains, without sliding. Text is never hidden while waiting for scripts. GreenSock's agent skills are in `.claude/skills/gsap-*` (MIT, `GSAP-LICENSE`, from github.com/greensock/gsap-skills at aed9cfd); GSAP itself is under GreenSock's own no-charge license, not MIT. On the inner pages the same file also draws the post drawings, tilts the case-study screenshot upright, sweeps the highlighter, fills the reading bar and marks the current chapter in the contents list.
 
 ## Last Action
-A visit counter in the footer (PR #46), hidden until the Upstash database is connected in Vercel. Before it, a pixel scene per case study (PR #45).
+A visit counter in the footer (PR #46), counting in the Upstash database connected in Vercel on December 26, 2026. Before it, a pixel scene per case study (PR #45).
 
 ## In Progress
 None.
 
 ## Open
-- Visit counter: the owner still has to connect an Upstash Redis database to the project in Vercel, then the site needs a redeploy.
 - Owner to confirm the four services and the bio wording (written for the redesign).
 - No college name under Education.
 - The exercises API is on Render's free plan and sleeps after 15 idle minutes. The console on its case study says so and keeps asking for up to 100 s.
