@@ -5,6 +5,7 @@ import { site, socials } from "@/data/site";
 import { CopyEmail } from "./copy-email";
 import { Motion } from "./motion";
 import { ThemeButton } from "./theme-button";
+import { VisitCounter } from "./visit-counter";
 import s from "./home.module.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--home-sans" });
@@ -126,9 +127,12 @@ export function Frame({ current, aside, sides, progress, children }: Props) {
               <a href={mailto}>Email</a>
             </div>
           </div>
-          <p>
-            © {new Date().getFullYear()} {site.name} · {site.location.split(",")[0]}, India
-          </p>
+          <div className={s.colophon}>
+            <p>
+              © {new Date().getFullYear()} {site.name} · {site.location.split(",")[0]}, India
+            </p>
+            <VisitCounter />
+          </div>
         </footer>
       </div>
     </Motion>
