@@ -197,7 +197,7 @@ export const projects: Project[] = [
       { label: "Data", value: "Supabase, row-level security" },
       { label: "Import", value: "CSV, every row reconciled" },
       { label: "Checks", value: "Vitest + Playwright" },
-      { label: "Users", value: "30+" },
+      { label: "Users", value: "100+" },
     ],
     featured: true,
     year: "2026",
@@ -421,7 +421,7 @@ export const home = {
       [
         "Building ",
         { text: "TraderLark", href: "https://www.traderlark.com", strong: true },
-        ", a trading journal for forex and prop traders with 30+ users, on Next.js and Supabase.",
+        ", a trading journal for forex and prop traders with 100+ users, on Next.js and Supabase.",
       ],
       [
         "Built ",
@@ -437,7 +437,7 @@ export const home = {
   live: [
     {
       name: "TraderLark",
-      status: "Live · 30+ users",
+      status: "Live · 100+ users",
       blurb: "A trading journal for forex and prop traders that records every trade and ends each week with one action.",
       href: "/work/traderlark",
       image: {
